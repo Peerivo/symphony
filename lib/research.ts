@@ -1,0 +1,78 @@
+import { searchCorpus } from "./search";
+import { prepareSearchQuery } from "./search-query";
+import { researchLinks } from "./research-links";
+
+type CorpusResult = Awaited<ReturnType<typeof searchCorpus>>;
+const MAX_EVIDENCE = 24;
+const MAX_TEXT = 1600;
+const MAX_TOTAL_TEXT = 16000;
+type Evidence = {
+  id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM";
+  text: string; truncated: boolean; source: string; url: string; locator: string;
+  osis?: string; attribution?: string; supportingFragmentId?: string;
+};
+type Candidate = Omit<Evidence, "truncated">;
+
+function safeUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; }
+  catch { return null; }
+}
+
+/** Consumes only results already gated by publication and source rights. */
+export function buildEvidence(result: CorpusResult): Evidence[] {
+  const candidates: Candidate[] = [];
+  for (const verse of result.verses) {
+    const p = verse.passage;
+    const url = safeUrl(p.source?.canonicalUrl);
+    if (url && p.source && p.locator && p.text.trim()) candidates.push({
+      id: "verse:" + verse.id, kind: "SCRIPTURE", text: p.text,
+      source: p.source.name, url, locator: p.locator, osis: verse.osis,
+    });
+  }
+  const addFragment = (f: CorpusResult["fragments"][number] | NonNullable<CorpusResult["claims"][number]["sourceFragment"]>, attribution?: string) => {
+    const url = safeUrl(f.source?.canonicalUrl);
+    if (!url || !f.source || !f.locator || !f.quotedText?.trim()) return null;
+    const id = "fragment:" + f.id;
+    candidates.push({ id, kind: "SOURCE_FRAGMENT", text: f.quotedText,
+      source: f.source.name, url, locator: f.locator, attribution });
+    return { id, url, source: f.source.name, locator: f.locator };
+  };
+  for (const f of result.fragments) addFragment(f, f.speaker?.name);
+  for (const claim of result.claims) {
+    if (!claim.sourceFragment || !claim.text.trim()) continue;
+    const supporting = addFragment(claim.sourceFragment);
+    if (supporting) candidates.push({ id: "claim:" + claim.id, kind: "ATTRIBUTED_CLAIM",
+      text: claim.text, source: supporting.source, url: supporting.url, locator: supporting.locator,
+      attribution: claim.person?.name || claim.tradition?.name, supportingFragmentId: supporting.id });
+  }
+  const seen = new Set<string>();
+  const evidence: Evidence[] = [];
+  let remaining = MAX_TOTAL_TEXT;
+  for (const candidate of candidates) {
+    if (seen.has(candidate.id) || remaining <= 0 || evidence.length >= MAX_EVIDENCE) continue;
+    if (candidate.supportingFragmentId && !seen.has(candidate.supportingFragmentId)) continue;
+    const text = candidate.text.slice(0, Math.min(MAX_TEXT, remaining));
+    evidence.push({ ...candidate, text, truncated: text.length < candidate.text.length });
+    seen.add(candidate.id);
+    remaining -= text.length;
+  }
+  return evidence;
+}
+
+/** No external fetch, model calls, raw question retention or editorial writes. */
+export async function research(query: string, local: typeof searchCorpus = searchCorpus) {
+  if (!prepareSearchQuery(query)) return null;
+  let result: CorpusResult | null = null;
+  try { result = await local(query); } catch { /* Local provider unavailable; exact-reference links still work. */ }
+  const evidence = result ? buildEvidence(result) : [];
+  return {
+    version: 1,
+    localStatus: result ? "AVAILABLE" : "UNAVAILABLE",
+    evidenceStatus: evidence.length ? "EVIDENCE_FOUND" : "INSUFFICIENT_EVIDENCE",
+    evidence,
+    externalLinks: researchLinks(query, result?.verses.map(v => v.osis) ?? []),
+    externalStatus: "LINK_ONLY",
+    answerStatus: "NOT_GENERATED",
+  };
+}
