@@ -27,10 +27,10 @@ test("Quran, hadith and tafsir references never collide with scripture", () => {
   assert.equal(comparativeContext("Коран 999:999")?.status,"NOT_INDEXED");
   assert.equal(comparativeContext("Коран 999:999")?.source,null);
 });
-test("explicit Islamic references do not query Bible search or become AI evidence", async () => {
+test("explicit Islamic references do not query Bible search; links alone are not evidence", async () => {
   let calls = 0;
   const local = async () => { calls++; throw Error("not called"); };
-  for (const q of ["Коран 4:171","Бухари 1","Тафсир Ибн Касир 112:1","Коран 999:999"]) {
+  for (const q of ["Бухари 1","Тафсир Ибн Касир 112:1","Коран 999:999"]) {
     const pack = await research(q,local);
     assert.equal(pack?.localStatus,"NOT_APPLICABLE");
     assert.equal(pack?.evidenceStatus,"INSUFFICIENT_EVIDENCE");
@@ -40,4 +40,17 @@ test("explicit Islamic references do not query Bible search or become AI evidenc
     assert.ok(pack?.comparative);
   }
   assert.equal(calls,0);
+});
+
+test("licensed Arabic original is evidence, not a translation or Bible verse", async()=>{
+ const pack=await research("Коран 4:171",async()=>{throw Error("must not query Bible")});
+ assert.equal(pack?.comparative?.status,"ORIGINAL_AVAILABLE");
+ assert.equal(pack?.evidenceStatus,"EVIDENCE_FOUND");
+ assert.equal(pack?.evidence[0]?.kind,"QURAN_TEXT");
+ assert.equal(pack?.evidence[0]?.id,"quran:4:171");
+ assert.equal(pack?.evidence[0]?.language,"ar");
+ assert.equal(pack?.evidence[0]?.text,pack?.comparative?.original?.text);
+ assert.equal(pack?.answerStatus,"NOT_GENERATED");
+ assert.ok(comparativeContext("Коран 114:6")?.original);
+ assert.equal(comparativeContext("Коран 114:7")?.original,null);
 });

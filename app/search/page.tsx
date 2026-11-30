@@ -1,3 +1,4 @@
+import { quranEdition } from "../../lib/quran";
 import { searchCorpus } from "../../lib/search";
 import { comparativeContext } from "../../lib/interreligious";
 import { researchLinks } from "../../lib/research-links";
@@ -32,7 +33,13 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
       {comparative && <section className="result">
         <p className="eyebrow">СРАВНИТЕЛЬНОЕ БОГОСЛОВИЕ</p>
         <h2>{comparative.source ? comparative.source.label : "Источник пока не индексирован"}</h2>
-        {comparative.source ? <p><a href={comparative.source.url} target="_blank" rel="noopener noreferrer">Открыть источник ↗</a> · Ссылка без импортированного текста</p> : <p>В текущем каталоге нет проверенной ссылки на этот адрес. Это не означает, что источник не существует.</p>}
+        {comparative.source ? <p><a href={comparative.source.url} target="_blank" rel="noopener noreferrer">Открыть источник ↗</a> · {comparative.original ? "Сторонний каталог переводов" : "Ссылка без импортированного текста"}</p> : <p>В текущем каталоге нет проверенной ссылки на этот адрес. Это не означает, что источник не существует.</p>}
+        {comparative.original && <article className="evidence">
+          <h3>Арабский оригинал</h3>
+          <blockquote lang="ar" dir="rtl" className="quran-text">{comparative.original.text}</blockquote>
+          <p><a href={comparative.original.url}>Читать суру в контексте</a> · <a href={quranEdition.url}>Tanzil Project ↗</a></p>
+          <small>{quranEdition.title} · <a href={quranEdition.licenseUrl}>Условия использования</a>. Перевод не импортирован.</small>
+        </article>}
         {comparative.topics.map(topic => <p key={topic.id}><a href={"/path/islam-and-orthodoxy#" + topic.id}>{topic.title}</a></p>)}
         <p><a href="/path/islam-and-orthodoxy">Ислам и православное христианство</a></p>
       </section>}

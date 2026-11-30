@@ -1,3 +1,4 @@
+import { quranEdition } from "./quran";
 import { searchCorpus } from "./search";
 import { prepareSearchQuery } from "./search-query";
 import { comparativeContext } from "./interreligious";
@@ -7,10 +8,10 @@ type CorpusResult = Awaited<ReturnType<typeof searchCorpus>>;
 const MAX_EVIDENCE = 24;
 const MAX_TEXT = 1600;
 const MAX_TOTAL_TEXT = 16000;
-type Evidence = {
-  id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM";
+export type Evidence = {
+  id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT";
   text: string; truncated: boolean; source: string; url: string; locator: string;
-  osis?: string; attribution?: string; supportingFragmentId?: string;
+  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string;
 };
 type Candidate = Omit<Evidence, "truncated">;
 
@@ -68,6 +69,11 @@ export async function research(query: string, local: typeof searchCorpus = searc
   let result: CorpusResult | null = null;
   try { if (!comparative) result = await local(query); } catch { /* Local provider unavailable; exact-reference links still work. */ }
   const evidence = result ? buildEvidence(result) : [];
+  if(comparative?.original) {
+    const v=comparative.original;
+    evidence.push({id:v.id,kind:"QURAN_TEXT",text:v.text,truncated:false,source:quranEdition.source,url:quranEdition.url,
+      locator:v.sura+":"+v.ayah,edition:quranEdition.title,language:"ar",checksum:"sha256:"+quranEdition.sha256,licenseUrl:quranEdition.licenseUrl});
+  }
   return {
     version: 1,
     localStatus: comparative ? "NOT_APPLICABLE" : result ? "AVAILABLE" : "UNAVAILABLE",
