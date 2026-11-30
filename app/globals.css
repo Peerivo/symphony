@@ -18,3 +18,8 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .verse-navigation{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .verse-navigation a{display:inline-block;min-height:44px;padding:10px 0}
 @media(max-width:650px){.verse-context li{grid-template-columns:54px minmax(0,1fr);gap:8px}.verse-context span{font-size:16px}}
+
+.quran-text { font-size: 1.55rem; line-height: 2; overflow-wrap: anywhere; }
+.source-notice { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; }
+.quran-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); gap: .6rem; }
+.quran-chapters a { padding: .6rem; border: 1px solid currentColor; border-radius: .5rem; }

@@ -1,3 +1,4 @@
+import { parseQuranId } from "./quran";
 /** Curated discovery metadata only. No copyrighted translations or theological verdicts. */
 export type ComparativeSource = {
   id: string;
@@ -61,11 +62,14 @@ export function parseComparativeReference(raw: string): { id: string; source: Co
   const h = /^(?:хадис\s+)?(?:аль[-\s]?)?(?:бухари|bukhari)\s*[: ]\s*(\d{1,5})$/iu.exec(query);
   const t = /^(?:тафсир\s+)?(?:ибн\s+касир|ibn[- ]kathir)\s+(\d{1,3})\s*[:.]\s*(\d{1,3})$/iu.exec(query);
   const id = t ? `tafsir:ibn-kathir:${Number(t[1])}:${Number(t[2])}` : q ? `quran:${Number(q[1])}:${Number(q[2])}` : h ? `hadith:bukhari:${Number(h[1])}` : null;
-  return id ? { id, source: sourceById.get(id) ?? null } : null;
+  if(!id)return null;
+  const local = parseQuranId(id);
+  return { id, source: sourceById.get(id) ?? (local ? quran(local.sura,local.ayah) : null) };
 }
 export function comparativeContext(raw: string) {
   const ref = parseComparativeReference(raw);
   if (!ref) return null;
-  return { reference: ref.id, status: ref.source ? "LINK_ONLY" as const : "NOT_INDEXED" as const,
+  const original = parseQuranId(ref.id);
+  return { reference: ref.id, status: original ? "ORIGINAL_AVAILABLE" as const : ref.source ? "LINK_ONLY" as const : "NOT_INDEXED" as const, original,
     source: ref.source, topics: comparativeTopics.filter(t => t.sources.some(s => s.id === ref.id)).map(t => ({id:t.id,title:t.title})) };
 }

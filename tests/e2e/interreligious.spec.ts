@@ -15,6 +15,17 @@ test("voluntary comparative path and isolated Quran, hadith, tafsir search", asy
   await expect(page.getByRole("heading",{name:"Коран 3:45",exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:"Открыть источник ↗"})).toHaveAttribute("href","https://quran.com/3/45");
   await expect(page.getByRole("link",{name:"Иса и Иисус Христос",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Арабский оригинал"})).toBeVisible();
+  await expect(page.locator("blockquote[lang=ar][dir=rtl]")).not.toBeEmpty();
+  await page.getByRole("link",{name:"Читать суру в контексте"}).click();
+  await expect(page.getByRole("heading",{name:"Коран · сура 3"})).toBeVisible();
+  await expect(page.locator("#ayah-45 [lang=ar]")).not.toBeEmpty();
+  await page.goto("/quran/114");
+  await expect(page.locator("article[id^=ayah-]")).toHaveCount(6);
+  await page.getByRole("link",{name:"Все суры"}).click();
+  await expect(page.locator(".quran-chapters a")).toHaveCount(114);
+  await page.goto("/search?q="+encodeURIComponent("Коран 114:6"));
+  await expect(page.getByRole("heading",{name:"Коран 114:6",exact:true})).toBeVisible();
   await page.goto("/search?q="+encodeURIComponent("Бухари 3443"));
   await expect(page.getByRole("link",{name:"Открыть источник ↗"})).toHaveAttribute("href","https://sunnah.com/bukhari:3443");
   await page.goto("/search?q="+encodeURIComponent("Коран 999:999"));
@@ -23,6 +34,7 @@ test("voluntary comparative path and isolated Quran, hadith, tafsir search", asy
   expect(response.status()).toBe(200);
   const pack=await response.json();
   expect(pack.comparative.source.kind).toBe("QURAN");
-  expect(pack.evidence).toEqual([]);
+  expect(pack.evidence[0].kind).toBe("QURAN_TEXT");
+  expect(pack.evidence[0].language).toBe("ar");
   expect(pack.answerStatus).toBe("NOT_GENERATED");
 });
