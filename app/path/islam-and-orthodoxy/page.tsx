@@ -10,7 +10,7 @@ export default function ComparativePath() {
     <p><a href="/quran">Читать Коран на арабском — 114 сур</a></p>
     <form action="/search"><input name="q" maxLength={300} aria-label="Ссылка на источник" placeholder="Коран 3:45 или Бухари 3443"/><button>Найти</button></form>
     {comparativeTopics.map((topic, index) => <section id={topic.id} className="result" key={topic.id}>
-      <h2>{index+1}. {topic.title}</h2><p>{topic.question}</p>
+      <h2>{index+1}. {topic.title}</h2><p>{topic.question}</p><p><a href={"/research?topic=compare:"+topic.id}>Исследовать источники по теме →</a></p>
       {(["ISLAM","ORTHODOX_CHRISTIANITY"] as const).map(tradition => <div key={tradition}>
         <h3>{tradition === "ISLAM" ? "Исламские источники" : "Христианские источники"}</h3>
         <ul>{topic.sources.filter(s=>s.tradition===tradition).map(s=><li key={s.id}>

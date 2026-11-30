@@ -23,6 +23,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         <button>Найти</button>
       </form>
 
+      {q && <p><a href={"/research?q="+encodeURIComponent(q)}>Собрать материалы для исследования →</a></p>}
       {q && !comparative && total === 0 && (
         <section className="result">
           <h2>В корпусе пока нет готового совпадения</h2>

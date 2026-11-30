@@ -23,3 +23,14 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .source-notice { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; }
 .quran-chapters { display: grid; grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); gap: .6rem; }
 .quran-chapters a { padding: .6rem; border: 1px solid currentColor; border-radius: .5rem; }
+
+.result label input[type="checkbox"] { width: auto; min-width: 0; margin-right: .4rem; }
+.result blockquote { overflow-wrap: anywhere; }
+
+.result, .result .evidence, .result h3, .result a, .result small { min-width: 0; overflow-wrap: anywhere; }
+
+.research-page { overflow-wrap: anywhere; min-width: 0; }
+.research-page button { max-width:100%; overflow-wrap:anywhere; }
+.research-page .consent { align-items:flex-start; }
+.research-page .consent input[type="checkbox"] { width:20px; height:20px; padding:0; flex:none; }
+@media(max-width:650px) { .research-page { padding-inline:16px; } .research-page .result { padding:16px; } .research-page h1 { font-size:clamp(28px,9vw,40px); } }

@@ -11,7 +11,7 @@ const MAX_TOTAL_TEXT = 16000;
 export type Evidence = {
   id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT";
   text: string; truncated: boolean; source: string; url: string; locator: string;
-  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string;
+  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean;
 };
 type Candidate = Omit<Evidence, "truncated">;
 
@@ -30,6 +30,8 @@ export function buildEvidence(result: CorpusResult): Evidence[] {
     if (url && p.source && p.locator && p.text.trim()) candidates.push({
       id: "verse:" + verse.id, kind: "SCRIPTURE", text: p.text,
       source: p.source.name, url, locator: p.locator, osis: verse.osis,
+      edition: p.work?.edition ?? undefined, language: p.language ?? undefined, checksum: p.source.checksum ?? undefined,
+      modelEligible: p.source.rightsStatus === "PUBLIC_DOMAIN",
     });
   }
   const addFragment = (f: CorpusResult["fragments"][number] | NonNullable<CorpusResult["claims"][number]["sourceFragment"]>, attribution?: string) => {
@@ -37,7 +39,7 @@ export function buildEvidence(result: CorpusResult): Evidence[] {
     if (!url || !f.source || !f.locator || !f.quotedText?.trim()) return null;
     const id = "fragment:" + f.id;
     candidates.push({ id, kind: "SOURCE_FRAGMENT", text: f.quotedText,
-      source: f.source.name, url, locator: f.locator, attribution });
+      source: f.source.name, url, locator: f.locator, attribution, modelEligible: f.source.rightsStatus === "PUBLIC_DOMAIN" });
     return { id, url, source: f.source.name, locator: f.locator };
   };
   for (const f of result.fragments) addFragment(f, f.speaker?.name);
@@ -72,7 +74,7 @@ export async function research(query: string, local: typeof searchCorpus = searc
   if(comparative?.original) {
     const v=comparative.original;
     evidence.push({id:v.id,kind:"QURAN_TEXT",text:v.text,truncated:false,source:quranEdition.source,url:quranEdition.url,
-      locator:v.sura+":"+v.ayah,edition:quranEdition.title,language:"ar",checksum:"sha256:"+quranEdition.sha256,licenseUrl:quranEdition.licenseUrl});
+      locator:v.sura+":"+v.ayah,edition:quranEdition.title,language:"ar",checksum:"sha256:"+quranEdition.sha256,licenseUrl:quranEdition.licenseUrl,modelEligible:true});
   }
   return {
     version: 1,
