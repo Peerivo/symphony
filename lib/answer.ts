@@ -1,5 +1,5 @@
 import type {Evidence} from "./research";
-export type ModelInput={question:string;evidence:{id:string;kind:string;source:string;locator:string;text:string}[]};
+export type ModelInput={question:string;evidence:{id:string;kind:string;source:string;locator:string;text:string;attribution?:string;edition?:string}[]};
 export type AnswerModel=(input:ModelInput)=>Promise<unknown>;
 type Citation={evidenceId:string;quote:string};
 type Statement={text:string;citations:Citation[]};
@@ -22,10 +22,19 @@ export function validateSynthesis(value:unknown,evidence:readonly Evidence[]):St
  }
  return out;
 }
-export async function synthesize(question:string,evidence:readonly Evidence[],model:AnswerModel,requiredGroups:readonly (readonly string[])[]=[]){
+export function selectModelEvidence(question:string,evidence:readonly Evidence[],requiredGroups:readonly (readonly string[])[],maxBytes:number){
  const eligible=evidence.filter(e=>e.modelEligible===true&&!e.truncated);
+ const ordered=[...new Map([...requiredGroups.flatMap(g=>eligible.filter(e=>g.includes(e.id)).slice(0,1)),...eligible].map(e=>[e.id,e])).values()];
+ const selected:Evidence[]=[];
+ const toInput=(rows:Evidence[]):ModelInput=>({question,evidence:rows.map(({id,kind,source,locator,text,attribution,edition})=>({id,kind,source,locator,text,attribution,edition}))});
+ for(const e of ordered){
+  if(Buffer.byteLength(JSON.stringify(toInput([...selected,e])),"utf8")<=maxBytes)selected.push(e);
+ }
+ return {selected,input:toInput(selected)};
+}
+export async function synthesize(question:string,evidence:readonly Evidence[],model:AnswerModel,requiredGroups:readonly (readonly string[])[]=[],maxBytes=10000){
+ const {selected:eligible,input}=selectModelEvidence(question,evidence,requiredGroups,maxBytes);
  if(!eligible.length||requiredGroups.some(group=>!group.some(id=>eligible.some(e=>e.id===id))))return {status:"INSUFFICIENT_EVIDENCE" as const,statements:[]};
- const input={question,evidence:eligible.map(({id,kind,source,locator,text})=>({id,kind,source,locator,text}))};
  let result:unknown;try{result=await model(input)}catch{return {status:"MODEL_UNAVAILABLE" as const,statements:[]}}
  const statements=validateSynthesis(result,eligible);
  if(!statements||requiredGroups.some(group=>!statements.some(s=>s.citations.some(c=>group.includes(c.evidenceId)))))return {status:"CITATION_VALIDATION_FAILED" as const,statements:[]};

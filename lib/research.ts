@@ -9,9 +9,9 @@ const MAX_EVIDENCE = 24;
 const MAX_TEXT = 1600;
 const MAX_TOTAL_TEXT = 16000;
 export type Evidence = {
-  id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT";
+  id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT" | "EXTERNAL_COMMENTARY";
   text: string; truncated: boolean; source: string; url: string; locator: string;
-  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean;
+  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean; retrievedAt?: string; rightsEvidence?: string; pageUrl?: string;
 };
 type Candidate = Omit<Evidence, "truncated">;
 
