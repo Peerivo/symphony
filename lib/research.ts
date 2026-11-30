@@ -1,5 +1,6 @@
 import { searchCorpus } from "./search";
 import { prepareSearchQuery } from "./search-query";
+import { comparativeContext } from "./interreligious";
 import { researchLinks } from "./research-links";
 
 type CorpusResult = Awaited<ReturnType<typeof searchCorpus>>;
@@ -62,17 +63,19 @@ export function buildEvidence(result: CorpusResult): Evidence[] {
 
 /** No external fetch, model calls, raw question retention or editorial writes. */
 export async function research(query: string, local: typeof searchCorpus = searchCorpus) {
-  if (!prepareSearchQuery(query)) return null;
+  const comparative = comparativeContext(query);
+  if (!comparative && !prepareSearchQuery(query)) return null;
   let result: CorpusResult | null = null;
-  try { result = await local(query); } catch { /* Local provider unavailable; exact-reference links still work. */ }
+  try { if (!comparative) result = await local(query); } catch { /* Local provider unavailable; exact-reference links still work. */ }
   const evidence = result ? buildEvidence(result) : [];
   return {
     version: 1,
-    localStatus: result ? "AVAILABLE" : "UNAVAILABLE",
+    localStatus: comparative ? "NOT_APPLICABLE" : result ? "AVAILABLE" : "UNAVAILABLE",
     evidenceStatus: evidence.length ? "EVIDENCE_FOUND" : "INSUFFICIENT_EVIDENCE",
     evidence,
     externalLinks: researchLinks(query, result?.verses.map(v => v.osis) ?? []),
     externalStatus: "LINK_ONLY",
+    comparative,
     answerStatus: "NOT_GENERATED",
   };
 }
