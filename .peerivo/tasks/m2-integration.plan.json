@@ -1,0 +1,55 @@
+{
+  "repository": "Peerivo/symphony",
+  "task": "m2-integration",
+  "environment": "isolated PostgreSQL 17 and local browser",
+  "beforeSha": "5d8ff481d932882fc8c66fcf09739133cb7449a7",
+  "requirements": [
+    "integrate PR #5 and #6 preserving PR #7",
+    "rights-gated external evidence",
+    "no invented sources",
+    "explicit comparative traditions",
+    "no production effects"
+  ],
+  "scenarios": [
+    {
+      "id": "viewport-320",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "description": "Reading/research pages fit width"
+    },
+    {
+      "id": "viewport-390",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "description": "Reading/research pages fit width"
+    },
+    {
+      "id": "viewport-768",
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "description": "Reading/research pages fit width"
+    },
+    {
+      "id": "viewport-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "description": "Reading/research pages fit width"
+    },
+    {
+      "id": "db",
+      "description": "Disposable migration, import, publish and PostgreSQL test suites"
+    },
+    {
+      "id": "research",
+      "description": "Evidence results, no external scraping or unauthorized model calls"
+    }
+  ]
+}

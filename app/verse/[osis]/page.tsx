@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { QuestionBox } from "../../../components/QuestionBox";
 import { ViewTracker } from "../../../components/ViewTracker";
 import { getVersePage } from "../../../lib/verse-page";
+import { externalCommentaryForVerse } from "../../../lib/external-commentary";
+import { adjacentPublishedVerses } from "../../../lib/reading-context";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,8 @@ export default async function VersePage({ params }: { params: Promise<{ osis: st
 
   const p = verse.passage;
   const source = p.source ?? p.work.source;
+  const externalCommentary = externalCommentaryForVerse(verse.osis);
+  const { previous, next } = adjacentPublishedVerses(verse.context, verse.verse);
 
   return (
     <main>
@@ -31,6 +35,28 @@ export default async function VersePage({ params }: { params: Promise<{ osis: st
         {p.work.author ? " · " + p.work.author.name : ""}
         {p.locator && !p.locator.startsWith("https://") ? " · " + p.locator : ""}
       </p>
+
+      <section className="reading-context" aria-labelledby="reading-context-heading">
+        <p className="eyebrow">ЧТЕНИЕ ПИСАНИЯ</p>
+        <h2 id="reading-context-heading">В контексте главы</h2>
+        <p className="meta">Показаны только доступные опубликованные стихи в пределах двух номеров от выбранного. Это не полный текст главы.</p>
+        <ol className="verse-context">
+          {verse.context.map((item) => (
+            <li key={item.osis} className={item.osis === verse.osis ? "selected" : undefined}>
+              <a href={"/verse/" + item.osis} aria-current={item.osis === verse.osis ? "page" : undefined}>
+                {verse.chapter}:{item.verse}
+              </a>
+              <span>{item.passage.text}</span>
+            </li>
+          ))}
+        </ol>
+        {(previous || next) && <nav className="verse-navigation" aria-label="Переход между соседними стихами">
+          {previous
+            ? <a href={"/verse/" + previous.osis}>← Предыдущий стих ({verse.chapter}:{previous.verse})</a>
+            : <span />}
+          {next && <a href={"/verse/" + next.osis}>Следующий стих ({verse.chapter}:{next.verse}) →</a>}
+        </nav>}
+      </section>
 
       {process.env.QUESTION_INTAKE_ENABLED === "true" ? <QuestionBox osis={verse.osis} /> : <p className="meta">Приём вопросов появится после открытия редакционной очереди.</p>}
 
@@ -50,6 +76,13 @@ export default async function VersePage({ params }: { params: Promise<{ osis: st
         <p className="eyebrow">ТОЛКОВАНИЯ</p>
         <h2>Как это место объясняют источники</h2>
         {p.interpretations.length === 0 && <p>Проверенные толкования ещё не связаны с этим местом.</p>}
+        {externalCommentary && <div className="external-commentary">
+          <p>Внешний каталог: <b>{externalCommentary.sourceLabel}</b> (только ссылка, без копирования текста).</p>
+          <a href={externalCommentary.url} target="_blank" rel="noopener noreferrer">
+            Найти толкования этого стиха на «Азбуке веры» ↗
+          </a>
+          <p className="meta">Материалы принадлежат внешнему ресурсу и не прошли редакционную проверку «Симфонии».</p>
+        </div>}
         {p.interpretations.map((item) => (
           <article className="evidence" key={item.id}>
             <b>{attribution(item.person, item.tradition)}</b>
