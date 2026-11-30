@@ -1,11 +1,15 @@
 import { searchCorpus } from "../../lib/search";
+import { comparativeContext } from "../../lib/interreligious";
+import { researchLinks } from "../../lib/research-links";
 
 export const dynamic = "force-dynamic";
 
 export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q: rawQuery = "" } = await searchParams;
   const q = (typeof rawQuery === "string" ? rawQuery : rawQuery[0] || "").slice(0, 500);
-  const results = q ? await searchCorpus(q) : { verses: [], questions: [], claims: [], fragments: [] };
+  const comparative = comparativeContext(q);
+  const results = q && !comparative ? await searchCorpus(q) : { verses: [], questions: [], claims: [], fragments: [] };
+  const links = researchLinks(q, results.verses.map(v => v.osis));
   const total = results.verses.length + results.questions.length + results.claims.length + results.fragments.length;
 
   return (
@@ -18,12 +22,29 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         <button>Найти</button>
       </form>
 
-      {q && total === 0 && (
+      {q && !comparative && total === 0 && (
         <section className="result">
           <h2>В корпусе пока нет готового совпадения</h2>
           <p>Попробуйте ссылку на стих или слова из цитаты. Стартовый корпус содержит 35 стихов; отсутствие совпадения не означает, что такого места нет в полном тексте.</p>
         </section>
       )}
+
+      {comparative && <section className="result">
+        <p className="eyebrow">СРАВНИТЕЛЬНОЕ БОГОСЛОВИЕ</p>
+        <h2>{comparative.source ? comparative.source.label : "Источник пока не индексирован"}</h2>
+        {comparative.source ? <p><a href={comparative.source.url} target="_blank" rel="noopener noreferrer">Открыть источник ↗</a> · Ссылка без импортированного текста</p> : <p>В текущем каталоге нет проверенной ссылки на этот адрес. Это не означает, что источник не существует.</p>}
+        {comparative.topics.map(topic => <p key={topic.id}><a href={"/path/islam-and-orthodoxy#" + topic.id}>{topic.title}</a></p>)}
+        <p><a href="/path/islam-and-orthodoxy">Ислам и православное христианство</a></p>
+      </section>}
+
+      {links.length > 0 && <section className="result">
+        <p className="eyebrow">ВНЕШНИЕ ИСТОЧНИКИ</p>
+        <h2>Толкования в других библиотеках</h2>
+        <p>Ссылки на каталог «Азбуки веры». Тексты не загружены и не проверены редакцией Симфонии.</p>
+        {links.map(link => <article className="evidence" key={link.osis}>
+          <a href={link.url} target="_blank" rel="noopener noreferrer">{link.sourceLabel} · {link.osis} ↗</a>
+        </article>)}
+      </section>}
 
       {results.verses.length > 0 && <section className="result">
         <p className="eyebrow">ПИСАНИЕ</p>
