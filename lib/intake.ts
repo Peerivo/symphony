@@ -31,7 +31,7 @@ export async function readIntake(request: Request): Promise<Record<string, unkno
     return body as Record<string, unknown>;
   } catch { throw new IntakeError(400, "invalid_json"); }
 }
-export async function takeBudget(key: "questions" | "views" | "research" | "answer", limit: number) {
+export async function takeBudget(key: "questions" | "views" | "research" | "answer" | "azbyka", limit: number) {
   // Database-wide cap works across replicas without identifying visitors.
   const bucket = new Date(Math.floor(Date.now() / 60_000) * 60_000);
   const rows = await db.$queryRaw<Array<{ count: number }>>`

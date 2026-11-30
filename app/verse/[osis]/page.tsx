@@ -81,6 +81,7 @@ export default async function VersePage({ params }: { params: Promise<{ osis: st
           <a href={externalCommentary.url} target="_blank" rel="noopener noreferrer">
             Найти толкования этого стиха на «Азбуке веры» ↗
           </a>
+          <p><a href={"/research?q="+encodeURIComponent(verse.osis)}>Исследовать толкования и первоисточники →</a></p>
           <p className="meta">Материалы принадлежат внешнему ресурсу и не прошли редакционную проверку «Симфонии».</p>
         </div>}
         {p.interpretations.map((item) => (

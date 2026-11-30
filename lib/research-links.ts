@@ -5,7 +5,7 @@ export const MAX_EXTERNAL_LINKS = 12;
 export type ResearchLink = CommentaryReference & { osis: string; verification: "PATTERN_ONLY" };
 
 /** A reference can be useful even when its verse has not yet been imported.
- * Only the existing pilot adapter is enabled; never interpret metadata as text. */
+ * Upstream aliases are verified by page retrieval, not by generating a link; never interpret metadata as text. */
 export function researchLinks(query: string, localOsis: readonly string[]): ResearchLink[] {
   const ref = parseReference(query);
   const addresses = ref

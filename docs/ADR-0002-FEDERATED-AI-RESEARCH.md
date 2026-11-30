@@ -1,6 +1,6 @@
 # ADR-0002 (proposal): federated sources and evidence-grounded AI answers
 
-Status: PROPOSED — architecture design, not approval for scraping, bulk import, model calls, migrations or production deployment.
+Status: ACCEPTED architecture direction (owner decision 2026-11-30). Source rights, model calls, production deployment and migrations require separate authorization.
 Date: 2026-11-26
 Related: docs/ARCHITECTURE.md, docs/INGESTION.md, docs/RELEASE_READINESS.md, draft PR #5.
 
@@ -110,3 +110,15 @@ The existing Path of Truth now has an editorial research route at /path/transfor
 - External model adapter is disabled by default; a dedicated operator-configured HTTPS chat-completions endpoint and allowed origin, model and secret are required. No runtime use of other projects' credentials. One bounded request, no redirect, no retries, 15s timeout, 64 KiB response cap. Only eligible, untruncated source text is transmitted with the question after explicit consent. Public-domain graph sources and the licensed Arabic original are eligible; other graph source rights do not imply permission to send to a model.
 - Draft output is structured and must cite existing evidence IDs with verbatim source excerpts; unknown or altered quotations, missing group citations and malformed output are rejected. This verifies textual citation binding, not semantic entailment, doctrinal correctness or editorial approval. UI labels all generated statements as AI drafts, not original translations or authoritative conclusions.
 - Live provider acceptance, model data handling/retention approval, full Bible download and licensed commentary/hadith/tafsir imports remain pending. The eBible official VPL archive returned HTTP 403 at verification on 2026-11-30; no attempt to bypass it or republish unverified replacement text.
+
+
+## Owner decision: Azbyka-first bounded retrieval (2026-11-30)
+
+Accepted architecture direction: no mirror of the library. Retrieve selected verse pages only on explicit research/answer requests. Use upstream book aliases, verify canonical address and interpretation layout, extract author/work metadata. Never send the raw question to Azbyka.
+
+- Default AZBYKA_MODE=metadata: on-demand author/work discovery; no commentary text leaves the parser, is cached, or sent to a model. link-only disables network calls.
+- permitted mode requires exact reviewed work URLs in fixtures/sources/azbyka-permissions.json; each grant must identify the edition and rights evidence and separately authorize display and model transfer. Registry starts empty. Public access and robots.txt do not grant rights.
+- Fixed HTTPS origin, no redirects, no user URLs, no cookies; robots checked every 5 minutes. Nonzero crawl delay blocks requests pending approved scheduling. 1 MiB HTML cap, 4.5s per network call, one in-flight request per instance and DB-wide six page requests/minute, cooldown on 429/503. No automatic retries or bypass. Only metadata cached in memory (100 entries, 120s TTL); HTML/excerpts not persisted.
+- Depth compact/standard/deep: up to 1/3/5 pages, stop starting pages after 12s, max 24 evidence items and 16000 text characters. Reference discovery uses explicit addresses, known topic references, local matches and curated Bethesda hint. Arbitrary natural-language recall remains limited. Local lexical ranking and exact deduplication, max two paragraphs per author, retain attribution and checksum.
+- Model input serialized UTF-8 byte budget 3000/10000/30000, question and evidence metadata included; system prompt/framing excluded. This is a byte ceiling, not a model-specific token count. Model remains consent-gated and disabled by default; exact citation binding does not prove theological entailment.
+- Live technical probe John.5.4 returned 18 author/work links. Publisher permission for automated excerpt processing and model transfer remains unverified. Permitted text path tested only with synthetic text. Contact https://azbyka.ru/svjazat-s-administraciej for allowed rate, excerpt processing, quotation limits and model-provider transfer; no request sent automatically. No production authorization is granted.

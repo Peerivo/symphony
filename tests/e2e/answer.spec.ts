@@ -7,6 +7,9 @@ test("topic research UI distinguishes original, missing and link-only sources; A
  await expect(page.getByRole("heading",{name:"Проверяемые материалы"})).toBeVisible();
  await expect(page.getByText("Tanzil Project · 4:171",{exact:true})).toBeVisible();
  await expect(page.getByRole("heading",{name:"Полнота источников по теме"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Азбука веры · толкования по стихам"})).toBeVisible();
+ await expect(page.getByRole("combobox",{name:"Глубина исследования"})).toHaveValue("compact");
+ await expect(page.getByText("Лимит входного пакета ИИ:",{exact:false})).toBeVisible();
  await expect(page.getByText("Только ссылка",{exact:false}).first()).toBeVisible();
  for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:900});
