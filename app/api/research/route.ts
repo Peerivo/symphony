@@ -3,13 +3,16 @@ import {withAzbyka,isDepth} from "../../../lib/federated-research";
 import { getResearchTopic, researchTopic } from "../../../lib/topic-research";
 import { IntakeError, intakeFailure, readIntake, takeBudget } from "../../../lib/intake";
 import { parseComparativeReference } from "../../../lib/interreligious";
-import { research } from "../../../lib/research";
+import {contextualResearch} from "../../../lib/contextual-research";
+import {readResearchContext,compileResearchContext} from "../../../lib/research-context";
 import { prepareSearchQuery } from "../../../lib/search-query";
 
 export async function POST(request: Request) {
   try {
     const body = await readIntake(request);
-    if (Object.keys(body).some(k=>!["query","topicId","depth"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth))) throw new IntakeError(400,"query_invalid");
+    if (Object.keys(body).some(k=>!["query","topicId","depth","context"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth))) throw new IntakeError(400,"query_invalid");
+    const context=readResearchContext(body.context);
+    if(!context||("topicId" in body&&body.context!==undefined))throw new IntakeError(400,"context_invalid");
     const depth=isDepth(body.depth)?body.depth:"compact";
     const provider=configuredAzbyka(()=>takeBudget("azbyka",6));
     if (typeof body.topicId === "string") {
@@ -19,9 +22,9 @@ export async function POST(request: Request) {
       if(!pack)throw new IntakeError(400,"topic_invalid");
       return Response.json(await withAzbyka(pack,pack.topic.question,depth,provider,pack.coverage.filter(c=>c.source.kind==="BIBLE_REFERENCE").map(c=>c.source.label)), {headers:{"cache-control":"no-store"}});
     }
-    if (typeof body.query !== "string" || (!parseComparativeReference(body.query) && !prepareSearchQuery(body.query))) throw new IntakeError(400, "query_invalid");
+    if (typeof body.query !== "string" || body.query.length>300 || !body.query.trim() || (!parseComparativeReference(body.query) && !prepareSearchQuery(body.query)&&!compileResearchContext(body.query,context).usedHistory)) throw new IntakeError(400, "query_invalid");
     await takeBudget("research", 30);
-    const pack = await research(body.query);
-    return Response.json(pack?await withAzbyka(pack,body.query,depth,provider):null, { headers: { "cache-control": "no-store" } });
+    const pack = await contextualResearch(body.query,context,depth,provider);
+    return Response.json(pack, { headers: { "cache-control": "no-store" } });
   } catch (error) { return intakeFailure(error); }
 }

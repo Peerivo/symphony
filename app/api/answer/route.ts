@@ -1,7 +1,8 @@
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
 import {withAzbyka,isDepth,researchDepths} from "../../../lib/federated-research";
 import {readIntake,takeBudget,intakeFailure,IntakeError} from "../../../lib/intake";
-import {research} from "../../../lib/research";
+import {contextualResearch} from "../../../lib/contextual-research";
+import {readResearchContext} from "../../../lib/research-context";
 import {researchTopic,getResearchTopic} from "../../../lib/topic-research";
 import {configuredModel} from "../../../lib/model-provider";
 import {synthesize} from "../../../lib/answer";
@@ -10,7 +11,9 @@ export async function POST(request:Request){
  try{
   const body=await readIntake(request);
   if(body.consent!==true)throw new IntakeError(400,"consent_required");
-  if(Object.keys(body).some(k=>!["consent","query","topicId","depth"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth)))throw new IntakeError(400,"query_invalid");
+  if(Object.keys(body).some(k=>!["consent","query","topicId","depth","context"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth)))throw new IntakeError(400,"query_invalid");
+  const context=readResearchContext(body.context);
+  if(!context||("topicId" in body&&body.context!==undefined))throw new IntakeError(400,"context_invalid");
   const isTopic=typeof body.topicId==="string";
   if(isTopic?!getResearchTopic(body.topicId as string):typeof body.query!=="string"||body.query.length>300)throw new IntakeError(400,"query_invalid");
   const model=configuredModel();
@@ -26,9 +29,8 @@ export async function POST(request:Request){
    const groups=pack.topic.comparative?["ISLAM","ORTHODOX_CHRISTIANITY"].map(tradition=>pack.coverage.filter(c=>c.source.tradition===tradition).flatMap(c=>c.evidenceIds)):[];
    return Response.json({pack,answer:await synthesize(pack.topic.question,pack.evidence,model,groups,researchDepths[depth].bytes)},{headers});
   }
-  const base=await research(body.query as string);
-  if(!base)throw new IntakeError(400,"query_invalid");
-  const pack=await withAzbyka(base,body.query as string,depth,provider);
-  return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes)},{headers});
+  const pack=await contextualResearch(body.query as string,context,depth,provider);
+  if(!pack)throw new IntakeError(400,"query_invalid");
+  return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,pack.context.purpose)},{headers});
  }catch(error){return intakeFailure(error)}
 }

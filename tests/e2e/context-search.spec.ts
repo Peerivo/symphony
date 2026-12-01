@@ -1,0 +1,24 @@
+import {test,expect} from "@playwright/test";
+test("opt-in verse context follows the dialogue and can be cleared",async({page,request})=>{
+ await page.goto("/research");
+ await page.getByRole("checkbox",{name:/Учитывать предыдущие/}).check();
+ const input=page.getByRole("textbox",{name:"Исследовательский вопрос"});
+ await input.fill("Почему в Вифезде исцелялся только первый?");
+ await page.getByRole("button",{name:"Собрать источники"}).click();
+ await expect(page.getByRole("heading",{name:"Понимание запроса"})).toBeVisible();
+ await expect(page.getByText("Темы: Исцеление в Вифезде")).toBeVisible();
+ await expect(page.getByRole("button",{name:"Очистить контекст"})).toBeVisible();
+ await input.fill("Почему?");
+ await page.getByRole("button",{name:"Собрать источники"}).click();
+ await expect(page.getByText("Учтены предыдущие библейские адреса.")).toBeVisible();
+ await page.getByRole("button",{name:"Очистить контекст"}).click();
+ await expect(page.getByRole("button",{name:"Очистить контекст"})).toHaveCount(0);
+ await input.fill("Как молиться?");
+ await page.getByRole("combobox",{name:"Цель вопроса"}).selectOption("practical");
+ await page.getByRole("button",{name:"Собрать источники"}).click();
+ await expect(page.getByText("Практическое применение · выбрано вами")).toBeVisible();
+ await expect(page.getByText("Темы: Молитва")).toBeVisible();
+ await expect(page.getByText("Учтены предыдущие библейские адреса.")).toHaveCount(0);
+ const bad=await request.post("/api/research",{headers:{origin:"http://127.0.0.1:34391"},data:{query:"Ин 5:4",context:{purpose:"auto",previousReferences:[],religion:"x"}}});
+ expect(bad.status()).toBe(400);
+});
