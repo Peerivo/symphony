@@ -1,0 +1,21 @@
+import {test,expect} from "@playwright/test";
+test("indexed Bible search, chapter context and evidence fallback",async({page,request})=>{
+ await page.goto("/search?q="+encodeURIComponent("старое вино лучше"));
+ await expect(page.getByRole("link",{name:"Luke.5.39",exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"Luke.5.39",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Luke · глава 5"})).toBeVisible();
+ await expect(page.locator("#v39")).toContainText("старое лучше");
+ await expect(page.locator("#v39").getByRole("link",{name:"Азбука веры ↗"})).toHaveAttribute("href","https://azbyka.ru/biblia/in/?Lk.5:39=");
+ await page.locator("#v39").getByRole("link",{name:"Исследовать стих"}).click();
+ await page.getByRole("button",{name:"Собрать источники"}).click();
+ await expect(page.getByText("Использован полнотекстовый индекс Синодального перевода (66 книг).")).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Синодальный перевод (индекс 66 книг) · Luke.5.39"})).toBeVisible();
+ await page.goto("/scripture");
+ await expect(page.getByText(/Дополнительные книги православного состава пока не включены/)).toBeVisible();
+ await expect(page.getByRole("link",{name:"John · 21 гл."})).toBeVisible();
+ expect((await page.goto("/scripture/John/99"))?.status()).toBe(404);
+ const res=await request.post("/api/research",{headers:{origin:"http://127.0.0.1:34391"},data:{query:"Почему в Вифезде исцелялся только первый?"}});
+ expect(res.status()).toBe(200);const pack=await res.json();
+ expect(pack.context.references[0]).toBe("John.5.4");
+ expect(pack.evidence.some((e:{id:string})=>e.id==="synodal:John.5.4")).toBe(true);
+});
