@@ -1,0 +1,16 @@
+{
+  "repository": "midvash/bible-data",
+  "revision": "9586bd8228a747962df1ee8692730422fb7eb2ec",
+  "upstreamSource": "https://ebible.org/find/details.php?id=russyn",
+  "retrievedAt": "2026-12-01",
+  "files": {
+    "metadata.json": "389248c5548daad5f27dec9ec5798c0f287ef8492edfbc7f7025c426040516ac",
+    "synodal.json": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+    "DATA-LICENSE.md": "e1b01be209da22833cef617006d79a57db14536ef7a936d5592849fe43dd7a78",
+    "SOURCES.md": "4030afa2c2bdca79cb2a4f8cc2bf17c42a6bc7d408c4e5c29bd3970ae117589e",
+    "lexicon.json": "be16f2d95f7599151c625e381089049cc10567adaee77acd2043f923a0ad0c4a"
+  },
+  "scope": "66 books, 1189 chapters, 31169 verses; not the complete Orthodox canon",
+  "verification": "34 of 35 seed verses byte-identical as strings; Ps.22.1 includes Psalm heading in this edition; no renumbering or replacement of seed",
+  "derivedIndex": "Generated deterministically by scripts/build-scripture-index.ts; not upstream source"
+}

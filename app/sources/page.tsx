@@ -1,3 +1,4 @@
+import {synodalEdition} from "../../lib/scripture-index";
 import { quranEdition } from "../../lib/quran";
 import { rightsLabel } from "../../lib/source-labels";
 import { db } from "../../lib/db";
@@ -12,6 +13,7 @@ export default async function Sources() {
       <small>Получено: {quranEdition.retrievedAt}</small><p className="checksum">SHA-256: {quranEdition.sha256}</p>
       <details><summary>Оригинальное уведомление об авторских правах</summary><pre className="source-notice">{quranEdition.copyrightNotice}</pre></details>
     </article>
+    <article className="evidence"><h2>{synodalEdition.title}</h2><p>31 169 стихов, 1 189 глав. Отдельная редакция, 66 книг; дополнительные книги православного состава пока не включены.</p><p><a href={synodalEdition.url}>Зафиксированный источник ↗</a> · <a href={synodalEdition.rights}>Декларация прав ↗</a></p><p className="checksum">SHA-256: {synodalEdition.sha256}</p></article>
     {!sources.length && <p>Опубликованных источников пока нет.</p>}
     {sources.map(source => <article className="evidence" key={source.id}><h2>{source.name}</h2>
       <p><a href={source.canonicalUrl!} rel="noreferrer">К первоисточнику ↗</a></p>

@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {buildLexicon} from "../lib/scripture-lexicon";
+const dir="fixtures/sources/synodal";
+const raw=readFileSync(dir+"/synodal.json"),sourceSha256=createHash("sha256").update(raw).digest("hex");
+const texts=JSON.parse(raw.toString("utf8")).books.flatMap((b:any)=>b.chapters.flatMap((c:any)=>c.verses.map((v:any)=>v.text)));
+if(sourceSha256!=="553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4"||texts.length!==31169)throw Error("unexpected edition");
+const serialized=JSON.stringify(buildLexicon(texts,sourceSha256))+"\n";
+writeFileSync(dir+"/lexicon.json",serialized);
+console.log(createHash("sha256").update(serialized).digest("hex"));

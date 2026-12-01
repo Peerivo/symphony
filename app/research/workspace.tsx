@@ -4,7 +4,7 @@ import type {PageReceipt} from "../../lib/azbyka-provider";
 import type {ResearchDepth} from "../../lib/federated-research";
 import type {ResearchPurpose} from "../../lib/research-context";
 import type {Evidence} from "../../lib/research";
-type Pack={context?:{purpose:string;purposeSource:string;topics:{id:string;label:string}[];references:string[];usedHistory:boolean;needsClarification:boolean};azbyka?:{depth:ResearchDepth;sourceBudgetBytes:number;references:string[];pages:PageReceipt[];unfetched:string[];selectedFragments:number};evidence:Evidence[];evidenceStatus:string;coverage?:{source:{id:string;label:string;url:string};status:string;missing:string[]}[]};
+type Pack={indexStatus?:string;context?:{purpose:string;purposeSource:string;topics:{id:string;label:string}[];references:string[];usedHistory:boolean;needsClarification:boolean};azbyka?:{depth:ResearchDepth;sourceBudgetBytes:number;references:string[];pages:PageReceipt[];unfetched:string[];selectedFragments:number};evidence:Evidence[];evidenceStatus:string;coverage?:{source:{id:string;label:string;url:string};status:string;missing:string[]}[]};
 type Answer={status:string;statements:{text:string;citations:{evidenceId:string;quote:string}[]}[]};
 const labels:Record<string,string>={METADATA:"Авторы и ссылки получены",TEXT_PERMITTED:"Разрешённые фрагменты получены",ROBOTS_DENIED:"Автоматический доступ запрещён",RATE_LIMITED:"Лимит источника",LAYOUT_UNRECOGNIZED:"Структура страницы изменилась",UNAVAILABLE:"Источник недоступен",TEXT_AVAILABLE:"Текст доступен",PARTIAL_TEXT:"Текст доступен частично",LINK_ONLY:"Только ссылка",NOT_AVAILABLE:"Текст ещё не импортирован",PROVIDER_UNAVAILABLE:"Источник недоступен",DRAFT_AI:"Черновик ИИ — не проверен редакцией",INSUFFICIENT_EVIDENCE:"Недостаточно текстовых доказательств",CITATION_VALIDATION_FAILED:"Ответ отклонён: цитаты не прошли проверку",MODEL_UNAVAILABLE:"Модель недоступна",ai_disabled:"ИИ пока не подключён",rate_limited:"Лимит запросов, повторите позже"};
 export default function Workspace({topicId,title,initialQuery}:{topicId?:string;title?:string;initialQuery:string}){
@@ -51,6 +51,7 @@ export default function Workspace({topicId,title,initialQuery}:{topicId?:string;
     {pack.context.needsClarification&&<p>Уточните тему или укажите стих: уверенного совпадения пока нет.</p>}
     {!!pack.context.references.length&&<p>Места для проверки: {pack.context.references.map(r=><span key={r}><a href={"/search?q="+encodeURIComponent(r)}>{r}</a> · </span>)}</p>}
    </div>}
+   {pack.indexStatus==="AVAILABLE"&&<p>Использован полнотекстовый индекс Синодального перевода (66 книг).</p>}{pack.indexStatus==="UNAVAILABLE"&&<p>Полнотекстовый индекс временно недоступен.</p>}
    <h2>Проверяемые материалы</h2>{!pack.evidence.length&&<p>Доступных текстов пока недостаточно. Ответ не выдумывается.</p>}
    {pack.evidence.map(e=><article key={e.id} id={"evidence-"+e.id} className="evidence"><h3>{e.source} · {e.locator}</h3><blockquote lang={e.language} dir={e.language==="ar"?"rtl":undefined}>{e.text}</blockquote><small>{e.attribution} {e.edition} {e.truncated?"· Фрагмент сокращён":""}</small><p><a href={e.url} rel="noreferrer">Первоисточник ↗</a></p></article>)}
    {pack.azbyka&&<section><h2>Азбука веры · толкования по стихам</h2>

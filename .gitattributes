@@ -1,1 +1,4 @@
 fixtures/sources/tanzil/quran-uthmani.txt -text -diff
+
+fixtures/sources/synodal/synodal.json -text -diff
+fixtures/sources/synodal/lexicon.json -text -diff

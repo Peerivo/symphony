@@ -1,3 +1,4 @@
+import {searchIndex,synodalEdition} from "../../lib/scripture-index";
 import { quranEdition } from "../../lib/quran";
 import { searchCorpus } from "../../lib/search";
 import { comparativeContext } from "../../lib/interreligious";
@@ -9,8 +10,10 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
   const { q: rawQuery = "" } = await searchParams;
   const q = (typeof rawQuery === "string" ? rawQuery : rawQuery[0] || "").slice(0, 500);
   const comparative = comparativeContext(q);
-  const results = q && !comparative ? await searchCorpus(q) : { verses: [], questions: [], claims: [], fragments: [] };
-  const links = researchLinks(q, results.verses.map(v => v.osis));
+  const results = q && !comparative ? await searchCorpus(q).catch(()=>({verses:[],questions:[],claims:[],fragments:[]})) : { verses: [], questions: [], claims: [], fragments: [] };
+  let indexed:ReturnType<typeof searchIndex>=[],indexUnavailable=false;
+  if(q&&!comparative)try{indexed=searchIndex(q).filter(v=>!results.verses.some(x=>x.osis===v.osis))}catch{indexUnavailable=true}
+  const links = researchLinks(q, [...results.verses.map(v => v.osis),...indexed.map(v=>v.osis)]);
   const total = results.verses.length + results.questions.length + results.claims.length + results.fragments.length;
 
   return (
@@ -24,10 +27,10 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
       </form>
 
       {q && <p><a href={"/research?q="+encodeURIComponent(q)}>Собрать материалы для исследования →</a></p>}
-      {q && !comparative && total === 0 && (
+      {q && !comparative && total === 0 && indexed.length===0 && (
         <section className="result">
           <h2>В корпусе пока нет готового совпадения</h2>
-          <p>Попробуйте ссылку на стих или слова из цитаты. Стартовый корпус содержит 35 стихов; отсутствие совпадения не означает, что такого места нет в полном тексте.</p>
+          <p>Попробуйте ссылку на стих или слова из цитаты. Отсутствие совпадения в индексе не означает, что такого места нет в Писании.</p>
         </section>
       )}
 
@@ -64,6 +67,10 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         </article>)}
       </section>}
 
+      {indexUnavailable&&<p>Индекс 66 книг временно недоступен.</p>}
+      {indexed.length>0&&<section className="result"><p className="eyebrow">ДОПОЛНИТЕЛЬНЫЙ ИНДЕКС</p><h2>Синодальный перевод · 66 книг</h2><p>Отдельная редакция; не заменяет проверенные связи графа.</p>
+      {indexed.map(v=><article className="evidence" key={v.osis}><h3><a href={"/scripture/"+v.book+"/"+v.chapter+"#v"+v.number}>{v.osis}</a></h3><p>{v.text}</p><small>{synodalEdition.title}</small><p><a href={"/research?q="+encodeURIComponent(v.osis)}>Исследовать толкования →</a></p></article>)}
+      </section>}
       {results.questions.length > 0 && <section className="result">
         <p className="eyebrow">ВОПРОСЫ</p>
         <h2>Люди спрашивают</h2>
