@@ -1,3 +1,4 @@
+import {retrieveScripture} from "../../lib/concept-retrieval";
 import {searchIndex,synodalEdition} from "../../lib/scripture-index";
 import { quranEdition } from "../../lib/quran";
 import { searchCorpus } from "../../lib/search";
@@ -12,7 +13,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
   const comparative = comparativeContext(q);
   const results = q && !comparative ? await searchCorpus(q).catch(()=>({verses:[],questions:[],claims:[],fragments:[]})) : { verses: [], questions: [], claims: [], fragments: [] };
   let indexed:ReturnType<typeof searchIndex>=[],indexUnavailable=false;
-  if(q&&!comparative)try{indexed=searchIndex(q).filter(v=>!results.verses.some(x=>x.osis===v.osis))}catch{indexUnavailable=true}
+  if(q&&!comparative)try{indexed=retrieveScripture(q,undefined,results.verses.map(v=>v.osis)).verses.filter(v=>!results.verses.some(x=>x.osis===v.osis))}catch{indexUnavailable=true}
   const links = researchLinks(q, [...results.verses.map(v => v.osis),...indexed.map(v=>v.osis)]);
   const total = results.verses.length + results.questions.length + results.claims.length + results.fragments.length;
 
