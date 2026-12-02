@@ -4,7 +4,7 @@ import type {PageReceipt} from "../../lib/azbyka-provider";
 import type {ResearchDepth} from "../../lib/federated-research";
 import type {ResearchPurpose} from "../../lib/research-context";
 import type {Evidence} from "../../lib/research";
-type Pack={indexStatus?:string;context?:{purpose:string;purposeSource:string;topics:{id:string;label:string}[];references:string[];usedHistory:boolean;needsClarification:boolean};azbyka?:{depth:ResearchDepth;sourceBudgetBytes:number;references:string[];pages:PageReceipt[];unfetched:string[];selectedFragments:number};evidence:Evidence[];evidenceStatus:string;coverage?:{source:{id:string;label:string;url:string};status:string;missing:string[]}[]};
+type Pack={indexStatus?:string;context?:{purpose:string;purposeSource:string;topics:{id:string;label:string}[];concepts?:{id:string;label:string;phrase:string}[];references:string[];usedHistory:boolean;needsClarification:boolean};azbyka?:{depth:ResearchDepth;sourceBudgetBytes:number;references:string[];pages:PageReceipt[];unfetched:string[];selectedFragments:number};evidence:Evidence[];evidenceStatus:string;coverage?:{source:{id:string;label:string;url:string};status:string;missing:string[]}[]};
 type Answer={status:string;statements:{text:string;citations:{evidenceId:string;quote:string}[]}[]};
 const labels:Record<string,string>={METADATA:"Авторы и ссылки получены",TEXT_PERMITTED:"Разрешённые фрагменты получены",ROBOTS_DENIED:"Автоматический доступ запрещён",RATE_LIMITED:"Лимит источника",LAYOUT_UNRECOGNIZED:"Структура страницы изменилась",UNAVAILABLE:"Источник недоступен",TEXT_AVAILABLE:"Текст доступен",PARTIAL_TEXT:"Текст доступен частично",LINK_ONLY:"Только ссылка",NOT_AVAILABLE:"Текст ещё не импортирован",PROVIDER_UNAVAILABLE:"Источник недоступен",DRAFT_AI:"Черновик ИИ — не проверен редакцией",INSUFFICIENT_EVIDENCE:"Недостаточно текстовых доказательств",CITATION_VALIDATION_FAILED:"Ответ отклонён: цитаты не прошли проверку",MODEL_UNAVAILABLE:"Модель недоступна",ai_disabled:"ИИ пока не подключён",rate_limited:"Лимит запросов, повторите позже"};
 export default function Workspace({topicId,title,initialQuery}:{topicId?:string;title?:string;initialQuery:string}){
@@ -47,6 +47,7 @@ export default function Workspace({topicId,title,initialQuery}:{topicId?:string;
    {pack.context&&<div><h2>Понимание запроса</h2>
     <p>{({reference:"Поиск места",exegesis:"Толкование",comparison:"Сопоставление",practical:"Практическое применение"} as Record<string,string>)[pack.context.purpose]??pack.context.purpose} · {pack.context.purposeSource==="USER_SELECTED"?"выбрано вами":"предварительная гипотеза по вопросу"}</p>
     {!!pack.context.topics.length&&<p>Темы: {pack.context.topics.map(t=>t.label).join(" · ")}</p>}
+    {!!pack.context.concepts?.length&&<p>Смысловые понятия: {pack.context.concepts.map(c=>c.label).join(" · ")}. Это поисковые гипотезы, не выводы о человеке.</p>}
     {pack.context.usedHistory&&<p>Учтены предыдущие библейские адреса.</p>}
     {pack.context.needsClarification&&<p>Уточните тему или укажите стих: уверенного совпадения пока нет.</p>}
     {!!pack.context.references.length&&<p>Места для проверки: {pack.context.references.map(r=><span key={r}><a href={"/search?q="+encodeURIComponent(r)}>{r}</a> · </span>)}</p>}
