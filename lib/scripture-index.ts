@@ -64,3 +64,35 @@ export function indexedEvidence(osis:string):Evidence|null{
  const v=indexedVerse(osis);if(!v)return null;
  return {id:"synodal:"+osis,kind:"SCRIPTURE",text:v.text,truncated:false,source:"Синодальный перевод (индекс 66 книг)",url:synodalEdition.url,locator:osis,osis,edition:synodalEdition.title,language:"ru",checksum:"sha256:"+synodalEdition.sha256,rightsEvidence:synodalEdition.rights,modelEligible:true};
 }
+
+// Sparse TF-IDF cosine over the existing precomputed verse-by-term matrix.
+// This is a vector retrieval baseline, not a neural embedding model.
+let vectorNorms:Float64Array|undefined;
+export function searchSparseVectors(query:string,limit=12):Verse[]{
+ const q=prepareSearchQuery(query);if(!q)return [];
+ if(q.reference)return searchIndex(query,limit);
+ const ix=getIndex(),lex=getLexicon(),n=ix.rows.length;
+ const idf=(df:number)=>Math.log(1+(n-df+.5)/(df+.5));
+ if(!vectorNorms){
+  const norms=new Float64Array(n);
+  for(const list of Object.values(lex.postings)){
+   const weight=idf(list.length/2);
+   for(let i=0;i<list.length;i+=2){const w=(1+Math.log(list[i+1]))*weight;norms[list[i]]+=w*w}
+  }
+  for(let i=0;i<n;i++)norms[i]=Math.sqrt(norms[i]);
+  vectorNorms=norms;
+ }
+ const dots=new Map<number,number>(),matches=new Map<number,number>();
+ const terms=[...new Set(q.terms.map(stem))];
+ let qnorm=0;
+ for(const t of terms){
+  const list=Object.hasOwn(lex.postings,t)?lex.postings[t]:undefined;if(!list)continue;
+  const w=idf(list.length/2);qnorm+=w*w;
+  for(let i=0;i<list.length;i+=2){const id=list[i];dots.set(id,(dots.get(id)??0)+(1+Math.log(list[i+1]))*w*w);matches.set(id,(matches.get(id)??0)+1)}
+ }
+ if(!qnorm)return [];
+ return [...dots].filter(([i])=>vectorNorms![i]>0&&(matches.get(i)??0)>=Math.min(2,terms.length))
+ .map(([i,d])=>({i,score:d/(Math.sqrt(qnorm)*vectorNorms![i])}))
+ .sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,Math.min(24,Math.max(1,Math.floor(limit)))).map(x=>ix.rows[x.i]);
+}
+export function indexedAddresses(){return getIndex().rows.map(v=>v.osis)}

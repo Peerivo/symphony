@@ -112,3 +112,8 @@ M1 должен дать:
 ### Смысловые понятия и оценка поиска
 
 26 локальных понятий со связанными библейскими адресами расширяют тематический словарь и BM25. Точная ссылка, контекст продолжения разговора и близкая к дословной цитата имеют приоритет. Поисковые гипотезы видны пользователю и не являются богословскими утверждениями или выводами о личности. Нейросетевая модель пока не подключена. Воспроизводимая проверка: node --import tsx scripts/evaluate-concept-search.ts [fixtures/evaluation/concept-challenge-v1.json].
+
+
+### Независимый от модели скилл исследования Писания
+
+Кандидат общего скилла: skills/peerivo-scripture-research/SKILL.md. Скилл выполняет поиск по проверенной sparse TF-IDF базе и принимает готовый dense-индекс, рассчитанный вне REG.RU. Скрипт не вызывает внешнюю модель: node --import tsx scripts/scripture-skill.ts (JSON на stdin). Поля query, context, maxBytes, optional topicId и queryEmbedding; ответ содержит modelInput, evidence, commentaryLinks, goal. Повторный запуск с answer проверяет точные цитаты. Инструкция импорта: skills/peerivo-scripture-research/VECTOR_INDEX.md.
