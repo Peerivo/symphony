@@ -1,5 +1,5 @@
 import {findQuoteCandidate,matchConcepts,rankCandidates} from "./concept-retrieval";
-import {indexedEvidence,searchIndex} from "./scripture-index";
+import {indexedEvidence,searchIndex,searchSparseVectors} from "./scripture-index";
 import {research,buildEvidence,type Evidence} from "./research";
 import {searchCorpus} from "./search";
 import {compileResearchContext,type ResearchContext} from "./research-context";
@@ -17,7 +17,9 @@ export async function contextualResearch(query:string,context:ResearchContext,de
   catch{indexStatus="UNAVAILABLE"}
  }
  const concepts=plan.explicitReferences.length||plan.usedHistory?[]:matchConcepts(query);
- const ranked=rankCandidates(plan,lexical,indexRefs,concepts,12,findQuoteCandidate(query,indexRefs));
+ let sparse:string[]=[];
+ if(useIndex&&indexStatus==="AVAILABLE"&&!plan.usedHistory&&!plan.explicitReferences.length)try{sparse=searchSparseVectors(query).map(v=>v.osis)}catch{/* Lexical ranking remains available. */}
+ const ranked=rankCandidates(plan,lexical,indexRefs,concepts,12,findQuoteCandidate(query,indexRefs),undefined,sparse);
  const evidence:Evidence[]=[];
  let remaining=16000;
  const add=(e:Evidence)=>{

@@ -1,3 +1,4 @@
+import {dialogueGoal} from "../../../lib/dialogue-plan";
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
 import {withAzbyka,isDepth,researchDepths} from "../../../lib/federated-research";
 import {readIntake,takeBudget,intakeFailure,IntakeError} from "../../../lib/intake";
@@ -31,6 +32,6 @@ export async function POST(request:Request){
   }
   const pack=await contextualResearch(body.query as string,context,depth,provider);
   if(!pack)throw new IntakeError(400,"query_invalid");
-  return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,pack.context.purpose)},{headers});
+  return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
  }catch(error){return intakeFailure(error)}
 }
