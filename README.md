@@ -117,3 +117,5 @@ M1 должен дать:
 ### Независимый от модели скилл исследования Писания
 
 Кандидат общего скилла: skills/peerivo-scripture-research/SKILL.md. Скилл выполняет поиск по проверенной sparse TF-IDF базе и принимает готовый dense-индекс, рассчитанный вне REG.RU. Скрипт не вызывает внешнюю модель: node --import tsx scripts/scripture-skill.ts (JSON на stdin). Поля query, context, maxBytes, optional topicId и queryEmbedding; ответ содержит modelInput, evidence, commentaryLinks, goal. Повторный запуск с answer проверяет точные цитаты. Инструкция импорта: skills/peerivo-scripture-research/VECTOR_INDEX.md.
+
+Скилл поддерживает необязательный searchExpansion (до 3 поисковых фраз и 6 существующих адресов OSIS), проверяемое расширение запроса и retrievalPlan; внешние модели не вызываются автоматически.
