@@ -1,3 +1,4 @@
+import {expansionCandidates,reformulateQuestion} from "./search-expansion";
 import {verifiedSemanticRanks} from "./semantic-rank";
 import {normalizeSearchText,prepareSearchQuery,parseReference} from "./search-query";
 import {stem} from "./scripture-lexicon";
@@ -54,14 +55,14 @@ export function findQuoteCandidate(query:string,index:readonly string[]){
  }
  return null;
 }
-export function rankCandidates(plan:ReturnType<typeof compileResearchContext>,lexical:readonly string[],index:readonly string[],matches:readonly ConceptMatch[],limit=12,quote:string|null=null,semantic:unknown=undefined,sparse:readonly string[]=[]){
+export function rankCandidates(plan:ReturnType<typeof compileResearchContext>,lexical:readonly string[],index:readonly string[],matches:readonly ConceptMatch[],limit=12,quote:string|null=null,semantic:unknown=undefined,sparse:readonly string[]=[],expanded:readonly string[]=[]){
  if(plan.scope==="COMPARATIVE_REFERENCE")return [];
  if(plan.explicitReferences.length)return plan.explicitReferences.slice(0,limit);
  if(plan.usedHistory)return plan.references.slice(0,limit);
  const {primary,adjacent}=conceptReferences(matches);
  const preferred=quote?[quote]:plan.topics.length?[plan.references[0]]:matches.length?[primary[0]]:[];
  const neural=semantic===undefined?[]:verifiedSemanticRanks(semantic)??[];
- const ranked=fuseReferences([plan.references,lexical,index,primary,neural,sparse],limit);
+ const ranked=fuseReferences([plan.references,lexical,index,primary,neural,sparse,expanded],limit);
  return [...new Set([...preferred,...ranked,...adjacent])].filter(Boolean).slice(0,limit);
 }
 export function retrieveScripture(query:string,context:ResearchContext={purpose:"auto",previousReferences:[]},lexical:readonly string[]=[],limit=12){
@@ -70,6 +71,9 @@ export function retrieveScripture(query:string,context:ResearchContext={purpose:
  const matches=plan.explicitReferences.length||plan.usedHistory?[]:matchConcepts(query);
  const index=plan.usedHistory?[]:searchIndex(query).map(v=>v.osis);
  const sparse=plan.usedHistory||plan.explicitReferences.length?[]:searchSparseVectors(query).map(v=>v.osis);
- const references=parseReference(query)?index.slice(0,limit):rankCandidates(plan,lexical,index,matches,limit,findQuoteCandidate(query,index),undefined,sparse);
+ const reformulated=plan.usedHistory||plan.explicitReferences.length?[]:reformulateQuestion(query);
+ const expanded=expansionCandidates(reformulated);
+ const quote=findQuoteCandidate(query,index)??reformulated.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean)??null;
+ const references=parseReference(query)?index.slice(0,limit):rankCandidates(plan,lexical,index,matches,limit,quote,undefined,sparse,expanded);
  return {plan,matches,references,verses:references.flatMap(r=>{const v=indexedVerse(r);return v?[v]:[]})};
 }
