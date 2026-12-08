@@ -1,0 +1,1953 @@
+{
+  "version": 1,
+  "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+  "baselineRevision": "0b0d9f30b6f25bc1161f1d9fc737ec1405d87094",
+  "cases": [
+    {
+      "id": "concept-queries-v1:0",
+      "split": "development",
+      "query": "Как быть, если хочется всем нравиться и искать одобрения окружающих?",
+      "expected": [
+        "Luke.6.26",
+        "John.5.44",
+        "Gal.1.10"
+      ],
+      "baseline": [
+        "Luke.6.26",
+        "Deut.4.29",
+        "1Chr.14.8",
+        "1Sam.27.1",
+        "John.5.44",
+        "Gal.1.10",
+        "Matt.6.1",
+        "Matt.23.27",
+        "Luke.18.14"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Luke.6.26",
+      "bm25": [
+        "Deut.4.29",
+        "1Chr.14.8",
+        "1Sam.27.1"
+      ],
+      "sparse": [
+        "Deut.4.29",
+        "1Chr.14.8",
+        "1Sam.27.1"
+      ],
+      "conceptRefs": [
+        "Luke.6.26",
+        "John.5.44",
+        "Gal.1.10",
+        "Matt.6.1"
+      ],
+      "adjacent": [
+        "Matt.23.27",
+        "Luke.18.14"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:1",
+      "split": "development",
+      "query": "Человек старается казаться святым перед другими",
+      "expected": [
+        "Matt.23.27",
+        "Matt.6.1",
+        "Matt.6.5"
+      ],
+      "baseline": [
+        "Matt.23.27",
+        "1Cor.16.20",
+        "2Cor.13.12",
+        "Rom.16.16",
+        "Acts.9.13",
+        "Prov.22.29",
+        "Prov.18.12",
+        "Ezek.14.1",
+        "Col.3.9",
+        "Rom.12.17",
+        "Matt.6.1",
+        "Matt.6.5"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.23.27",
+      "bm25": [
+        "1Cor.16.20",
+        "2Cor.13.12",
+        "Rom.16.16",
+        "Prov.18.12",
+        "Prov.22.29",
+        "Acts.9.13",
+        "Col.3.9",
+        "Ezek.14.1",
+        "Rom.12.17",
+        "Prov.19.6",
+        "Prov.27.17",
+        "Prov.29.5"
+      ],
+      "sparse": [
+        "2Cor.13.12",
+        "1Cor.16.20",
+        "Rom.16.16",
+        "Acts.9.13",
+        "Prov.22.29",
+        "Ezek.14.1",
+        "2Pet.1.21",
+        "Col.3.9",
+        "Prov.18.12",
+        "Rom.12.17",
+        "Acts.11.11",
+        "Ezek.12.3"
+      ],
+      "conceptRefs": [
+        "Matt.23.27",
+        "Matt.6.1",
+        "Matt.6.5",
+        "Luke.18.11"
+      ],
+      "adjacent": [
+        "Luke.6.26",
+        "Luke.18.14"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:2",
+      "split": "development",
+      "query": "Почему нельзя считать себя лучше остальных?",
+      "expected": [
+        "Luke.18.14",
+        "Phil.2.3",
+        "Jas.4.6"
+      ],
+      "baseline": [
+        "Luke.18.14",
+        "Eccl.1.15",
+        "Prov.12.9",
+        "Num.16.3",
+        "1Sam.1.8",
+        "2Sam.14.14",
+        "2Sam.14.13",
+        "Mal.3.15",
+        "Heb.11.16",
+        "Matt.18.9",
+        "2Chr.25.19",
+        "Phil.2.3"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Luke.18.14",
+      "bm25": [
+        "Eccl.1.15",
+        "Prov.12.9",
+        "Mal.3.15",
+        "2Sam.14.14",
+        "Num.16.3",
+        "1Sam.1.8",
+        "2Sam.14.13",
+        "Heb.11.16",
+        "2Chr.25.19",
+        "Matt.18.9",
+        "Hos.10.1",
+        "Gal.4.9"
+      ],
+      "sparse": [
+        "Eccl.1.15",
+        "Num.16.3",
+        "1Sam.1.8",
+        "Prov.12.9",
+        "2Sam.14.14",
+        "2Sam.14.13",
+        "Heb.11.16",
+        "Matt.5.30",
+        "Matt.18.9",
+        "Matt.5.29",
+        "Mal.3.15",
+        "2Chr.25.19"
+      ],
+      "conceptRefs": [
+        "Luke.18.14",
+        "Phil.2.3",
+        "Jas.4.6"
+      ],
+      "adjacent": [
+        "Matt.23.27"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:3",
+      "split": "development",
+      "query": "Мне хочется отплатить своему обидчику той же монетой",
+      "expected": [
+        "Rom.12.19",
+        "Rom.12.21",
+        "1Pet.3.9"
+      ],
+      "baseline": [
+        "Rom.12.19",
+        "1Sam.14.1",
+        "Deut.19.21",
+        "2Kgs.4.38",
+        "Exod.12.4",
+        "Rom.12.21",
+        "Matt.5.44",
+        "1Pet.3.9",
+        "Eph.4.32",
+        "Jas.1.19"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Rom.12.19",
+      "bm25": [
+        "1Sam.14.1",
+        "Deut.19.21",
+        "2Kgs.4.38",
+        "Exod.12.4"
+      ],
+      "sparse": [
+        "Deut.19.21",
+        "1Sam.14.1",
+        "2Kgs.4.38",
+        "Exod.12.4"
+      ],
+      "conceptRefs": [
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44",
+        "1Pet.3.9"
+      ],
+      "adjacent": [
+        "Eph.4.32",
+        "Jas.1.19"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:4",
+      "split": "development",
+      "query": "Как отпустить давнюю обиду на родного человека?",
+      "expected": [
+        "Eph.4.32",
+        "Col.3.13",
+        "Matt.18.22"
+      ],
+      "baseline": [
+        "Eph.4.32",
+        "Matt.18.22",
+        "Col.3.13",
+        "Rom.12.19",
+        "Jas.1.19"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Eph.4.32",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Eph.4.32",
+        "Matt.18.22",
+        "Col.3.13"
+      ],
+      "adjacent": [
+        "Rom.12.19",
+        "Jas.1.19"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:5",
+      "split": "development",
+      "query": "Что говорит Писание о том, когда теряешь самообладание?",
+      "expected": [
+        "Jas.1.19",
+        "Jas.1.20",
+        "Prov.16.32"
+      ],
+      "baseline": [
+        "Jas.1.19",
+        "Rom.10.11",
+        "John.19.37",
+        "Rom.4.3",
+        "John.19.28",
+        "1Tim.5.18",
+        "Rom.10.8",
+        "Jas.4.5",
+        "John.12.22",
+        "Gal.4.30",
+        "Rom.9.17",
+        "Ezek.47.23"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Jas.1.19",
+      "bm25": [
+        "Rom.10.11",
+        "John.19.37",
+        "Rom.4.3",
+        "1Tim.5.18",
+        "John.12.22",
+        "John.19.28",
+        "Jas.4.5",
+        "Rom.10.8",
+        "Gal.4.30",
+        "Ezek.47.23",
+        "Rom.9.17",
+        "Rom.11.2"
+      ],
+      "sparse": [
+        "Rom.10.11",
+        "John.19.37",
+        "Rom.4.3",
+        "John.19.28",
+        "Rom.10.8",
+        "Jas.4.5",
+        "Gal.4.30",
+        "Rom.9.17",
+        "1Tim.5.18",
+        "Rom.11.2",
+        "John.12.22",
+        "Ezek.47.23"
+      ],
+      "conceptRefs": [
+        "Jas.1.19",
+        "Jas.1.20",
+        "Eph.4.26",
+        "Prov.16.32"
+      ],
+      "adjacent": [
+        "Rom.12.19",
+        "Jas.3.5"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:6",
+      "split": "development",
+      "query": "Стоит ли распускать слухи о человеке за его спиной?",
+      "expected": [
+        "Jas.3.5",
+        "Eph.4.29",
+        "Matt.12.36"
+      ],
+      "baseline": [
+        "Jas.3.5",
+        "Gen.24.30",
+        "Josh.5.13",
+        "Eph.4.29",
+        "Matt.12.36",
+        "Prov.18.21",
+        "Jas.1.19",
+        "Matt.7.3"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Jas.3.5",
+      "bm25": [
+        "Gen.24.30",
+        "Josh.5.13"
+      ],
+      "sparse": [
+        "Gen.24.30",
+        "Josh.5.13"
+      ],
+      "conceptRefs": [
+        "Jas.3.5",
+        "Eph.4.29",
+        "Matt.12.36",
+        "Prov.18.21"
+      ],
+      "adjacent": [
+        "Jas.1.19",
+        "Matt.7.3"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:7",
+      "split": "development",
+      "query": "Замечаю чужие недостатки, а своих не вижу",
+      "expected": [
+        "Matt.7.3",
+        "Matt.7.1",
+        "Rom.2.1"
+      ],
+      "baseline": [
+        "Matt.7.3",
+        "Job.4.18",
+        "Matt.7.1",
+        "Rom.2.1",
+        "Luke.18.14",
+        "Jas.3.5"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.7.3",
+      "bm25": [
+        "Job.4.18"
+      ],
+      "sparse": [
+        "Job.4.18"
+      ],
+      "conceptRefs": [
+        "Matt.7.3",
+        "Matt.7.1",
+        "Rom.2.1"
+      ],
+      "adjacent": [
+        "Luke.18.14",
+        "Jas.3.5"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:8",
+      "split": "development",
+      "query": "Почему нельзя пройти мимо того, кто нуждается в помощи?",
+      "expected": [
+        "Luke.10.33",
+        "Matt.25.40",
+        "Prov.19.17"
+      ],
+      "baseline": [
+        "Matt.25.40",
+        "Luke.10.33",
+        "Prov.19.17",
+        "Jas.2.16",
+        "2Cor.9.7"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.25.40",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Matt.25.40",
+        "Luke.10.33",
+        "Prov.19.17",
+        "Jas.2.16"
+      ],
+      "adjacent": [
+        "2Cor.9.7"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:9",
+      "split": "development",
+      "query": "Как правильно давать деньги от сердца, а не из обязанности?",
+      "expected": [
+        "2Cor.9.7",
+        "Acts.20.35"
+      ],
+      "baseline": [
+        "2Cor.9.7",
+        "Deut.15.10",
+        "Acts.20.35",
+        "Luke.21.4",
+        "Prov.11.25",
+        "Matt.25.40",
+        "1Tim.6.10"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "2Cor.9.7",
+      "bm25": [
+        "Deut.15.10"
+      ],
+      "sparse": [
+        "Deut.15.10"
+      ],
+      "conceptRefs": [
+        "2Cor.9.7",
+        "Acts.20.35",
+        "Luke.21.4",
+        "Prov.11.25"
+      ],
+      "adjacent": [
+        "Matt.25.40",
+        "1Tim.6.10"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:10",
+      "split": "development",
+      "query": "Что если богатство становится важнее всего?",
+      "expected": [
+        "1Tim.6.10",
+        "Matt.6.24",
+        "Luke.12.15"
+      ],
+      "baseline": [
+        "1Tim.6.10",
+        "Matt.6.24",
+        "Luke.12.15",
+        "Matt.19.24",
+        "2Cor.9.7"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "1Tim.6.10",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "1Tim.6.10",
+        "Matt.6.24",
+        "Luke.12.15",
+        "Matt.19.24"
+      ],
+      "adjacent": [
+        "2Cor.9.7"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:11",
+      "split": "development",
+      "query": "Постоянно переживаю о том, что случится завтра",
+      "expected": [
+        "Matt.6.34",
+        "Phil.4.6",
+        "1Pet.5.7"
+      ],
+      "baseline": [
+        "Matt.6.34",
+        "Lev.15.32",
+        "Jas.4.14",
+        "Phil.4.6",
+        "1Pet.5.7",
+        "Rom.12.12"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.6.34",
+      "bm25": [
+        "Lev.15.32",
+        "Jas.4.14"
+      ],
+      "sparse": [
+        "Jas.4.14",
+        "Lev.15.32"
+      ],
+      "conceptRefs": [
+        "Matt.6.34",
+        "Phil.4.6",
+        "1Pet.5.7"
+      ],
+      "adjacent": [
+        "Rom.12.12"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:12",
+      "split": "development",
+      "query": "Что читать, когда опускаются руки и нет сил ждать?",
+      "expected": [
+        "Rom.12.12",
+        "Rom.5.3",
+        "Heb.10.36"
+      ],
+      "baseline": [
+        "Rom.12.12",
+        "Rom.5.3",
+        "Jas.1.3",
+        "Heb.10.36",
+        "Matt.6.34"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Rom.12.12",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Rom.12.12",
+        "Rom.5.3",
+        "Jas.1.3",
+        "Heb.10.36"
+      ],
+      "adjacent": [
+        "Matt.6.34"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:13",
+      "split": "development",
+      "query": "Как устоять перед сильным соблазном?",
+      "expected": [
+        "1Cor.10.13",
+        "Jas.1.14",
+        "Matt.26.41"
+      ],
+      "baseline": [
+        "1Cor.10.13",
+        "2Kgs.10.4",
+        "Job.41.2",
+        "Ezek.14.3",
+        "Ezek.14.4",
+        "Ezek.14.7",
+        "Jas.1.14",
+        "Matt.26.41",
+        "Rom.12.2"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "1Cor.10.13",
+      "bm25": [
+        "2Kgs.10.4",
+        "Job.41.2",
+        "Ezek.14.3",
+        "Ezek.14.4",
+        "Ezek.14.7"
+      ],
+      "sparse": [
+        "2Kgs.10.4",
+        "Job.41.2",
+        "Ezek.14.3",
+        "Ezek.14.4",
+        "Ezek.14.7"
+      ],
+      "conceptRefs": [
+        "1Cor.10.13",
+        "Jas.1.14",
+        "Matt.26.41"
+      ],
+      "adjacent": [
+        "Rom.12.2"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:14",
+      "split": "development",
+      "query": "Можно ли поменять привычный образ мыслей?",
+      "expected": [
+        "Rom.12.2",
+        "Eph.4.23",
+        "Phil.4.8"
+      ],
+      "baseline": [
+        "Rom.12.2",
+        "Luke.1.17",
+        "Phil.4.8",
+        "Eph.4.23",
+        "Luke.6.45",
+        "1Cor.10.13"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Rom.12.2",
+      "bm25": [
+        "Luke.1.17"
+      ],
+      "sparse": [
+        "Luke.1.17"
+      ],
+      "conceptRefs": [
+        "Rom.12.2",
+        "Phil.4.8",
+        "Eph.4.23",
+        "Luke.6.45"
+      ],
+      "adjacent": [
+        "1Cor.10.13"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:15",
+      "split": "development",
+      "query": "Допустимо ли лгать ради собственной выгоды?",
+      "expected": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22"
+      ],
+      "baseline": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22",
+        "Jas.3.5"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Eph.4.25",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22"
+      ],
+      "adjacent": [
+        "Jas.3.5"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:16",
+      "split": "development",
+      "query": "Стоит ли первым пойти на примирение после ссоры?",
+      "expected": [
+        "Matt.5.23",
+        "Matt.5.24",
+        "Rom.12.18"
+      ],
+      "baseline": [
+        "Matt.5.23",
+        "Dan.8.3",
+        "Matt.5.24",
+        "Rom.12.18",
+        "Matt.5.9",
+        "Eph.4.32",
+        "Jas.1.19"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.5.23",
+      "bm25": [
+        "Dan.8.3"
+      ],
+      "sparse": [
+        "Dan.8.3"
+      ],
+      "conceptRefs": [
+        "Matt.5.23",
+        "Matt.5.24",
+        "Rom.12.18",
+        "Matt.5.9"
+      ],
+      "adjacent": [
+        "Eph.4.32",
+        "Jas.1.19"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:17",
+      "split": "development",
+      "query": "Как работать добросовестно, даже если никто не контролирует?",
+      "expected": [
+        "Col.3.23",
+        "2Thess.3.10"
+      ],
+      "baseline": [
+        "Col.3.23",
+        "Mark.5.3",
+        "Exod.34.3",
+        "Gal.3.15",
+        "Deut.34.6",
+        "2Thess.3.10",
+        "Prov.6.6",
+        "Eph.4.25"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Col.3.23",
+      "bm25": [
+        "Mark.5.3",
+        "Gal.3.15",
+        "Exod.34.3",
+        "Deut.34.6"
+      ],
+      "sparse": [
+        "Mark.5.3",
+        "Exod.34.3",
+        "Deut.34.6",
+        "Gal.3.15"
+      ],
+      "conceptRefs": [
+        "Col.3.23",
+        "2Thess.3.10",
+        "Prov.6.6"
+      ],
+      "adjacent": [
+        "Eph.4.25"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:18",
+      "split": "development",
+      "query": "Нужно ли заботиться о престарелых родителях?",
+      "expected": [
+        "1Tim.5.4",
+        "Exod.20.12",
+        "Eph.6.2"
+      ],
+      "baseline": [
+        "Exod.20.12",
+        "Eph.6.2",
+        "1Tim.5.4"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Exod.20.12",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Exod.20.12",
+        "Eph.6.2",
+        "1Tim.5.4"
+      ],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:19",
+      "split": "development",
+      "query": "Как воспитывать своего ребенка, не унижая его?",
+      "expected": [
+        "Eph.6.4",
+        "Col.3.21",
+        "Deut.6.7"
+      ],
+      "baseline": [
+        "Eph.6.4",
+        "Col.3.21",
+        "Deut.6.7",
+        "Mark.10.14",
+        "Exod.20.12"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Eph.6.4",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Eph.6.4",
+        "Col.3.21",
+        "Deut.6.7",
+        "Mark.10.14"
+      ],
+      "adjacent": [
+        "Exod.20.12"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:20",
+      "split": "development",
+      "query": "Как распознать настоящего и ложного пророка?",
+      "expected": [
+        "Matt.7.15",
+        "1John.4.1"
+      ],
+      "baseline": [
+        "1John.4.1",
+        "Jer.28.15",
+        "Jer.14.14",
+        "Lam.2.14",
+        "Ezek.22.28",
+        "Jer.27.15",
+        "Matt.7.15",
+        "Acts.17.11",
+        "1Thess.5.21",
+        "Eph.4.25"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "1John.4.1",
+      "bm25": [
+        "Jer.28.15",
+        "Lam.2.14",
+        "Jer.14.14",
+        "Ezek.22.28",
+        "Jer.27.15"
+      ],
+      "sparse": [
+        "Jer.14.14",
+        "Jer.28.15",
+        "Lam.2.14",
+        "Jer.27.15",
+        "Ezek.22.28"
+      ],
+      "conceptRefs": [
+        "1John.4.1",
+        "Matt.7.15",
+        "Acts.17.11",
+        "1Thess.5.21"
+      ],
+      "adjacent": [
+        "Eph.4.25"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:21",
+      "split": "development",
+      "query": "Как научиться ценить то, что уже есть?",
+      "expected": [
+        "1Thess.5.18",
+        "Col.3.15"
+      ],
+      "baseline": [
+        "1Thess.5.18",
+        "Col.3.15",
+        "Luke.17.17",
+        "Rom.12.12"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "1Thess.5.18",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "1Thess.5.18",
+        "Col.3.15",
+        "Luke.17.17"
+      ],
+      "adjacent": [
+        "Rom.12.12"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:22",
+      "split": "development",
+      "query": "Достаточно ли одной веры без поступков?",
+      "expected": [
+        "Jas.2.17",
+        "Jas.2.26",
+        "Matt.7.21"
+      ],
+      "baseline": [
+        "Jas.2.17",
+        "Jas.2.26",
+        "Matt.7.21",
+        "Matt.25.40"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Jas.2.17",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Jas.2.17",
+        "Jas.2.26",
+        "Matt.7.21"
+      ],
+      "adjacent": [
+        "Matt.25.40"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:23",
+      "split": "development",
+      "query": "Есть ли надежда после смерти близкого?",
+      "expected": [
+        "1Thess.4.13",
+        "John.11.25",
+        "1Cor.15.42"
+      ],
+      "baseline": [
+        "1Thess.4.13",
+        "Job.17.15",
+        "Prov.14.32",
+        "2Cor.1.10",
+        "Rev.3.2",
+        "John.11.25",
+        "1Cor.15.42",
+        "Rom.12.12"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "1Thess.4.13",
+      "bm25": [
+        "Job.17.15",
+        "Prov.14.32",
+        "2Cor.1.10",
+        "Rev.3.2"
+      ],
+      "sparse": [
+        "Job.17.15",
+        "2Cor.1.10",
+        "Prov.14.32",
+        "Rev.3.2"
+      ],
+      "conceptRefs": [
+        "1Thess.4.13",
+        "John.11.25",
+        "1Cor.15.42"
+      ],
+      "adjacent": [
+        "Rom.12.12"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:24",
+      "split": "development",
+      "query": "Есть ли какой-то предел прощению?",
+      "expected": [
+        "Matt.18.22",
+        "Luke.17.4"
+      ],
+      "baseline": [
+        "Matt.18.22",
+        "Matt.6.14",
+        "Luke.17.4",
+        "Eph.4.32"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [
+        "Matt.18.22",
+        "Matt.6.14",
+        "Eph.4.32"
+      ],
+      "preferred": "Matt.18.22",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Matt.18.22",
+        "Luke.17.4"
+      ],
+      "adjacent": [
+        "Eph.4.32"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:25",
+      "split": "development",
+      "query": "Где сказано закрыть дверь для молитвы?",
+      "expected": [
+        "Matt.6.6"
+      ],
+      "baseline": [
+        "Matt.6.6",
+        "Matt.6.5",
+        "Matt.6.7",
+        "Matt.23.27"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": "Matt.6.6",
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [
+        "Matt.6.6",
+        "Matt.6.5",
+        "Matt.6.7"
+      ],
+      "adjacent": [
+        "Matt.23.27"
+      ],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:26",
+      "split": "development",
+      "query": "возмущал воду",
+      "expected": [
+        "John.5.4"
+      ],
+      "baseline": [
+        "John.5.4"
+      ],
+      "exact": false,
+      "quote": "John.5.4",
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "John.5.4"
+      ],
+      "sparse": [
+        "John.5.4"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:27",
+      "split": "development",
+      "query": "старое вино лучше",
+      "expected": [
+        "Luke.5.39"
+      ],
+      "baseline": [
+        "Luke.5.39",
+        "1Chr.9.29",
+        "Luke.5.37",
+        "Matt.9.17"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [
+        "Luke.5.39",
+        "Luke.5.37",
+        "Matt.9.17"
+      ],
+      "preferred": "Luke.5.39",
+      "bm25": [
+        "Luke.5.39",
+        "1Chr.9.29"
+      ],
+      "sparse": [
+        "Luke.5.39",
+        "1Chr.9.29"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:28",
+      "split": "development",
+      "query": "познайте истину и истина",
+      "expected": [
+        "John.8.32"
+      ],
+      "baseline": [
+        "John.8.32",
+        "Rom.12.2",
+        "2Cor.3.18"
+      ],
+      "exact": false,
+      "quote": "John.8.32",
+      "topicRefs": [
+        "Rom.12.2",
+        "John.8.32",
+        "2Cor.3.18"
+      ],
+      "preferred": "Rom.12.2",
+      "bm25": [
+        "John.8.32"
+      ],
+      "sparse": [
+        "John.8.32"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-queries-v1:29",
+      "split": "development",
+      "query": "Ин 3:16",
+      "expected": [
+        "John.3.16"
+      ],
+      "baseline": [
+        "John.3.16"
+      ],
+      "exact": true,
+      "quote": null,
+      "topicRefs": [
+        "John.3.16"
+      ],
+      "preferred": null,
+      "bm25": [
+        "John.3.16"
+      ],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:0",
+      "split": "challenge",
+      "query": "Почему нельзя жить ради чужого одобрения?",
+      "expected": [
+        "John.5.44",
+        "Gal.1.10",
+        "Luke.6.26"
+      ],
+      "baseline": [
+        "Deut.25.5"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Deut.25.5"
+      ],
+      "sparse": [
+        "Deut.25.5"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:1",
+      "split": "challenge",
+      "query": "Что делать, когда хочется наказать того, кто меня предал?",
+      "expected": [
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44"
+      ],
+      "baseline": [
+        "Job.16.11",
+        "Ps.117.18",
+        "Judg.13.1",
+        "Zech.8.14",
+        "Rom.1.28",
+        "Judg.6.1",
+        "John.9.4",
+        "Ps.30.9",
+        "Exod.17.4",
+        "Judg.7.17",
+        "Num.16.28",
+        "Luke.16.3"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Job.16.11",
+        "Ps.117.18",
+        "Rom.1.28",
+        "Judg.13.1",
+        "Zech.8.14",
+        "Judg.6.1",
+        "John.9.4",
+        "Ps.30.9",
+        "Exod.17.4",
+        "Judg.7.17",
+        "Num.16.28",
+        "Luke.16.3"
+      ],
+      "sparse": [
+        "Zech.8.14",
+        "Judg.13.1",
+        "Judg.6.1",
+        "Job.16.11",
+        "Ps.117.18",
+        "John.9.4",
+        "Ps.30.9",
+        "Rom.1.28",
+        "Exod.17.4",
+        "Judg.7.17",
+        "Num.16.28",
+        "Job.31.14"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": [
+        "Job.16.11",
+        "Ps.117.18",
+        "Rom.1.28",
+        "Judg.13.1",
+        "Zech.8.14",
+        "Judg.6.1",
+        "John.9.4",
+        "Ps.30.9"
+      ]
+    },
+    {
+      "id": "concept-challenge-v1:2",
+      "split": "challenge",
+      "query": "Как не копить злость на человека годами?",
+      "expected": [
+        "Eph.4.26",
+        "Eph.4.32",
+        "Col.3.13"
+      ],
+      "baseline": [
+        "Eccl.2.26"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Eccl.2.26"
+      ],
+      "sparse": [
+        "Eccl.2.26"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:3",
+      "split": "challenge",
+      "query": "Почему нельзя рассказывать всем о хороших поступках?",
+      "expected": [
+        "Matt.6.1",
+        "Matt.6.3"
+      ],
+      "baseline": [
+        "Esth.1.18",
+        "2Sam.7.7",
+        "2Sam.14.19"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Esth.1.18",
+        "2Sam.7.7",
+        "2Sam.14.19"
+      ],
+      "sparse": [
+        "Esth.1.18",
+        "2Sam.7.7",
+        "2Sam.14.19"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:4",
+      "split": "challenge",
+      "query": "Стоит ли считать других людей хуже себя?",
+      "expected": [
+        "Phil.2.3",
+        "Luke.18.14"
+      ],
+      "baseline": [
+        "Luke.11.26",
+        "Matt.12.45",
+        "Job.34.26",
+        "Jer.26.22",
+        "Mark.15.31",
+        "Isa.43.4",
+        "Matt.27.42",
+        "Luke.23.35",
+        "Luke.16.15",
+        "Num.31.3",
+        "2Chr.13.9",
+        "1Kgs.11.24"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Luke.11.26",
+        "Matt.12.45",
+        "Job.34.26",
+        "Jer.26.22",
+        "Mark.15.31",
+        "Isa.43.4",
+        "Matt.27.42",
+        "Luke.23.35",
+        "Num.31.3",
+        "1Kgs.11.24",
+        "Luke.16.15",
+        "2Chr.13.9"
+      ],
+      "sparse": [
+        "Luke.11.26",
+        "Job.34.26",
+        "Matt.12.45",
+        "Jer.26.22",
+        "Isa.43.4",
+        "Mark.15.31",
+        "Matt.27.42",
+        "Luke.23.35",
+        "Luke.16.15",
+        "Num.14.14",
+        "2Chr.13.9",
+        "Num.31.3"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:5",
+      "split": "challenge",
+      "query": "Как остановиться, пока в ссоре не наговорил лишнего?",
+      "expected": [
+        "Jas.1.19",
+        "Eph.4.29",
+        "Prov.15.1"
+      ],
+      "baseline": [],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:6",
+      "split": "challenge",
+      "query": "Что важнее — много денег или чистое сердце?",
+      "expected": [
+        "Matt.6.24",
+        "1Tim.6.10",
+        "Matt.6.21"
+      ],
+      "baseline": [
+        "Luke.6.45",
+        "Matt.5.8",
+        "Prov.20.9",
+        "Prov.19.21",
+        "2Kgs.5.13",
+        "Job.33.3",
+        "Ps.50.12",
+        "Eccl.7.22",
+        "1Tim.1.5",
+        "Ps.23.4",
+        "Eccl.1.16",
+        "2Tim.2.22"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [
+        "Luke.6.45",
+        "Phil.4.8",
+        "Matt.15.19"
+      ],
+      "preferred": "Luke.6.45",
+      "bm25": [
+        "Matt.5.8",
+        "Prov.20.9",
+        "Prov.19.21",
+        "Job.33.3",
+        "Ps.50.12",
+        "2Kgs.5.13",
+        "1Tim.1.5",
+        "Eccl.7.22",
+        "Ps.23.4",
+        "2Tim.2.22",
+        "1Pet.1.22",
+        "Eccl.1.16"
+      ],
+      "sparse": [
+        "2Kgs.5.13",
+        "Matt.5.8",
+        "Prov.20.9",
+        "Prov.19.21",
+        "Job.33.3",
+        "Eccl.7.22",
+        "Ps.50.12",
+        "Eccl.1.16",
+        "1Tim.1.5",
+        "Ps.23.4",
+        "1Chr.29.17",
+        "2Tim.2.22"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": [
+        "Matt.5.8",
+        "Prov.20.9",
+        "Prov.19.21",
+        "Job.33.3",
+        "Ps.50.12",
+        "2Kgs.5.13",
+        "1Tim.1.5",
+        "Eccl.7.22"
+      ]
+    },
+    {
+      "id": "concept-challenge-v1:7",
+      "split": "challenge",
+      "query": "Как не поддаваться панике из-за завтрашнего дня?",
+      "expected": [
+        "Matt.6.34",
+        "Phil.4.6"
+      ],
+      "baseline": [],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:8",
+      "split": "challenge",
+      "query": "Можно ли молиться не на виду у окружающих?",
+      "expected": [
+        "Matt.6.6",
+        "Matt.6.5"
+      ],
+      "baseline": [],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:9",
+      "split": "challenge",
+      "query": "Если обещаю добро, но ничего не делаю, достаточно ли этого?",
+      "expected": [
+        "Jas.2.17",
+        "Jas.2.16",
+        "Matt.7.21"
+      ],
+      "baseline": [
+        "Prov.13.14",
+        "Rom.7.19",
+        "1Sam.25.21",
+        "Jer.8.15",
+        "Rom.7.16",
+        "Eccl.3.12",
+        "1Tim.3.1",
+        "Luke.18.34",
+        "1Tim.5.25",
+        "1Pet.3.17",
+        "John.8.28",
+        "Phlm.1.14"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Prov.13.14",
+        "1Sam.25.21",
+        "Rom.7.19",
+        "Jer.8.15",
+        "1Tim.3.1",
+        "1Tim.5.25",
+        "Eccl.3.12",
+        "Rom.7.16",
+        "1Pet.3.17",
+        "Luke.18.34",
+        "Phlm.1.14",
+        "Isa.43.19"
+      ],
+      "sparse": [
+        "Rom.7.19",
+        "Prov.13.14",
+        "1Sam.25.21",
+        "Rom.7.16",
+        "Jer.8.15",
+        "Luke.18.34",
+        "Eccl.3.12",
+        "1Pet.3.17",
+        "John.8.28",
+        "1Tim.3.1",
+        "1Tim.5.25",
+        "Eph.2.10"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:10",
+      "split": "challenge",
+      "query": "Нужно ли первым извиниться, если мы поссорились?",
+      "expected": [
+        "Matt.5.23",
+        "Matt.5.24",
+        "Rom.12.18"
+      ],
+      "baseline": [
+        "Heb.5.12"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Heb.5.12"
+      ],
+      "sparse": [
+        "Heb.5.12"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:11",
+      "split": "challenge",
+      "query": "Где сказано что Бог смотрит не на внешность?",
+      "expected": [
+        "1Sam.16.7"
+      ],
+      "baseline": [
+        "Deut.10.17"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Deut.10.17"
+      ],
+      "sparse": [
+        "Deut.10.17"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": [
+        "Deut.10.17"
+      ]
+    },
+    {
+      "id": "concept-challenge-v1:12",
+      "split": "challenge",
+      "query": "Блаженны плачущие",
+      "expected": [
+        "Matt.5.4"
+      ],
+      "baseline": [
+        "Matt.5.4",
+        "Luke.6.21"
+      ],
+      "exact": false,
+      "quote": "Matt.5.4",
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Matt.5.4",
+        "Luke.6.21"
+      ],
+      "sparse": [
+        "Matt.5.4",
+        "Luke.6.21"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:13",
+      "split": "challenge",
+      "query": "Мир оставляю вам мир мой даю вам",
+      "expected": [
+        "John.14.27"
+      ],
+      "baseline": [
+        "John.14.27",
+        "John.16.28",
+        "Num.25.12",
+        "Gen.23.11",
+        "Josh.1.2",
+        "Ezek.13.10",
+        "Dan.4.24",
+        "Jer.16.5",
+        "Dan.10.19",
+        "Mic.3.5"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "John.14.27",
+        "John.16.28",
+        "Num.25.12",
+        "Gen.23.11",
+        "Josh.1.2",
+        "Ezek.13.10",
+        "Dan.4.24",
+        "Dan.10.19",
+        "Jer.16.5",
+        "Mic.3.5"
+      ],
+      "sparse": [
+        "John.14.27",
+        "John.16.28",
+        "Num.25.12",
+        "Gen.23.11",
+        "Josh.1.2",
+        "Ezek.13.10",
+        "Jer.16.5",
+        "Dan.10.19",
+        "Dan.4.24",
+        "Mic.3.5"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:14",
+      "split": "challenge",
+      "query": "Все могу в укрепляющем меня",
+      "expected": [
+        "Phil.4.13"
+      ],
+      "baseline": [
+        "Phil.4.13",
+        "Ps.138.6",
+        "Num.11.14",
+        "Ps.87.9",
+        "Deut.7.17",
+        "Acts.8.31",
+        "Ps.39.13",
+        "Acts.26.2",
+        "Isa.3.7",
+        "Luke.16.3",
+        "Luke.11.7",
+        "Isa.1.13"
+      ],
+      "exact": false,
+      "quote": "Phil.4.13",
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Phil.4.13",
+        "Ps.138.6",
+        "Ps.87.9",
+        "Deut.7.17",
+        "Num.11.14",
+        "Acts.8.31",
+        "Ps.39.13",
+        "Acts.26.2",
+        "Isa.1.13",
+        "Luke.16.3",
+        "Isa.3.7",
+        "Luke.11.7"
+      ],
+      "sparse": [
+        "Phil.4.13",
+        "Num.11.14",
+        "Ps.138.6",
+        "Deut.7.17",
+        "Ps.87.9",
+        "Ps.39.13",
+        "Acts.8.31",
+        "Isa.3.7",
+        "Judg.7.2",
+        "Acts.26.2",
+        "Luke.11.7",
+        "Luke.16.3"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:15",
+      "split": "challenge",
+      "query": "Где в Библии сказано о горчичном зерне?",
+      "expected": [
+        "Matt.13.31",
+        "Matt.17.20",
+        "Mark.4.31",
+        "Luke.13.19",
+        "Luke.17.6"
+      ],
+      "baseline": [
+        "Mark.4.31",
+        "Matt.13.31",
+        "Luke.13.19",
+        "Luke.17.6",
+        "Matt.17.20"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Mark.4.31",
+        "Matt.13.31",
+        "Luke.13.19",
+        "Luke.17.6",
+        "Matt.17.20"
+      ],
+      "sparse": [
+        "Mark.4.31",
+        "Matt.13.31",
+        "Luke.17.6",
+        "Luke.13.19",
+        "Matt.17.20"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": [
+        "Mark.4.31",
+        "Matt.13.31",
+        "Luke.13.19",
+        "Luke.17.6",
+        "Matt.17.20"
+      ]
+    },
+    {
+      "id": "concept-challenge-v1:16",
+      "split": "challenge",
+      "query": "Рим 12:19–21",
+      "expected": [
+        "Rom.12.19"
+      ],
+      "baseline": [
+        "Rom.12.19",
+        "Rom.12.20",
+        "Rom.12.21"
+      ],
+      "exact": true,
+      "quote": null,
+      "topicRefs": [
+        "Rom.12.19",
+        "Rom.12.20",
+        "Rom.12.21"
+      ],
+      "preferred": null,
+      "bm25": [
+        "Rom.12.19",
+        "Rom.12.20",
+        "Rom.12.21"
+      ],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:17",
+      "split": "challenge",
+      "query": "Пс 22:1",
+      "expected": [
+        "Ps.22.1"
+      ],
+      "baseline": [
+        "Ps.22.1"
+      ],
+      "exact": true,
+      "quote": null,
+      "topicRefs": [
+        "Ps.22.1"
+      ],
+      "preferred": null,
+      "bm25": [
+        "Ps.22.1"
+      ],
+      "sparse": [],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:18",
+      "split": "challenge",
+      "query": "Кто не работает тот не ешь",
+      "expected": [
+        "2Thess.3.10"
+      ],
+      "baseline": [
+        "2Thess.3.10",
+        "1Sam.9.24"
+      ],
+      "exact": false,
+      "quote": null,
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "2Thess.3.10",
+        "1Sam.9.24"
+      ],
+      "sparse": [
+        "2Thess.3.10",
+        "1Sam.9.24"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    },
+    {
+      "id": "concept-challenge-v1:19",
+      "split": "challenge",
+      "query": "Не хлебом одним будет жить человек",
+      "expected": [
+        "Matt.4.4",
+        "Luke.4.4",
+        "Deut.8.3"
+      ],
+      "baseline": [
+        "Matt.4.4",
+        "Luke.4.4",
+        "John.6.51",
+        "John.6.58",
+        "Rom.5.12",
+        "Gen.42.2",
+        "Deut.8.3",
+        "Gen.34.22",
+        "Joel.3.20",
+        "Lev.26.5",
+        "Matt.12.4",
+        "Jer.49.33"
+      ],
+      "exact": false,
+      "quote": "Matt.4.4",
+      "topicRefs": [],
+      "preferred": null,
+      "bm25": [
+        "Matt.4.4",
+        "Luke.4.4",
+        "John.6.51",
+        "Lev.26.5",
+        "John.6.58",
+        "Jer.49.33",
+        "Deut.8.3",
+        "Gen.42.2",
+        "Jer.50.40",
+        "Rom.5.12",
+        "Gen.34.22",
+        "Joel.3.20"
+      ],
+      "sparse": [
+        "Matt.4.4",
+        "Luke.4.4",
+        "Rom.5.12",
+        "Matt.12.4",
+        "John.6.51",
+        "Gen.42.2",
+        "John.6.58",
+        "Gen.34.22",
+        "Deut.8.3",
+        "Joel.3.20",
+        "Dan.11.27",
+        "Zech.14.11"
+      ],
+      "conceptRefs": [],
+      "adjacent": [],
+      "expanded": []
+    }
+  ]
+}
