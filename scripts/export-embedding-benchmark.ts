@@ -1,0 +1,23 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {retrieveScripture,conceptReferences,matchConcepts,findQuoteCandidate} from "../lib/concept-retrieval";
+import {compileResearchContext} from "../lib/research-context";
+import {searchIndex,searchSparseVectors,indexedVerse,synodalEdition} from "../lib/scripture-index";
+import {reformulateQuestion,expansionCandidates} from "../lib/search-expansion";
+const context={purpose:"auto" as const,previousReferences:[]};
+const datasets=["concept-queries-v1","concept-challenge-v1"];
+const cases=datasets.flatMap((dataset)=>JSON.parse(readFileSync("fixtures/evaluation/"+dataset+".json","utf8")).map((c:{query:string;expected:string[]},i:number)=>{
+ if(!c.expected.length||!c.expected.every(r=>indexedVerse(r)))throw Error("bad expected verse");
+ const plan=compileResearchContext(c.query,context);
+ const bm25=searchIndex(c.query).map(v=>v.osis);
+ const sparse=plan.usedHistory||plan.explicitReferences.length?[]:searchSparseVectors(c.query).map(v=>v.osis);
+ const matches=plan.explicitReferences.length||plan.usedHistory?[]:matchConcepts(c.query);
+ const automatic=plan.usedHistory||plan.explicitReferences.length?[]:reformulateQuestion(c.query);
+ const expanded=expansionCandidates(automatic);
+ const quote=findQuoteCandidate(c.query,bm25)??automatic.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean)??null;
+ return {id:dataset+":"+i,split:dataset==="concept-queries-v1"?"development":"challenge",query:c.query,expected:c.expected,baseline:retrieveScripture(c.query).references,exact:!!plan.explicitReferences.length,quote,topicRefs:plan.references,preferred:plan.topics.length?plan.references[0]:matches[0]?.refs[0]??null,bm25,sparse,conceptRefs:conceptReferences(matches).primary,adjacent:conceptReferences(matches).adjacent,expanded};
+}));
+const artifact={version:1,sourceSha256:synodalEdition.sha256,baselineRevision:"0b0d9f30b6f25bc1161f1d9fc737ec1405d87094",cases};
+const json=JSON.stringify(artifact,null,2)+"\n";
+writeFileSync("fixtures/evaluation/embedding-benchmark-v1.json",json);
+console.log("cases",cases.length,"sha256",createHash("sha256").update(json).digest("hex"));
