@@ -32,3 +32,12 @@ export function diversifyCandidates(original:readonly string[],expanded:readonly
  const alternate=expanded.filter(r=>!original.slice(0,2).includes(r)).slice(0,2);
  return [...new Set([...original.slice(0,2),...alternate,...original.slice(2),...expanded])].slice(0,limit);
 }
+
+// Keep each valid direct address as a navigation hypothesis in the bounded
+// result. It is not a relevance judgment or verified interpretation.
+export function retainAddressHints(original:readonly string[],hints:readonly string[],limit=12){
+ const direct=[...new Set(hints)].filter(r=>!!indexedVerse(r)).slice(0,Math.min(6,limit));
+ if(!direct.length)return [...new Set(original)].slice(0,limit);
+ const head=original.slice(0,2);
+ return [...new Set([...head,...direct,...original])].slice(0,limit);
+}

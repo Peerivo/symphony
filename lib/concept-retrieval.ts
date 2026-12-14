@@ -1,4 +1,4 @@
-import {expansionCandidates,reformulateQuestion,diversifyCandidates,type SearchExpansion} from "./search-expansion";
+import {expansionCandidates,reformulateQuestion,diversifyCandidates,retainAddressHints,type SearchExpansion} from "./search-expansion";
 import {verifiedSemanticRanks} from "./semantic-rank";
 import {normalizeSearchText,prepareSearchQuery,parseReference} from "./search-query";
 import {stem} from "./scripture-lexicon";
@@ -83,6 +83,6 @@ export function retrieveScripture(query:string,context:ResearchContext={purpose:
  const expanded=useIndex?expansionCandidates([...automatic,...hints.queries],hints.references):[];
  const quote=useIndex?(findQuoteCandidate(query,index)??automatic.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean)??null):null;
  const ranked=useIndex&&parseReference(query)?index.slice(0,limit):rankCandidates(plan,lexical,index,matches,limit,quote,options.semantic,sparse,expanded);
- const references=canExpand&&!quote&&(hints.queries.length||hints.references.length)?diversifyCandidates(ranked,expansionCandidates(hints.queries,hints.references),limit):ranked;
+ const references=canExpand&&!quote&&(hints.queries.length||hints.references.length)?retainAddressHints(diversifyCandidates(ranked,expansionCandidates(hints.queries,hints.references),limit),hints.references,limit):ranked;
  return {plan,matches,references,verses:useIndex?references.flatMap(r=>{const v=indexedVerse(r);return v?[v]:[]}):[],retrievalPlan:{automaticQueries:automatic,suggestedQueries:hints.queries,suggestedReferences:hints.references,expandedCandidates:expanded}};
 }

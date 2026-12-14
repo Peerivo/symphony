@@ -1,3 +1,4 @@
+import {retainAddressHints} from "./search-expansion";
 import {findQuoteCandidate,retrieveScripture} from "./concept-retrieval";
 import {searchIndex,searchSparseVectors,indexedVerse} from "./scripture-index";
 import {searchPassages} from "./passage-search";
@@ -15,7 +16,7 @@ export function consensusRank(votes:readonly Vote[],limit=12){
 }
 export function consensusSearch(query:string,rounds=4,base=retrieveScripture(query)){
  if(base.plan.scope!=="SCRIPTURE"||base.plan.usedHistory||base.plan.explicitReferences.length||parseReference(query)||!prepareSearchQuery(query)||findQuoteCandidate(query,searchIndex(query).map(v=>v.osis)))return {references:base.references,rounds:0,trace:[]};
- const votes:Vote[]=[{family:"primary",refs:base.references},{family:"lexical",refs:searchIndex(query,24).map(v=>v.osis)},{family:"lexical",refs:searchSparseVectors(query,24).map(v=>v.osis)},{family:"passage",refs:searchPassages(query,24)},{family:"concept",refs:base.matches.flatMap(m=>m.refs)}];
+ const votes:Vote[]=[{family:"primary",refs:base.references},{family:"lexical",refs:searchIndex(query,24).map(v=>v.osis)},{family:"lexical",refs:searchSparseVectors(query,24).map(v=>v.osis)},{family:"passage",refs:searchPassages(query,24)},{family:"concept",refs:base.matches.flatMap(m=>m.refs)},{family:"model-address",refs:base.retrievalPlan.suggestedReferences}];
  const trace=[];const visited=new Set<string>();
  const qTerms=new Set(prepareSearchQuery(query)!.terms.map(stem));
  for(let step=0;step<Math.min(6,Math.max(0,rounds));step++){
@@ -33,5 +34,5 @@ export function consensusSearch(query:string,rounds=4,base=retrieveScripture(que
   trace.push({round:step+1,roots:roots.map(r=>r.osis),links:[...new Set(links)],feedback:[...new Set(feedback)]});
  }
  const rank=consensusRank(votes,12);
- return {references:rank.map(r=>r.osis),rounds:trace.length,trace,consensus:rank};
+ return {references:retainAddressHints(rank.map(r=>r.osis),base.retrievalPlan.suggestedReferences,12),rounds:trace.length,trace,consensus:rank};
 }

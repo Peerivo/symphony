@@ -1,0 +1,4784 @@
+{
+  "version": 1,
+  "method": "Same fixed top10 comparisons; larger candidate pool recall only, not final accuracy. No card lookup, expected refs, dense model or LLM in ranking. Existing non-independent qrels.",
+  "sets": {
+    "naturalHoldout": {
+      "count": 80,
+      "summary": {
+        "baseline": {
+          "hit": 0.3625,
+          "recall": 0.26249999999999996,
+          "precision": 0.04375000000000002
+        },
+        "consensus": {
+          "hit": 0.4375,
+          "recall": 0.29999999999999993,
+          "precision": 0.05125000000000002
+        },
+        "union10": {
+          "hit": 0.4125,
+          "recall": 0.29374999999999996,
+          "precision": 0.050000000000000024
+        },
+        "union30": {
+          "hit": 0.4625,
+          "recall": 0.3520833333333333,
+          "precision": 0.02083333333333335
+        },
+        "union100": {
+          "hit": 0.5125,
+          "recall": 0.38541666666666663,
+          "precision": 0.007000000000000004
+        }
+      },
+      "rows": [
+        {
+          "id": "natural-21",
+          "expected": [
+            "Matt.10.34",
+            "Luke.12.51"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-22",
+          "expected": [
+            "Eph.2.8",
+            "Eph.2.9",
+            "Titus.3.5"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-23",
+          "expected": [
+            "Luke.23.34",
+            "Matt.5.44"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-24",
+          "expected": [
+            "John.3.3",
+            "John.3.5"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 34,
+          "firstExpected": 3
+        },
+        {
+          "id": "natural-25",
+          "expected": [
+            "Luke.17.21",
+            "Rom.14.17"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 11
+        },
+        {
+          "id": "natural-26",
+          "expected": [
+            "1John.4.8",
+            "1John.4.16"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 93,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-27",
+          "expected": [
+            "John.13.34",
+            "John.15.12"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 47
+        },
+        {
+          "id": "natural-28",
+          "expected": [
+            "Matt.6.24",
+            "Luke.16.13"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-29",
+          "expected": [
+            "Jas.2.17",
+            "Jas.2.26"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-30",
+          "expected": [
+            "John.13.14",
+            "John.13.15"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-31",
+          "expected": [
+            "Exod.20.4",
+            "Exod.25.18",
+            "Num.21.8"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 21,
+          "firstExpected": 11
+        },
+        {
+          "id": "natural-32",
+          "expected": [
+            "John.10.30",
+            "John.14.9"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-33",
+          "expected": [
+            "John.14.26",
+            "Acts.2.4",
+            "Matt.28.19"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-34",
+          "expected": [
+            "John.1.1",
+            "John.1.14",
+            "Isa.9.6"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 90
+        },
+        {
+          "id": "natural-35",
+          "expected": [
+            "Matt.5.44",
+            "Luke.6.28"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-36",
+          "expected": [
+            "Luke.24.39",
+            "1Cor.15.14",
+            "John.20.27"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 68,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-37",
+          "expected": [
+            "2Thess.2.15",
+            "1Cor.11.2"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-38",
+          "expected": [
+            "1Tim.2.5",
+            "Heb.7.25"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 56,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-39",
+          "expected": [
+            "Matt.5.17",
+            "Matt.5.18"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-40",
+          "expected": [
+            "Jas.5.16",
+            "1John.1.9"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 39,
+          "firstExpected": 17
+        },
+        {
+          "id": "natural-41",
+          "expected": [
+            "1Thess.4.13",
+            "John.11.25"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-42",
+          "expected": [
+            "Matt.6.34",
+            "Phil.4.6"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-43",
+          "expected": [
+            "2Cor.12.9",
+            "Phil.4.13",
+            "Matt.11.28"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-44",
+          "expected": [
+            "Matt.5.23",
+            "Matt.5.24",
+            "Rom.12.18"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 38,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-45",
+          "expected": [
+            "1John.1.9",
+            "Rom.8.1",
+            "Luke.15.20"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 26,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-46",
+          "expected": [
+            "Col.3.13",
+            "Eph.4.32",
+            "Exod.20.12"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 25,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-47",
+          "expected": [
+            "Matt.5.37",
+            "Eph.4.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-48",
+          "expected": [
+            "Col.3.23",
+            "Gal.6.9"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-49",
+          "expected": [
+            "2Cor.4.8",
+            "2Cor.4.9",
+            "Rom.5.3"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 56,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-50",
+          "expected": [
+            "Phil.4.6",
+            "1Pet.5.7",
+            "John.14.27"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 20,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-51",
+          "expected": [
+            "Eph.4.25",
+            "Col.3.9",
+            "Prov.12.22"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-52",
+          "expected": [
+            "Luke.10.33",
+            "Matt.25.40"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-53",
+          "expected": [
+            "Matt.5.37",
+            "Jas.5.12"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-54",
+          "expected": [
+            "Luke.6.35",
+            "Matt.5.46"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-55",
+          "expected": [
+            "Rom.12.21",
+            "1Pet.3.9"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-56",
+          "expected": [
+            "Prov.24.17",
+            "Rom.12.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-57",
+          "expected": [
+            "Jas.2.1",
+            "Jas.2.5"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 10,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-58",
+          "expected": [
+            "Eph.4.29",
+            "Jas.4.11"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 19,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-59",
+          "expected": [
+            "Exod.20.17",
+            "Luke.12.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 54,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-60",
+          "expected": [
+            "Matt.5.42",
+            "Prov.3.27"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 91,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-61",
+          "expected": [
+            "Luke.12.21",
+            "Matt.6.20"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-62",
+          "expected": [
+            "1Cor.8.1",
+            "1Cor.8.2"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 47
+        },
+        {
+          "id": "natural-63",
+          "expected": [
+            "John.8.34",
+            "John.8.36",
+            "Rom.6.22"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-64",
+          "expected": [
+            "1Cor.8.3",
+            "1Cor.13.2"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 8
+        },
+        {
+          "id": "natural-65",
+          "expected": [
+            "Prov.3.5",
+            "Isa.55.9"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-66",
+          "expected": [
+            "Eccl.2.11",
+            "Luke.12.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-67",
+          "expected": [
+            "Ps.89.12",
+            "Jas.4.14"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-68",
+          "expected": [
+            "1Sam.16.7",
+            "1Pet.3.4"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-69",
+          "expected": [
+            "Gen.1.27",
+            "Matt.10.31"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-70",
+          "expected": [
+            "Deut.30.19",
+            "Josh.24.15"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 11
+        },
+        {
+          "id": "natural-71",
+          "expected": [
+            "Deut.6.4",
+            "Mark.12.29"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 8,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-72",
+          "expected": [
+            "John.1.1",
+            "John.1.14"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 5,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-73",
+          "expected": [
+            "1Cor.15.3",
+            "1Cor.15.4"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 57,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-74",
+          "expected": [
+            "Luke.1.35",
+            "Matt.1.23"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-75",
+          "expected": [
+            "John.1.1",
+            "John.1.14"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 99,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-76",
+          "expected": [
+            "Deut.6.4",
+            "Isa.45.5"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 78,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-77",
+          "expected": [
+            "John.1.41",
+            "John.4.25"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-78",
+          "expected": [
+            "1Cor.15.14",
+            "1Cor.15.20"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 81,
+          "firstExpected": 5
+        },
+        {
+          "id": "natural-79",
+          "expected": [
+            "John.20.31",
+            "Rom.1.16"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-80",
+          "expected": [
+            "Matt.5.44",
+            "Luke.10.33"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-81",
+          "expected": [
+            "John.3.16"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-82",
+          "expected": [
+            "Matt.5.3",
+            "Matt.5.4",
+            "Matt.5.5"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.3,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.3,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.3,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03,
+            "contextRecall": null
+          },
+          "candidates": 3,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-83",
+          "expected": [
+            "Rom.8.28"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-84",
+          "expected": [
+            "1Cor.13.4"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-85",
+          "expected": [
+            "Ps.50.12"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-86",
+          "expected": [
+            "Gen.1.27"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-87",
+          "expected": [
+            "Jas.2.17"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-88",
+          "expected": [
+            "Luke.15.20"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-89",
+          "expected": [
+            "Gal.5.22"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-90",
+          "expected": [
+            "Phil.4.8"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "natural-91",
+          "expected": [
+            "John.5.44",
+            "Gal.1.10"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 1,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-92",
+          "expected": [
+            "Matt.5.23",
+            "Rom.12.18"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-93",
+          "expected": [
+            "Jas.1.19",
+            "Eph.4.26"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-94",
+          "expected": [
+            "Phil.2.3",
+            "Gal.5.26"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 8,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-95",
+          "expected": [
+            "Phil.4.8",
+            "Rom.12.2"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-96",
+          "expected": [
+            "Phil.2.3",
+            "Acts.22.25",
+            "Eph.4.15"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 30,
+          "firstExpected": 2
+        },
+        {
+          "id": "natural-97",
+          "expected": [
+            "Matt.5.16",
+            "Matt.6.1"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "natural-98",
+          "expected": [
+            "Heb.11.1",
+            "1Cor.8.1",
+            "1Cor.13.2"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 41
+        },
+        {
+          "id": "natural-99",
+          "expected": [
+            "Matt.26.39",
+            "1John.5.14"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 51,
+          "firstExpected": 7
+        },
+        {
+          "id": "natural-100",
+          "expected": [
+            "2Cor.7.10",
+            "1John.1.9",
+            "Rom.8.1"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.06666666666666667,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 49,
+          "firstExpected": 9
+        }
+      ]
+    },
+    "external": {
+      "count": 12,
+      "summary": {
+        "baseline": {
+          "hit": 0.3333333333333333,
+          "recall": 0.11388888888888889,
+          "precision": 0.03333333333333333
+        },
+        "consensus": {
+          "hit": 0.4166666666666667,
+          "recall": 0.18333333333333332,
+          "precision": 0.049999999999999996
+        },
+        "union10": {
+          "hit": 0.4166666666666667,
+          "recall": 0.18333333333333332,
+          "precision": 0.049999999999999996
+        },
+        "union30": {
+          "hit": 0.5833333333333334,
+          "recall": 0.3361111111111111,
+          "precision": 0.024999999999999998
+        },
+        "union100": {
+          "hit": 0.8333333333333334,
+          "recall": 0.5166666666666667,
+          "precision": 0.012499999999999999
+        }
+      },
+      "rows": [
+        {
+          "id": "ext-01",
+          "expected": [
+            "Matt.6.13",
+            "Luke.11.4"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "ext-02",
+          "expected": [
+            "Matt.25.35",
+            "Matt.25.40",
+            "Deut.6.5",
+            "Lev.19.18",
+            "1John.4.20"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.2,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.2,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.2,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.2,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.2,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 3
+        },
+        {
+          "id": "ext-03",
+          "expected": [
+            "Mark.15.40",
+            "John.7.3",
+            "John.7.5"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 84,
+          "firstExpected": 49
+        },
+        {
+          "id": "ext-04",
+          "expected": [
+            "Matt.23.9",
+            "1Tim.1.18",
+            "1Pet.5.13"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "ext-05",
+          "expected": [
+            "Mark.11.13",
+            "Mark.11.14",
+            "Matt.21.19"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 66
+        },
+        {
+          "id": "ext-06",
+          "expected": [
+            "Mark.10.25",
+            "Matt.19.24",
+            "Luke.18.25"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 71
+        },
+        {
+          "id": "ext-07",
+          "expected": [
+            "Matt.17.24",
+            "Matt.17.27"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 7
+        },
+        {
+          "id": "ext-08",
+          "expected": [
+            "1Cor.15.23",
+            "1Cor.15.24",
+            "1Cor.15.26"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 2
+        },
+        {
+          "id": "ext-09",
+          "expected": [
+            "Gen.9.13",
+            "Gen.9.16"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 20
+        },
+        {
+          "id": "ext-10",
+          "expected": [
+            "Eccl.10.18"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 29
+        },
+        {
+          "id": "ext-11",
+          "expected": [
+            "John.2.1",
+            "John.2.9",
+            "John.2.11"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.3333333333333333,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.2,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "ext-12",
+          "expected": [
+            "Rom.9.11",
+            "Rom.9.13"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": null
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": null
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": null
+          },
+          "candidates": 100,
+          "firstExpected": 5
+        }
+      ]
+    },
+    "apologetic": {
+      "count": 28,
+      "summary": {
+        "baseline": {
+          "hit": 0.14285714285714285,
+          "recall": 0.08928571428571429,
+          "precision": 0.014285714285714287
+        },
+        "consensus": {
+          "hit": 0.25,
+          "recall": 0.19642857142857142,
+          "precision": 0.024999999999999998
+        },
+        "union10": {
+          "hit": 0.32142857142857145,
+          "recall": 0.26785714285714285,
+          "precision": 0.03214285714285714
+        },
+        "union30": {
+          "hit": 0.4642857142857143,
+          "recall": 0.3452380952380953,
+          "precision": 0.016666666666666666
+        },
+        "union100": {
+          "hit": 0.4642857142857143,
+          "recall": 0.39880952380952384,
+          "precision": 0.006071428571428572
+        }
+      },
+      "rows": [
+        {
+          "id": "AP01",
+          "expected": [
+            "John.1.1"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP02",
+          "expected": [
+            "John.14.28"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.16666666666666666
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.16666666666666666
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.16666666666666666
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.16666666666666666
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.16666666666666666
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP03",
+          "expected": [
+            "Col.1.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.25
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0.25
+          },
+          "candidates": 100,
+          "firstExpected": 3
+        },
+        {
+          "id": "AP04",
+          "expected": [
+            "1Thess.4.16",
+            "Rev.12.7"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.2
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": 0.2
+          },
+          "candidates": 100,
+          "firstExpected": 21
+        },
+        {
+          "id": "AP05",
+          "expected": [
+            "Acts.2.4"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP06",
+          "expected": [
+            "Eccl.9.5",
+            "Eccl.9.10"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "AP07",
+          "expected": [
+            "Matt.25.46",
+            "Rev.20.14"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 17
+        },
+        {
+          "id": "AP08",
+          "expected": [
+            "Rev.7.4",
+            "Rev.14.1"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 80,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP09",
+          "expected": [
+            "Exod.20.4",
+            "Exod.20.5"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0.6
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0.6
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0.6
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.6
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.01,
+            "contextRecall": 0.6
+          },
+          "candidates": 100,
+          "firstExpected": 1
+        },
+        {
+          "id": "AP10",
+          "expected": [
+            "Matt.27.40"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.25
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.5
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0.5
+          },
+          "candidates": 100,
+          "firstExpected": 9
+        },
+        {
+          "id": "AP11",
+          "expected": [
+            "Dan.4.20",
+            "Dan.4.22",
+            "Luke.21.24"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.06666666666666667,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 0.6666666666666666,
+            "precision": 0.02,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 24
+        },
+        {
+          "id": "AP12",
+          "expected": [
+            "Exod.20.8",
+            "Exod.20.10"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP13",
+          "expected": [
+            "2Tim.3.16",
+            "2Tim.3.17"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 53,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP14",
+          "expected": [
+            "Eph.2.8",
+            "Eph.2.9"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.2
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": 0.2
+          },
+          "candidates": 100,
+          "firstExpected": 17
+        },
+        {
+          "id": "AP15",
+          "expected": [
+            "Luke.22.19"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.4
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.4
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.4
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.4
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0.4
+          },
+          "candidates": 10,
+          "firstExpected": 10
+        },
+        {
+          "id": "AP16",
+          "expected": [
+            "Rom.6.3",
+            "Rom.6.4"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "candidates": 75,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP17",
+          "expected": [
+            "1Cor.15.29"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP18",
+          "expected": [
+            "Eccl.9.5",
+            "John.11.11"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.2
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP19",
+          "expected": [
+            "1Tim.2.5"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0
+          },
+          "candidates": 89,
+          "firstExpected": 5
+        },
+        {
+          "id": "AP20",
+          "expected": [
+            "2Kgs.13.21"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP21",
+          "expected": [
+            "Matt.1.25"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0
+          },
+          "candidates": 1,
+          "firstExpected": 1
+        },
+        {
+          "id": "AP22",
+          "expected": [
+            "Matt.13.55",
+            "Mark.15.40"
+          ],
+          "baseline": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.1,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.02,
+            "contextRecall": 0.25
+          },
+          "candidates": 100,
+          "firstExpected": 6
+        },
+        {
+          "id": "AP23",
+          "expected": [
+            "Matt.23.9"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union10": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.1,
+            "contextRecall": 0.25
+          },
+          "union30": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.03333333333333333,
+            "contextRecall": 0.25
+          },
+          "union100": {
+            "hit": 1,
+            "recall": 1,
+            "precision": 0.01,
+            "contextRecall": 0.25
+          },
+          "candidates": 100,
+          "firstExpected": 6
+        },
+        {
+          "id": "AP24",
+          "expected": [
+            "Mark.2.7"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 72,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP25",
+          "expected": [
+            "Acts.14.23"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 46,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP26",
+          "expected": [
+            "John.10.28"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 100,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP27",
+          "expected": [
+            "Luke.20.38"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "candidates": 47,
+          "firstExpected": 0
+        },
+        {
+          "id": "AP28",
+          "expected": [
+            "Jas.5.14",
+            "Jas.5.15"
+          ],
+          "baseline": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "consensus": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union10": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0
+          },
+          "union30": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.3333333333333333
+          },
+          "union100": {
+            "hit": 0,
+            "recall": 0,
+            "precision": 0,
+            "contextRecall": 0.3333333333333333
+          },
+          "candidates": 54,
+          "firstExpected": 0
+        }
+      ]
+    }
+  }
+}

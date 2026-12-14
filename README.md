@@ -151,3 +151,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Apologetic draft storage and navigation
 [ADR-0006](docs/ADR-0006-APOLOGETIC-DRAFTS.md). Offline discovery: node --import tsx scripts/search-apologetics.ts "Мф. 1:25". Draft links never count as normative evidence.
+
+### Known answers first
+[ADR-0007](docs/ADR-0007-KNOWN-ANSWER-ROUTING.md): 38 draft cards, 114 formulations, semantic intent routing and model-neutral ID catalogue. API returns matching stored drafts without external inference. CLI: node --import tsx scripts/known-question-catalog.ts.
