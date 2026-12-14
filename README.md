@@ -147,4 +147,7 @@ See [ADR-0004](docs/ADR-0004-CONSENSUS-EDITION-REGISTRY.md) for experimental con
 See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in via operator configuration and answer consent. External-source fixture and blind review tools included; no live model evaluation claimed.
 
 ### Apologetic research corpus (draft)
-[18 disputed-passage cards](fixtures/apologetics/README.md) with documented positions, Orthodox response summaries and source links. [Machine-readable corpus](fixtures/apologetics/disputed-passages-v1.json). Not published or normative evidence; review required. Diagnostic 2/18 baseline, 4/18 consensus.
+[28 disputed-passage cards](fixtures/apologetics/README.md) with documented positions, Orthodox response summaries and source links. [Machine-readable corpus](fixtures/apologetics/disputed-passages-v1.json). Not published or normative evidence; review required. Original diagnostic 2/18 baseline, 4/18 consensus; expanded 28-question diagnostic 4/28 and 7/28. See ADR-0006.
+
+### Apologetic draft storage and navigation
+[ADR-0006](docs/ADR-0006-APOLOGETIC-DRAFTS.md). Offline discovery: node --import tsx scripts/search-apologetics.ts "Мф. 1:25". Draft links never count as normative evidence.

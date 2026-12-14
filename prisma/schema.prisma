@@ -543,6 +543,7 @@ model EditionVerseAddress {
   passage Passage @relation(fields: [passageId], references: [id], onDelete: Restrict)
   concepts KnowledgeConceptAddress[]
   externalReferences ExternalSourceReference[]
+  apologeticReferences ApologeticDraftReference[]
   @@id([editionId, osis])
   @@unique([editionId, passageId])
   @@index([osis])
@@ -590,5 +591,27 @@ model ExternalSourceReference {
   source Source @relation(fields: [sourceId], references: [id], onDelete: Restrict)
   address EditionVerseAddress @relation(fields: [editionId, osis], references: [editionId, osis], onDelete: Restrict)
   @@id([sourceId, editionId, osis, locator])
+  @@index([editionId, osis])
+}
+
+// Editorial draft research records; not part of published doctrinal evidence.
+model ApologeticDraft {
+  id String
+  revision String
+  content Json
+  checksum String
+  createdAt DateTime @default(now())
+  references ApologeticDraftReference[]
+  @@id([id, revision])
+}
+model ApologeticDraftReference {
+  caseId String
+  revision String
+  editionId String
+  osis String
+  role String
+  draft ApologeticDraft @relation(fields: [caseId, revision], references: [id, revision], onDelete: Restrict)
+  address EditionVerseAddress @relation(fields: [editionId, osis], references: [editionId, osis], onDelete: Restrict)
+  @@id([caseId, revision, editionId, osis, role])
   @@index([editionId, osis])
 }
