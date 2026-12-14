@@ -13,6 +13,8 @@ MODELS = {
     "e5-base": ("intfloat/multilingual-e5-base", 768, "passage: ", "query: "),
     "bge-m3": ("BAAI/bge-m3", 1024, "", ""),
 }
+# BAAI main has no safetensors weights. Pin the verified HF conversion commit.
+SAFE_REVISIONS = {"bge-m3": "9a0624b896d81da7492a910ffa53731274b6cf3d"}
 COUNT = 31169
 
 def sha(data):
@@ -105,7 +107,7 @@ def run_model(key, rows, cases, out, batch_size, device, revision=None):
     from huggingface_hub import HfApi
     import transformers
     model_id, dim, passage, query = MODELS[key]
-    revision = revision or HfApi().model_info(model_id).sha
+    revision = revision or SAFE_REVISIONS.get(key) or HfApi().model_info(model_id).sha
     if not re.fullmatch(r"[a-f0-9]{40}", revision or ""):
         raise ValueError("Expected immutable Hugging Face model revision")
     print("MODEL", model_id, revision, flush=True)
