@@ -47,3 +47,6 @@ Video/audio is not a detached content silo. It is decomposed into addressable Pa
 ## AI boundary
 
 AI is a retrieval/linking/extraction assistant over the verified corpus. It must not silently invent theological provenance. Source-backed assertions in the product must resolve to exact corpus/source fragments. AI-generated summaries are derivative content and must be marked as such when introduced.
+
+## Recursive research
+See [ADR-0003](ADR-0003-RECURSIVE-KNOWLEDGE.md).

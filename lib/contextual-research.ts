@@ -1,3 +1,5 @@
+import {expandResearch} from "./recursive-research";
+import {recursiveResolver} from "./recursive-knowledge";
 import {retrieveScripture} from "./concept-retrieval";
 import {indexedEvidence} from "./scripture-index";
 import {research,buildEvidence,type Evidence} from "./research";
@@ -43,6 +45,10 @@ export async function contextualResearch(query:string,context:ResearchContext,de
  for(const e of base.evidence)if(!plan.explicitReferences.length||!e.osis||ranked.includes(e.osis))add(e);
  const rank=new Map(ranked.map((r,i)=>[r,i]));
  evidence.sort((a,b)=>(rank.get(a.osis??"")??100)-(rank.get(b.osis??"")??100));
- const pack=await withAzbyka({...base,evidence,indexStatus},query,depth,provider,ranked);
- return {...pack,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
+ const cap=depth==="compact"?24:12;
+ const selected=evidence.slice(0,cap);
+ const bounded=selected.filter(e=>!e.supportingFragmentId||selected.some(x=>x.id===e.supportingFragmentId));
+ const pack=await withAzbyka({...base,evidence:bounded,indexStatus},query,depth,provider,ranked,depth==="compact"?24:16);
+ const expanded=await expandResearch(pack.evidence,ranked,depth,recursiveResolver(useIndex&&indexStatus==="AVAILABLE",local===searchCorpus));
+ return {...pack,evidence:expanded.evidence,evidenceStatus:expanded.evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",recursive:expanded.trace,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
 }

@@ -1,0 +1,2922 @@
+{
+  "version": 1,
+  "method": "Offline root top 12 versus expanded evidence up to 24; unequal candidate counts, not a rank or answer-quality comparison; partial non-independent editorial qrels; no DB, external provider or dense model",
+  "overall": {
+    "count": 100,
+    "baseHit": 0.47,
+    "deepHit": 0.51,
+    "baseRecall": 0.3508333333333333,
+    "deepRecall": 0.41666666666666674,
+    "baseMeanSize": 6.18,
+    "deepMeanSize": 16.16,
+    "secondHopCases": 13,
+    "additionalP95Ms": 1.2186910000000353
+  },
+  "splits": {
+    "development": {
+      "count": 20,
+      "baseHit": 1,
+      "deepHit": 1,
+      "baseRecall": 0.7541666666666665,
+      "deepRecall": 0.8666666666666666,
+      "baseMeanSize": 10.25,
+      "deepMeanSize": 23.5,
+      "secondHopCases": 4,
+      "additionalP95Ms": 4.561222000000043
+    },
+    "candidate-holdout": {
+      "count": 80,
+      "baseHit": 0.3375,
+      "deepHit": 0.3875,
+      "baseRecall": 0.24999999999999994,
+      "deepRecall": 0.30416666666666664,
+      "baseMeanSize": 5.1625,
+      "deepMeanSize": 14.325,
+      "secondHopCases": 9,
+      "additionalP95Ms": 1.0756650000000718
+    }
+  },
+  "rows": [
+    {
+      "id": "natural-1",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.75,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 4.561222000000043,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Heb.13.5",
+        "Matt.27.45",
+        "Matt.27.47",
+        "Matt.27.44",
+        "Matt.27.48",
+        "Ps.21.1",
+        "Ps.21.3",
+        "Ps.21.4",
+        "Isa.49.13",
+        "Isa.49.12",
+        "Isa.49.16",
+        "Isa.49.17"
+      ]
+    },
+    {
+      "id": "natural-2",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 1.51882999999998,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Luke.18.1",
+        "Matt.7.7",
+        "Matt.6.7",
+        "Matt.6.6",
+        "Matt.6.10",
+        "Matt.6.11",
+        "Job.28.22",
+        "Job.28.24",
+        "Job.28.21",
+        "Job.28.25",
+        "Luke.18.2",
+        "Luke.18.3"
+      ]
+    },
+    {
+      "id": "natural-3",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 21
+      },
+      "elapsedMs": 0.5991480000000138,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "John.1.17",
+        "John.1.19",
+        "John.1.16",
+        "John.1.20",
+        "John.1.13",
+        "John.1.15",
+        "John.1.12",
+        "Col.1.14",
+        "Col.1.16",
+        "Col.1.13",
+        "Col.1.17",
+        "Exod.25.17",
+        "Exod.25.19",
+        "Exod.25.16",
+        "Exod.25.20"
+      ]
+    },
+    {
+      "id": "natural-4",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 9
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 23
+      },
+      "elapsedMs": 0.6192000000000917,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "John.6.52",
+        "John.6.54",
+        "John.6.55",
+        "1Cor.11.25",
+        "1Cor.11.24",
+        "1Cor.11.28",
+        "1Cor.10.15",
+        "1Cor.10.17",
+        "1Cor.10.14",
+        "1Cor.10.18",
+        "John.6.62",
+        "John.6.64",
+        "John.6.61",
+        "John.6.65"
+      ]
+    },
+    {
+      "id": "natural-5",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.654957000000195,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Jas.4.3",
+        "2Cor.12.9",
+        "1John.5.13",
+        "1John.5.15",
+        "1John.5.12",
+        "1John.5.16",
+        "Matt.26.38",
+        "Matt.26.40",
+        "Matt.26.37",
+        "Matt.26.41",
+        "Ezek.18.18",
+        "Ezek.18.20"
+      ]
+    },
+    {
+      "id": "natural-6",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 0.6877170000000206,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Matt.27.45",
+        "Matt.27.47",
+        "Matt.27.44",
+        "Matt.27.48",
+        "Ps.21.1",
+        "Ps.21.3",
+        "Ps.21.4",
+        "Job.35.12",
+        "Job.35.14",
+        "Job.35.11",
+        "Job.35.15",
+        "Isa.49.14"
+      ]
+    },
+    {
+      "id": "natural-7",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.8429160000000593,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Heb.13.5",
+        "Matt.27.45",
+        "Matt.27.47",
+        "Matt.27.44",
+        "Matt.27.48",
+        "Ps.21.1",
+        "Ps.21.3",
+        "Ps.21.4",
+        "Prov.15.28",
+        "Prov.15.30",
+        "Prov.15.27",
+        "Prov.15.31"
+      ]
+    },
+    {
+      "id": "natural-8",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 0.8152889999998933,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Luke.18.1",
+        "Matt.7.7",
+        "Matt.6.7",
+        "Matt.6.6",
+        "Matt.6.10",
+        "Matt.6.11",
+        "2Chr.20.3",
+        "2Chr.20.5",
+        "2Chr.20.2",
+        "2Chr.20.6",
+        "Luke.18.2",
+        "Luke.18.3"
+      ]
+    },
+    {
+      "id": "natural-9",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 21
+      },
+      "elapsedMs": 0.6083869999999933,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "John.1.13",
+        "John.1.15",
+        "John.1.12",
+        "John.1.16",
+        "John.1.17",
+        "John.1.19",
+        "John.1.20",
+        "Col.1.14",
+        "Col.1.16",
+        "Col.1.13",
+        "Col.1.17",
+        "Exod.25.17",
+        "Exod.25.19",
+        "Exod.25.16",
+        "Exod.25.20"
+      ]
+    },
+    {
+      "id": "natural-10",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 1.140341000000035,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "John.6.52",
+        "John.6.54",
+        "John.6.55",
+        "1Cor.11.25",
+        "1Cor.11.27",
+        "1Cor.11.24",
+        "1Cor.11.28",
+        "John.6.47",
+        "John.6.49",
+        "John.6.46",
+        "John.6.50",
+        "John.6.62"
+      ]
+    },
+    {
+      "id": "natural-11",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 5
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.7785839999999098,
+      "visited": 8,
+      "secondHop": true,
+      "added": [
+        "Matt.18.22",
+        "Col.3.13",
+        "Matt.5.44",
+        "1Pet.3.9",
+        "Eph.4.31",
+        "Eph.4.30",
+        "Rom.12.20",
+        "Jer.2.12",
+        "Jer.2.14",
+        "Jer.2.11",
+        "Jer.2.15",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Col.3.12",
+        "Col.3.14",
+        "Col.3.11",
+        "Col.3.15"
+      ]
+    },
+    {
+      "id": "natural-12",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 0.7881290000000263,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Matt.5.44",
+        "1Pet.3.9",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Eph.4.31",
+        "Eph.4.30",
+        "Rom.12.20",
+        "Col.3.12",
+        "Col.3.14",
+        "Col.3.11",
+        "Col.3.15",
+        "Rom.12.18",
+        "Rom.12.17",
+        "Matt.5.43",
+        "Matt.5.45"
+      ]
+    },
+    {
+      "id": "natural-13",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.5543569999999818,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Josh.24.15",
+        "Deut.30.18",
+        "Deut.30.20",
+        "Deut.30.17",
+        "Phil.2.12",
+        "Phil.2.14",
+        "Phil.2.11",
+        "Phil.2.15",
+        "Ps.65.11",
+        "Ps.65.13",
+        "Ps.65.10",
+        "Ps.65.14"
+      ]
+    },
+    {
+      "id": "natural-14",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 5
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 21
+      },
+      "elapsedMs": 0.6091949999999997,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.12.11",
+        "Rom.12.13",
+        "Rom.12.10",
+        "Rom.12.14",
+        "Rom.5.2",
+        "Rom.5.4",
+        "Rom.5.1",
+        "Rom.5.5",
+        "Jas.1.2",
+        "Jas.1.4",
+        "Jas.1.1",
+        "Jas.1.5",
+        "Heb.10.35",
+        "Heb.10.37",
+        "Heb.10.34",
+        "Heb.10.38"
+      ]
+    },
+    {
+      "id": "natural-15",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 1.1526689999998325,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Matt.6.1",
+        "Matt.23.27",
+        "Luke.6.26",
+        "John.5.44",
+        "Matt.6.3",
+        "Matt.6.5",
+        "Matt.6.2",
+        "Matt.6.6",
+        "Gal.6.8",
+        "Gal.6.7",
+        "Gal.6.11",
+        "Jer.4.21"
+      ]
+    },
+    {
+      "id": "natural-16",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 0.5234330000000682,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Col.1.15",
+        "Exod.25.18",
+        "John.1.13",
+        "John.1.15",
+        "John.1.12",
+        "John.1.16",
+        "John.1.17",
+        "John.1.19",
+        "John.1.20",
+        "Rev.1.1",
+        "Rev.1.3",
+        "Rev.1.4"
+      ]
+    },
+    {
+      "id": "natural-17",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.6549929999998767,
+      "visited": 6,
+      "secondHop": false,
+      "added": [
+        "Matt.6.10",
+        "Matt.6.7",
+        "Matt.6.11",
+        "Matt.27.45",
+        "Matt.27.47",
+        "Matt.27.44",
+        "Matt.27.48",
+        "Ps.21.1",
+        "Ps.21.3",
+        "Ps.21.4",
+        "Matt.6.6",
+        "Luke.18.2"
+      ]
+    },
+    {
+      "id": "natural-18",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 0.684097999999949,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Rom.12.19",
+        "Matt.5.44",
+        "1Pet.3.9",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Eph.4.31",
+        "Eph.4.30",
+        "Rom.12.20",
+        "Col.3.12"
+      ]
+    },
+    {
+      "id": "natural-19",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.7372179999999844,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Luke.15.20",
+        "Rom.5.7",
+        "Rom.5.9",
+        "Rom.5.6",
+        "Rom.5.10",
+        "John.3.15",
+        "John.3.17",
+        "John.3.14",
+        "John.3.18",
+        "1John.4.7",
+        "1John.4.9",
+        "1John.4.6"
+      ]
+    },
+    {
+      "id": "natural-20",
+      "split": "development",
+      "base": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "size": 24
+      },
+      "elapsedMs": 1.2774779999999737,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "2Cor.10.11",
+        "2Cor.10.13",
+        "2Cor.10.10",
+        "2Cor.10.14",
+        "Mark.15.30",
+        "Mark.15.32",
+        "Mark.15.29",
+        "Mark.15.33",
+        "Rom.2.20",
+        "Rom.2.22",
+        "Rom.2.19",
+        "Rom.2.23"
+      ]
+    },
+    {
+      "id": "natural-21",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 24
+      },
+      "elapsedMs": 0.3526400000000649,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Matt.10.33",
+        "Matt.10.35",
+        "Matt.10.32",
+        "Matt.10.36",
+        "John.16.27",
+        "John.16.29",
+        "John.16.26",
+        "John.16.30",
+        "John.9.38",
+        "John.9.40",
+        "John.9.37",
+        "John.9.41"
+      ]
+    },
+    {
+      "id": "natural-22",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 23
+      },
+      "elapsedMs": 0.3013100000000577,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Jer.16.19",
+        "Jer.16.21",
+        "Jer.16.18",
+        "Job.36.24",
+        "Job.36.26",
+        "Job.36.23",
+        "Job.36.27",
+        "Neh.6.10",
+        "Neh.6.12",
+        "Neh.6.9",
+        "Neh.6.13"
+      ]
+    },
+    {
+      "id": "natural-23",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 9
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 24
+      },
+      "elapsedMs": 0.48036899999988236,
+      "visited": 8,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Mark.15.31",
+        "Mark.15.33",
+        "Mark.15.30",
+        "Mark.15.34",
+        "1Kgs.3.10",
+        "1Kgs.3.12",
+        "1Kgs.3.9"
+      ]
+    },
+    {
+      "id": "natural-24",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 5
+      },
+      "elapsedMs": 0.19813699999986056,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "John.3.6",
+        "John.3.8",
+        "John.3.5",
+        "John.3.9"
+      ]
+    },
+    {
+      "id": "natural-25",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 22
+      },
+      "elapsedMs": 0.2582089999998516,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Luke.17.19",
+        "Luke.17.21",
+        "Luke.17.18",
+        "Luke.17.22",
+        "Luke.13.19",
+        "Luke.13.21",
+        "Luke.13.22",
+        "1Cor.4.19",
+        "1Cor.4.21",
+        "1Cor.4.18"
+      ]
+    },
+    {
+      "id": "natural-26",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 9
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.4930259999998725,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.5.7",
+        "Rom.5.9",
+        "Rom.5.6",
+        "Rom.5.10",
+        "John.3.15",
+        "John.3.17",
+        "John.3.14",
+        "John.3.18",
+        "1John.4.7",
+        "1John.4.6",
+        "1John.4.10",
+        "Luke.15.19",
+        "Luke.15.21",
+        "Luke.15.18",
+        "Luke.15.22"
+      ]
+    },
+    {
+      "id": "natural-27",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 9
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 21
+      },
+      "elapsedMs": 0.38047000000005937,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Eph.3.8",
+        "Eph.3.10",
+        "Eph.3.7",
+        "Eph.3.11",
+        "2John.1.5",
+        "2John.1.7",
+        "2John.1.4",
+        "2John.1.8",
+        "Gal.6.14",
+        "Gal.6.16",
+        "Gal.6.13",
+        "Gal.6.17"
+      ]
+    },
+    {
+      "id": "natural-28",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 1.0756650000000718,
+      "visited": 6,
+      "secondHop": false,
+      "added": [
+        "1Tim.6.10",
+        "Luke.12.15",
+        "Matt.19.24",
+        "Matt.6.23",
+        "Matt.6.25",
+        "Matt.6.22",
+        "Matt.6.26",
+        "Luke.16.12",
+        "Luke.16.14",
+        "Luke.16.11",
+        "Luke.16.15",
+        "Josh.24.23"
+      ]
+    },
+    {
+      "id": "natural-29",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.5214829999999893,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Matt.7.21",
+        "Matt.25.40",
+        "Luke.10.33",
+        "Prov.19.17",
+        "Mark.9.23",
+        "Mark.9.25",
+        "Mark.9.22",
+        "Mark.9.26",
+        "Jas.2.16",
+        "Jas.2.18",
+        "Jas.2.15",
+        "Jas.2.19",
+        "Jas.2.25",
+        "Jas.2.24",
+        "Matt.7.20",
+        "Matt.7.22",
+        "Matt.7.19",
+        "Matt.7.23"
+      ]
+    },
+    {
+      "id": "natural-30",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 15
+      },
+      "elapsedMs": 0.2881320000001324,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "John.13.13",
+        "John.13.15",
+        "John.13.16",
+        "John.13.11",
+        "John.13.10",
+        "Matt.16.19",
+        "Matt.16.21",
+        "Matt.16.18",
+        "Matt.16.22"
+      ]
+    },
+    {
+      "id": "natural-31",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.045943999999963125,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-32",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 24
+      },
+      "elapsedMs": 0.3146409999999378,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "John.10.29",
+        "John.10.31",
+        "John.10.28",
+        "John.10.32",
+        "1Cor.12.11",
+        "1Cor.12.13",
+        "1Cor.12.10",
+        "1Cor.12.14",
+        "1Thess.3.10",
+        "1Thess.3.12",
+        "1Thess.3.9",
+        "1Thess.3.13"
+      ]
+    },
+    {
+      "id": "natural-33",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 6
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 16
+      },
+      "elapsedMs": 0.26796400000012,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Rom.9.2",
+        "Rom.9.3",
+        "2Cor.6.5",
+        "2Cor.6.7",
+        "2Cor.6.4",
+        "2Cor.6.8",
+        "Rom.14.16",
+        "Rom.14.18",
+        "Rom.14.15",
+        "Rom.14.19"
+      ]
+    },
+    {
+      "id": "natural-34",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.3267920000000686,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Josh.5.8",
+        "Josh.5.10",
+        "Josh.5.7",
+        "Josh.5.11",
+        "Matt.17.18",
+        "Matt.17.20",
+        "Matt.17.17",
+        "Matt.17.21",
+        "Mark.9.27",
+        "Mark.9.29",
+        "Mark.9.26",
+        "Mark.9.30"
+      ]
+    },
+    {
+      "id": "natural-35",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 4
+      },
+      "elapsedMs": 0.27522099999987404,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Ps.63.1",
+        "Ps.63.3",
+        "Ps.63.4"
+      ]
+    },
+    {
+      "id": "natural-36",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 6
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.5534680000000662,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Matt.6.13",
+        "Matt.6.15",
+        "Matt.6.12",
+        "Matt.6.16",
+        "Eph.4.31",
+        "Eph.4.30",
+        "Col.3.12",
+        "Col.3.14",
+        "Col.3.11",
+        "Col.3.15"
+      ]
+    },
+    {
+      "id": "natural-37",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.03706400000010035,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-38",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 5
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 17
+      },
+      "elapsedMs": 0.3039280000000417,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "1Tim.2.4",
+        "1Tim.2.6",
+        "1Tim.2.3",
+        "1Tim.2.7",
+        "Exod.18.18",
+        "Exod.18.20",
+        "Exod.18.17",
+        "Exod.18.21",
+        "1John.5.6",
+        "1John.5.8",
+        "1John.5.5",
+        "1John.5.9"
+      ]
+    },
+    {
+      "id": "natural-39",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.28466499999990447,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Matt.5.16",
+        "Matt.5.18",
+        "Matt.5.15",
+        "Matt.5.19",
+        "Ps.39.8",
+        "Ps.39.10",
+        "Ps.39.7",
+        "Ps.39.11",
+        "Gal.5.2",
+        "Gal.5.4",
+        "Gal.5.1",
+        "Gal.5.5"
+      ]
+    },
+    {
+      "id": "natural-40",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.6736989999999423,
+      "visited": 6,
+      "secondHop": false,
+      "added": [
+        "Rom.5.8",
+        "John.3.16",
+        "1John.4.8",
+        "Luke.15.19",
+        "Luke.15.21",
+        "Luke.15.18",
+        "Luke.15.22",
+        "1Pet.4.7",
+        "1Pet.4.9",
+        "1Pet.4.6",
+        "1Pet.4.10",
+        "Exod.32.29"
+      ]
+    },
+    {
+      "id": "natural-41",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.37318600000003244,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Ps.54.13",
+        "Ps.54.15",
+        "Ps.54.12",
+        "Ps.54.16",
+        "Ps.118.115",
+        "Ps.118.117",
+        "Ps.118.114",
+        "Ps.118.118",
+        "Jer.17.16",
+        "Jer.17.18",
+        "Jer.17.15",
+        "Jer.17.19"
+      ]
+    },
+    {
+      "id": "natural-42",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 4
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.5032340000000204,
+      "visited": 6,
+      "secondHop": true,
+      "added": [
+        "Rom.5.3",
+        "Jas.1.3",
+        "Matt.6.33",
+        "Matt.6.32",
+        "Phil.4.5",
+        "Phil.4.7",
+        "Phil.4.4",
+        "Phil.4.8",
+        "1Pet.5.6",
+        "1Pet.5.8",
+        "1Pet.5.5",
+        "1Pet.5.9",
+        "Rom.12.11",
+        "Rom.12.13",
+        "Rom.12.10",
+        "Rom.12.14",
+        "Rom.5.2",
+        "Rom.5.4",
+        "Rom.5.1",
+        "Rom.5.5"
+      ]
+    },
+    {
+      "id": "natural-43",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 21
+      },
+      "elapsedMs": 0.42617899999982,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.12.11",
+        "Rom.12.13",
+        "Rom.12.10",
+        "Rom.12.14",
+        "Rom.5.2",
+        "Rom.5.4",
+        "Rom.5.1",
+        "Rom.5.5",
+        "Jas.1.2",
+        "Jas.1.4",
+        "Jas.1.1",
+        "Jas.1.5",
+        "Heb.10.35",
+        "Heb.10.37",
+        "Heb.10.34",
+        "Heb.10.38"
+      ]
+    },
+    {
+      "id": "natural-44",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 3
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 24
+      },
+      "elapsedMs": 0.5075719999999819,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Matt.6.13",
+        "Matt.6.15",
+        "Matt.6.12",
+        "Matt.6.16",
+        "Eph.4.31",
+        "Eph.4.30",
+        "Col.3.12",
+        "Col.3.14",
+        "Col.3.11",
+        "Col.3.15",
+        "Rom.12.18",
+        "Rom.12.20",
+        "Rom.12.17"
+      ]
+    },
+    {
+      "id": "natural-45",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.03583800000001247,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-46",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.034925000000157524,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-47",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "elapsedMs": 0.2664389999999912,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "1Cor.14.34",
+        "1Cor.14.36",
+        "1Cor.14.33",
+        "1Cor.14.37"
+      ]
+    },
+    {
+      "id": "natural-48",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.3979650000001129,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Gen.23.14",
+        "Gen.23.16",
+        "Gen.23.13",
+        "Gen.23.17",
+        "Eccl.2.17",
+        "Eccl.2.19",
+        "Eccl.2.16",
+        "Eccl.2.20",
+        "2Chr.23.5",
+        "2Chr.23.7",
+        "2Chr.23.4",
+        "2Chr.23.8"
+      ]
+    },
+    {
+      "id": "natural-49",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 5
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 21
+      },
+      "elapsedMs": 1.0125329999998485,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.12.11",
+        "Rom.12.13",
+        "Rom.12.10",
+        "Rom.12.14",
+        "Rom.5.2",
+        "Rom.5.4",
+        "Rom.5.1",
+        "Rom.5.5",
+        "Jas.1.2",
+        "Jas.1.4",
+        "Jas.1.1",
+        "Jas.1.5",
+        "Heb.10.35",
+        "Heb.10.37",
+        "Heb.10.34",
+        "Heb.10.38"
+      ]
+    },
+    {
+      "id": "natural-50",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "elapsedMs": 0.18103199999995923,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Luke.18.3",
+        "Luke.18.5",
+        "Luke.18.2",
+        "Luke.18.6"
+      ]
+    },
+    {
+      "id": "natural-51",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "elapsedMs": 0.1508730000000469,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Ezek.44.24",
+        "Ezek.44.26",
+        "Ezek.44.23",
+        "Ezek.44.27"
+      ]
+    },
+    {
+      "id": "natural-52",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 1.2186910000000353,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Lam.4.16",
+        "Lam.4.18",
+        "Lam.4.15",
+        "Lam.4.19",
+        "Isa.30.4",
+        "Isa.30.6",
+        "Isa.30.3",
+        "Isa.30.7",
+        "Prov.3.12",
+        "Prov.3.14",
+        "Prov.3.11",
+        "Prov.3.15"
+      ]
+    },
+    {
+      "id": "natural-53",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.03506000000015774,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-54",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.08144099999981336,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-55",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.5355870000000778,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Rom.12.19",
+        "1Pet.3.9",
+        "Matt.5.43",
+        "Matt.5.45",
+        "Matt.5.42",
+        "Matt.5.46",
+        "Rom.12.20",
+        "Prov.13.21",
+        "Prov.13.23",
+        "Prov.13.20",
+        "Prov.13.24",
+        "Rom.12.18"
+      ]
+    },
+    {
+      "id": "natural-56",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.031971999999996115,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-57",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.07897100000013779,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-58",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 6
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 22
+      },
+      "elapsedMs": 0.44574599999987186,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Jas.3.4",
+        "Jas.3.6",
+        "Jas.3.3",
+        "Jas.3.7",
+        "Eph.4.28",
+        "Eph.4.30",
+        "Eph.4.27",
+        "Eph.4.31",
+        "Matt.12.35",
+        "Matt.12.37",
+        "Matt.12.34",
+        "Matt.12.38",
+        "Prov.18.20",
+        "Prov.18.22",
+        "Prov.18.19",
+        "Prov.18.23"
+      ]
+    },
+    {
+      "id": "natural-59",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "elapsedMs": 0.15639199999986886,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Ezra.6.7",
+        "Ezra.6.9",
+        "Ezra.6.6",
+        "Ezra.6.10"
+      ]
+    },
+    {
+      "id": "natural-60",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 1.2304039999999077,
+      "visited": 6,
+      "secondHop": false,
+      "added": [
+        "Prov.19.17",
+        "Jas.2.16",
+        "Matt.25.39",
+        "Matt.25.41",
+        "Matt.25.38",
+        "Matt.25.42",
+        "Matt.12.11",
+        "Matt.12.13",
+        "Matt.12.14",
+        "Acts.3.1",
+        "Acts.3.3",
+        "Acts.3.4"
+      ]
+    },
+    {
+      "id": "natural-61",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 22
+      },
+      "elapsedMs": 0.3219320000000607,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "John.1.3",
+        "John.1.5",
+        "John.1.2",
+        "John.1.6",
+        "Ps.57.11",
+        "Ps.57.10",
+        "Luke.12.15",
+        "Luke.12.17",
+        "Luke.12.14",
+        "Luke.12.18"
+      ]
+    },
+    {
+      "id": "natural-62",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.28987899999992806,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Prov.16.22",
+        "Prov.16.24",
+        "Prov.16.21",
+        "Prov.16.25",
+        "Isa.44.24",
+        "Isa.44.26",
+        "Isa.44.23",
+        "Isa.44.27",
+        "Prov.8.9",
+        "Prov.8.11",
+        "Prov.8.8",
+        "Prov.8.12"
+      ]
+    },
+    {
+      "id": "natural-63",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 2
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 6
+      },
+      "elapsedMs": 0.24150799999983974,
+      "visited": 2,
+      "secondHop": false,
+      "added": [
+        "Heb.12.2",
+        "Heb.12.3",
+        "Ezek.45.24",
+        "Ezek.45.23"
+      ]
+    },
+    {
+      "id": "natural-64",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.32620699999984026,
+      "visited": 6,
+      "secondHop": false,
+      "added": [
+        "Phil.4.8",
+        "Eph.4.23",
+        "Luke.6.45",
+        "Rom.12.1",
+        "Rom.12.3",
+        "Rom.12.4",
+        "2Thess.2.9",
+        "2Thess.2.11",
+        "2Thess.2.8",
+        "2Thess.2.12",
+        "2John.1.2",
+        "2John.1.4",
+        "2John.1.1",
+        "2John.1.5",
+        "Phil.4.7",
+        "Phil.4.9",
+        "Phil.4.6",
+        "Phil.4.10",
+        "Eph.4.22"
+      ]
+    },
+    {
+      "id": "natural-65",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.3395580000001246,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Heb.5.2",
+        "Heb.5.4",
+        "Heb.5.1",
+        "Heb.5.5",
+        "Lev.21.10",
+        "Lev.21.12",
+        "Lev.21.9",
+        "Lev.21.13",
+        "Num.11.10",
+        "Num.11.12",
+        "Num.11.9",
+        "Num.11.13"
+      ]
+    },
+    {
+      "id": "natural-66",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 3
+      },
+      "elapsedMs": 0.13570600000002742,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Deut.20.19",
+        "Deut.20.18"
+      ]
+    },
+    {
+      "id": "natural-67",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 17
+      },
+      "elapsedMs": 0.27596599999992577,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Luke.18.29",
+        "Luke.18.31",
+        "Luke.18.28",
+        "Luke.18.32",
+        "Dan.7.11",
+        "Dan.7.13",
+        "Dan.7.10",
+        "Dan.7.14",
+        "1Pet.4.2",
+        "1Pet.4.4",
+        "1Pet.4.1",
+        "1Pet.4.5"
+      ]
+    },
+    {
+      "id": "natural-68",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.07288399999993089,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-69",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.24995300000000498,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Jer.37.17",
+        "Jer.37.19",
+        "Jer.37.16",
+        "Jer.37.20",
+        "1Thess.4.11",
+        "1Thess.4.13",
+        "1Thess.4.10",
+        "1Thess.4.14",
+        "Luke.5.24",
+        "Luke.5.26",
+        "Luke.5.23",
+        "Luke.5.27"
+      ]
+    },
+    {
+      "id": "natural-70",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 12
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.7210680000000593,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Matt.23.37",
+        "Josh.24.15",
+        "Deut.30.18",
+        "Deut.30.20",
+        "Deut.30.17",
+        "Phil.2.12",
+        "Phil.2.14",
+        "Phil.2.11",
+        "Phil.2.15",
+        "Rom.12.16",
+        "Rom.12.18",
+        "Rom.12.15"
+      ]
+    },
+    {
+      "id": "natural-71",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.04666699999984303,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-72",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.05107699999985016,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-73",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.03553800000008778,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-74",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 24
+      },
+      "elapsedMs": 0.6481309999999212,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "John.20.15",
+        "John.20.17",
+        "John.20.14",
+        "John.20.18",
+        "John.19.24",
+        "John.19.26",
+        "John.19.23",
+        "John.19.27",
+        "Mark.1.13",
+        "Mark.1.15",
+        "Mark.1.12",
+        "Mark.1.16"
+      ]
+    },
+    {
+      "id": "natural-75",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 11
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 23
+      },
+      "elapsedMs": 0.8087389999998322,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "1Tim.4.4",
+        "1Tim.4.6",
+        "1Tim.4.3",
+        "1Tim.4.7",
+        "Ps.106.10",
+        "Ps.106.12",
+        "Ps.106.9",
+        "Ps.106.13",
+        "Heb.11.2",
+        "Heb.11.4",
+        "Heb.11.1",
+        "Heb.11.5"
+      ]
+    },
+    {
+      "id": "natural-76",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.04644499999994878,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-77",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.0388749999999618,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-78",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 4
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 24
+      },
+      "elapsedMs": 0.5482409999999618,
+      "visited": 8,
+      "secondHop": true,
+      "added": [
+        "1Thess.4.13",
+        "1Cor.15.42",
+        "Rom.12.12",
+        "Rom.5.3",
+        "Jas.1.3",
+        "1Cor.15.19",
+        "1Cor.15.21",
+        "1Cor.15.18",
+        "1Cor.15.22",
+        "Rom.1.3",
+        "Rom.1.5",
+        "Rom.1.2",
+        "Rom.1.6",
+        "John.11.24",
+        "John.11.26",
+        "John.11.23",
+        "John.11.27",
+        "1Thess.4.12",
+        "1Thess.4.14",
+        "1Thess.4.11"
+      ]
+    },
+    {
+      "id": "natural-79",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 23
+      },
+      "elapsedMs": 0.2623940000000857,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Gal.3.25",
+        "Gal.3.27",
+        "Gal.3.24",
+        "Gal.3.28",
+        "Gal.3.21",
+        "Gal.3.23",
+        "Gal.3.20",
+        "Col.1.3",
+        "Col.1.5",
+        "Col.1.2",
+        "Col.1.6"
+      ]
+    },
+    {
+      "id": "natural-80",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 4
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 16
+      },
+      "elapsedMs": 0.21555699999998978,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "1Cor.13.3",
+        "1Cor.13.5",
+        "1Cor.13.2",
+        "1Cor.13.6",
+        "Ps.118.97",
+        "Ps.118.99",
+        "Ps.118.96",
+        "Ps.118.100",
+        "John.13.33",
+        "John.13.35",
+        "John.13.32",
+        "John.13.36"
+      ]
+    },
+    {
+      "id": "natural-81",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 20
+      },
+      "elapsedMs": 0.34864200000015444,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.5.8",
+        "Luke.15.20",
+        "1John.4.8",
+        "John.3.15",
+        "John.3.17",
+        "John.3.14",
+        "John.3.18",
+        "Rom.5.7",
+        "Rom.5.9",
+        "Rom.5.6",
+        "Rom.5.10",
+        "Luke.15.19",
+        "Luke.15.21",
+        "Luke.15.18",
+        "Luke.15.22",
+        "1John.4.7",
+        "1John.4.9",
+        "1John.4.6",
+        "1John.4.10"
+      ]
+    },
+    {
+      "id": "natural-82",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 3
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 7
+      },
+      "elapsedMs": 0.19296000000008462,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Matt.5.2",
+        "Matt.5.1",
+        "Matt.5.6",
+        "Matt.5.7"
+      ]
+    },
+    {
+      "id": "natural-83",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 5
+      },
+      "elapsedMs": 0.13304100000004837,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Rom.8.27",
+        "Rom.8.29",
+        "Rom.8.26",
+        "Rom.8.30"
+      ]
+    },
+    {
+      "id": "natural-84",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 5
+      },
+      "elapsedMs": 0.06848899999999958,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "1Cor.13.3",
+        "1Cor.13.5",
+        "1Cor.13.2",
+        "1Cor.13.6"
+      ]
+    },
+    {
+      "id": "natural-85",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 5
+      },
+      "elapsedMs": 0.056599999999889405,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Ps.50.11",
+        "Ps.50.13",
+        "Ps.50.10",
+        "Ps.50.14"
+      ]
+    },
+    {
+      "id": "natural-86",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 5
+      },
+      "elapsedMs": 0.04913999999985208,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Gen.1.26",
+        "Gen.1.28",
+        "Gen.1.25",
+        "Gen.1.29"
+      ]
+    },
+    {
+      "id": "natural-87",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.22313200000007782,
+      "visited": 6,
+      "secondHop": true,
+      "added": [
+        "Jas.2.26",
+        "Matt.7.21",
+        "Matt.25.40",
+        "Luke.10.33",
+        "Prov.19.17",
+        "Jas.2.16",
+        "Jas.2.18",
+        "Jas.2.15",
+        "Jas.2.19",
+        "Jas.2.25",
+        "Jas.2.24",
+        "Matt.7.20",
+        "Matt.7.22",
+        "Matt.7.19",
+        "Matt.7.23",
+        "Matt.25.39",
+        "Matt.25.41",
+        "Matt.25.38",
+        "Matt.25.42",
+        "Luke.10.32",
+        "Luke.10.34",
+        "Luke.10.31",
+        "Luke.10.35"
+      ]
+    },
+    {
+      "id": "natural-88",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 20
+      },
+      "elapsedMs": 0.28169500000012704,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.5.8",
+        "John.3.16",
+        "1John.4.8",
+        "Luke.15.19",
+        "Luke.15.21",
+        "Luke.15.18",
+        "Luke.15.22",
+        "Rom.5.7",
+        "Rom.5.9",
+        "Rom.5.6",
+        "Rom.5.10",
+        "John.3.15",
+        "John.3.17",
+        "John.3.14",
+        "John.3.18",
+        "1John.4.7",
+        "1John.4.9",
+        "1John.4.6",
+        "1John.4.10"
+      ]
+    },
+    {
+      "id": "natural-89",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 5
+      },
+      "elapsedMs": 0.05672499999991487,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Gal.5.21",
+        "Gal.5.23",
+        "Gal.5.20",
+        "Gal.5.24"
+      ]
+    },
+    {
+      "id": "natural-90",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 1,
+        "size": 1
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 19
+      },
+      "elapsedMs": 0.16736100000002807,
+      "visited": 4,
+      "secondHop": false,
+      "added": [
+        "Rom.12.2",
+        "Eph.4.23",
+        "Luke.6.45",
+        "Phil.4.7",
+        "Phil.4.9",
+        "Phil.4.6",
+        "Phil.4.10",
+        "Rom.12.1",
+        "Rom.12.3",
+        "Rom.12.4",
+        "Eph.4.22",
+        "Eph.4.24",
+        "Eph.4.21",
+        "Eph.4.25",
+        "Luke.6.44",
+        "Luke.6.46",
+        "Luke.6.43",
+        "Luke.6.47"
+      ]
+    },
+    {
+      "id": "natural-91",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.030883000000130778,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-92",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 10
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 21
+      },
+      "elapsedMs": 0.3082369999999628,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Luke.14.17",
+        "Luke.14.19",
+        "Luke.14.16",
+        "Luke.14.20",
+        "Exod.12.1",
+        "Exod.12.3",
+        "Exod.12.4",
+        "Luke.22.22",
+        "Luke.22.24",
+        "Luke.22.21",
+        "Luke.22.25"
+      ]
+    },
+    {
+      "id": "natural-93",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.029966000000058557,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-94",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 0
+      },
+      "elapsedMs": 0.033708999999817024,
+      "visited": 0,
+      "secondHop": false,
+      "added": []
+    },
+    {
+      "id": "natural-95",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.5,
+        "size": 3
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 1,
+        "size": 24
+      },
+      "elapsedMs": 0.3406609999997272,
+      "visited": 5,
+      "secondHop": false,
+      "added": [
+        "Rom.12.2",
+        "Eph.4.23",
+        "Luke.6.44",
+        "Luke.6.46",
+        "Luke.6.43",
+        "Luke.6.47",
+        "Phil.4.7",
+        "Phil.4.9",
+        "Phil.4.6",
+        "Phil.4.10",
+        "Matt.15.18",
+        "Matt.15.20",
+        "Matt.15.17",
+        "Matt.15.21",
+        "Rom.12.1",
+        "Rom.12.3",
+        "Rom.12.4",
+        "Eph.4.22",
+        "Eph.4.24",
+        "Eph.4.21",
+        "Eph.4.25"
+      ]
+    },
+    {
+      "id": "natural-96",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 3
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 24
+      },
+      "elapsedMs": 0.5595430000003034,
+      "visited": 7,
+      "secondHop": true,
+      "added": [
+        "Luke.18.14",
+        "Matt.23.27",
+        "Matt.6.1",
+        "Matt.6.5",
+        "Phil.2.2",
+        "Phil.2.4",
+        "Phil.2.1",
+        "Phil.2.5",
+        "Matt.11.28",
+        "Matt.11.30",
+        "Matt.11.27",
+        "Jas.4.5",
+        "Jas.4.7",
+        "Jas.4.4",
+        "Jas.4.8",
+        "Luke.18.13",
+        "Luke.18.15",
+        "Luke.18.12",
+        "Luke.18.16",
+        "Matt.23.26",
+        "Matt.23.28"
+      ]
+    },
+    {
+      "id": "natural-97",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 12
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 22
+      },
+      "elapsedMs": 0.253545000000031,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "Jas.4.16",
+        "Jas.4.15",
+        "Matt.12.11",
+        "Matt.12.13",
+        "Matt.12.10",
+        "Matt.12.14",
+        "Mark.3.3",
+        "Mark.3.5",
+        "Mark.3.2",
+        "Mark.3.6"
+      ]
+    },
+    {
+      "id": "natural-98",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 8
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 18
+      },
+      "elapsedMs": 0.2625229999998737,
+      "visited": 3,
+      "secondHop": false,
+      "added": [
+        "1Cor.13.12",
+        "1Cor.13.11",
+        "Gal.5.21",
+        "Gal.5.23",
+        "Gal.5.20",
+        "Gal.5.24",
+        "Gal.5.5",
+        "Gal.5.7",
+        "Gal.5.4",
+        "Gal.5.8"
+      ]
+    },
+    {
+      "id": "natural-99",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 0,
+        "recall": 0,
+        "size": 1
+      },
+      "deep": {
+        "hit": 0,
+        "recall": 0,
+        "size": 5
+      },
+      "elapsedMs": 1.1475299999997333,
+      "visited": 1,
+      "secondHop": false,
+      "added": [
+        "Deut.15.18",
+        "Deut.15.20",
+        "Deut.15.17",
+        "Deut.15.21"
+      ]
+    },
+    {
+      "id": "natural-100",
+      "split": "candidate-holdout",
+      "base": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 7
+      },
+      "deep": {
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "size": 24
+      },
+      "elapsedMs": 0.6313509999999951,
+      "visited": 8,
+      "secondHop": true,
+      "added": [
+        "Col.3.13",
+        "Rom.12.19",
+        "Rom.12.21",
+        "Matt.5.44",
+        "Matt.18.21",
+        "Matt.18.23",
+        "Matt.18.20",
+        "Matt.18.24",
+        "Acts.5.30",
+        "Acts.5.32",
+        "Acts.5.29",
+        "Acts.5.33",
+        "Matt.6.13",
+        "Matt.6.15",
+        "Matt.6.12",
+        "Matt.6.16",
+        "Eph.4.31"
+      ]
+    }
+  ]
+}

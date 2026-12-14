@@ -31,7 +31,7 @@ export function rankCommentary(query:string,candidates:readonly Evidence[]){
  }
  return selected;
 }
-export async function withAzbyka<T extends {evidence:Evidence[]}>(pack:T,query:string,depth:ResearchDepth,provider:AzbykaProvider,extra:readonly string[]=[]){
+export async function withAzbyka<T extends {evidence:Evidence[]}>(pack:T,query:string,depth:ResearchDepth,provider:AzbykaProvider,extra:readonly string[]=[],maxEvidence=24){
  const refs=azbykaReferences(query,pack.evidence,extra),pages:PageReceipt[]=[],candidates:Evidence[]=[];
  const deadline=Date.now()+12000;
  for(const osis of refs.slice(0,researchDepths[depth].pages)){
@@ -44,7 +44,7 @@ export async function withAzbyka<T extends {evidence:Evidence[]}>(pack:T,query:s
  const seen=new Set(evidence.map(e=>normalizeSearchText(e.text)));
  for(const e of rankCommentary(query,candidates)){
   const key=normalizeSearchText(e.text);
-  if(evidence.length>=24||e.text.length>remaining||seen.has(key))continue;
+  if(evidence.length>=maxEvidence||e.text.length>remaining||seen.has(key))continue;
   evidence.push(e);seen.add(key);remaining-=e.text.length;
  }
  return {...pack,evidence,externalStatus:pages.some(p=>p.status==="TEXT_PERMITTED")?"TEXT_PERMITTED":pages.some(p=>p.status==="METADATA")?"METADATA":"LINK_ONLY",evidenceStatus:evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",azbyka:{depth,sourceBudgetBytes:researchDepths[depth].bytes,references:refs,pages,unfetched:refs.filter(r=>!pages.some(p=>p.osis===r)),selectedFragments:evidence.filter(e=>e.kind==="EXTERNAL_COMMENTARY").length}};
