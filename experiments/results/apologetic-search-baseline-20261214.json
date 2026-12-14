@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "method": "Draft apologetics development diagnostic; authored questions and incomplete qrels; not independent; primary disputed passage hit and context coverage separately; no language model or patristic retrieval",
+  "count": 18,
+  "baselineHits": 2,
+  "consensusHits": 4,
+  "rows": [
+    {
+      "id": "AP01",
+      "baseline": {
+        "refs": [
+          "John.8.43",
+          "Eccl.8.2",
+          "2Sam.19.10",
+          "2Sam.14.13",
+          "2Cor.2.17",
+          "2Sam.7.7",
+          "Neh.1.4",
+          "Luke.24.19",
+          "Eccl.5.1",
+          "Exod.18.19"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "John.8.43",
+          "2Cor.2.17",
+          "2Sam.14.13",
+          "Eccl.8.2",
+          "2Sam.19.10",
+          "Neh.1.4",
+          "2Sam.7.7",
+          "Luke.24.19",
+          "Eccl.5.1",
+          "Dan.10.12"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP02",
+      "baseline": {
+        "refs": [
+          "John.5.20",
+          "John.3.35",
+          "2Cor.1.3",
+          "Jer.23.23",
+          "1John.4.14",
+          "1Chr.9.8",
+          "Gen.19.38",
+          "John.14.10",
+          "Isa.40.28",
+          "Luke.12.53"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.16666666666666666
+      },
+      "consensus": {
+        "refs": [
+          "John.5.20",
+          "John.3.35",
+          "Gen.19.38",
+          "John.14.10",
+          "1John.4.14",
+          "2Cor.1.3",
+          "Jer.23.23",
+          "1Chr.9.8",
+          "Isa.40.28",
+          "Luke.12.53"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.16666666666666666
+      }
+    },
+    {
+      "id": "AP03",
+      "baseline": {
+        "refs": [
+          "Mark.16.15",
+          "Col.1.23"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Mark.16.15",
+          "Col.1.23",
+          "Col.1.16",
+          "Col.1.15",
+          "Job.42.14",
+          "Job.42.15",
+          "Luke.2.1",
+          "Luke.2.2",
+          "Zech.6.2",
+          "Zech.6.5"
+        ],
+        "hit": true,
+        "disputedRecall": 1,
+        "contextRecall": 0.25
+      }
+    },
+    {
+      "id": "AP04",
+      "baseline": {
+        "refs": [
+          "Jude.1.9",
+          "Heb.13.8",
+          "2Tim.4.22",
+          "Matt.16.20",
+          "Phil.2.11",
+          "Matt.1.16",
+          "1Tim.2.5",
+          "Mark.12.35",
+          "1Cor.3.11",
+          "1Cor.8.6"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.2
+      },
+      "consensus": {
+        "refs": [
+          "Jude.1.9",
+          "2Tim.4.22",
+          "Heb.13.8",
+          "Acts.9.34",
+          "Acts.18.28",
+          "Matt.16.20",
+          "Phil.2.11",
+          "Matt.1.16",
+          "Matt.26.69",
+          "1Tim.2.5"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.2
+      }
+    },
+    {
+      "id": "AP05",
+      "baseline": {
+        "refs": [
+          "Luke.1.35",
+          "Ps.61.12",
+          "Dan.4.5",
+          "Hab.1.11",
+          "Dan.4.6",
+          "Ps.98.9",
+          "Heb.9.8",
+          "Acts.16.25",
+          "Ps.47.2",
+          "Dan.4.15"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Luke.1.35",
+          "Dan.4.5",
+          "Dan.4.6",
+          "Ps.61.12",
+          "Ps.98.9",
+          "Hab.1.11",
+          "Ps.98.5",
+          "Heb.9.8",
+          "Acts.16.25",
+          "Ps.47.2"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP06",
+      "baseline": {
+        "refs": [
+          "Eccl.9.5",
+          "Gal.6.15",
+          "Num.11.6",
+          "Acts.4.32",
+          "Num.14.23"
+        ],
+        "hit": true,
+        "disputedRecall": 0.5,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Eccl.9.5",
+          "Acts.4.32",
+          "Gal.6.15",
+          "Num.11.6",
+          "Num.14.23",
+          "Eccl.9.4",
+          "1Cor.15.32",
+          "1Cor.15.34",
+          "Acts.4.36",
+          "1Cor.15.35"
+        ],
+        "hit": true,
+        "disputedRecall": 0.5,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP07",
+      "baseline": {
+        "refs": [
+          "Ezek.35.5",
+          "Prov.12.19",
+          "Matt.19.17"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Ezek.35.5",
+          "Prov.12.19",
+          "Matt.19.17",
+          "Rom.3.27",
+          "Rom.3.29",
+          "Dan.9.24",
+          "Dan.9.27",
+          "1Kgs.17.12",
+          "1Kgs.17.14",
+          "John.3.13"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP08",
+      "baseline": {
+        "refs": [
+          "1Chr.18.4",
+          "1Sam.18.8",
+          "Num.35.5",
+          "Ezek.45.5",
+          "Eccl.5.1",
+          "Isa.45.24",
+          "Rev.11.3",
+          "Rev.20.6",
+          "Gen.34.23",
+          "2Kgs.13.7"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Num.35.5",
+          "1Chr.18.4",
+          "1Sam.18.8",
+          "Eccl.5.1",
+          "Ezek.45.5",
+          "Isa.45.24",
+          "Rev.11.3",
+          "Gen.34.23",
+          "Rev.20.6",
+          "Ezek.39.10"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP09",
+      "baseline": {
+        "refs": [
+          "John.1.18",
+          "John.1.14",
+          "Exod.20.4",
+          "Deut.5.8",
+          "Col.1.15",
+          "Exod.25.18",
+          "John.14.9"
+        ],
+        "hit": true,
+        "disputedRecall": 0.5,
+        "contextRecall": 0.6
+      },
+      "consensus": {
+        "refs": [
+          "Exod.20.4",
+          "Deut.5.8",
+          "John.1.14",
+          "John.1.18",
+          "Col.1.15",
+          "Exod.25.18",
+          "John.14.9",
+          "Exod.20.9",
+          "Deut.15.1",
+          "Deut.15.4"
+        ],
+        "hit": true,
+        "disputedRecall": 0.5,
+        "contextRecall": 0.6
+      }
+    },
+    {
+      "id": "AP10",
+      "baseline": {
+        "refs": [
+          "Mark.15.32",
+          "Gal.6.14",
+          "1Cor.1.17"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.25
+      },
+      "consensus": {
+        "refs": [
+          "Mark.15.32",
+          "Gal.6.14",
+          "1Cor.1.17",
+          "Mark.15.30",
+          "John.19.16",
+          "John.19.17",
+          "Matt.27.38",
+          "Matt.27.40",
+          "Matt.27.42",
+          "1Cor.1.13"
+        ],
+        "hit": true,
+        "disputedRecall": 1,
+        "contextRecall": 0.25
+      }
+    },
+    {
+      "id": "AP11",
+      "baseline": {
+        "refs": [
+          "1Chr.9.25",
+          "Dan.12.9",
+          "Dan.9.25",
+          "Lev.23.41",
+          "Deut.16.9",
+          "2Sam.2.11",
+          "Dan.12.4",
+          "1Kgs.6.38",
+          "Acts.3.20",
+          "Dan.4.13"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Dan.9.25",
+          "Dan.12.4",
+          "Dan.12.9",
+          "Lev.23.41",
+          "1Chr.9.25",
+          "1Kgs.6.38",
+          "Acts.3.20",
+          "Deut.16.9",
+          "2Sam.2.11",
+          "Eph.1.10"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP12",
+      "baseline": {
+        "refs": [
+          "1Cor.15.20",
+          "2Chr.2.4",
+          "John.11.25",
+          "Rom.6.4"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "2Chr.2.4",
+          "1Cor.15.20",
+          "John.11.25",
+          "Rom.6.4"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP13",
+      "baseline": {
+        "refs": [],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "1Cor.15.2",
+          "1Cor.15.3",
+          "Jas.2.23",
+          "Jas.2.24",
+          "Acts.18.24",
+          "Acts.18.25"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP14",
+      "baseline": {
+        "refs": [
+          "Gal.5.22",
+          "Jas.2.18",
+          "Rom.7.19",
+          "Gen.2.2",
+          "1Tim.3.1",
+          "Rom.7.16",
+          "1Tim.5.25",
+          "Prov.13.14",
+          "1Pet.3.17",
+          "Rom.13.3"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Rom.7.19",
+          "Jas.2.18",
+          "Prov.13.14",
+          "Rom.7.16",
+          "Eph.2.10",
+          "1Tim.5.25",
+          "Gen.2.2",
+          "1Tim.3.1",
+          "1Pet.3.17",
+          "Rom.13.3"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.2
+      }
+    },
+    {
+      "id": "AP15",
+      "baseline": {
+        "refs": [
+          "John.6.53",
+          "1Cor.11.26",
+          "1Cor.11.25",
+          "John.6.63",
+          "1Cor.10.16",
+          "John.6.51"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.4
+      },
+      "consensus": {
+        "refs": [
+          "1Cor.11.25",
+          "John.6.53",
+          "1Cor.11.26",
+          "John.6.63",
+          "1Cor.10.16",
+          "John.6.51",
+          "1Cor.11.24"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0.4
+      }
+    },
+    {
+      "id": "AP16",
+      "baseline": {
+        "refs": [
+          "Acts.18.25",
+          "Acts.8.16"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Acts.18.25",
+          "Acts.8.16",
+          "Ezek.46.17",
+          "Ezek.46.18",
+          "Ezek.44.19",
+          "Ezek.44.22",
+          "Rev.11.2",
+          "Rev.11.6",
+          "Rom.4.11",
+          "Rom.4.12"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP17",
+      "baseline": {
+        "refs": [
+          "Acts.15.35"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Acts.15.35",
+          "1Thess.4.13",
+          "1Thess.4.14",
+          "Acts.15.36",
+          "Phlm.1.19",
+          "Phlm.1.22",
+          "Acts.14.11",
+          "Acts.14.13",
+          "Acts.14.14"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    },
+    {
+      "id": "AP18",
+      "baseline": {
+        "refs": [
+          "1Cor.15.20",
+          "Rev.20.6",
+          "John.11.25",
+          "Rom.6.4"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      },
+      "consensus": {
+        "refs": [
+          "Rev.20.6",
+          "Rom.6.4",
+          "1Cor.15.20",
+          "Rom.6.3",
+          "John.11.25",
+          "Rom.6.5"
+        ],
+        "hit": false,
+        "disputedRecall": 0,
+        "contextRecall": 0
+      }
+    }
+  ]
+}

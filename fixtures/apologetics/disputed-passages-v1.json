@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "date": "2026-12-14",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "policy": "Orthodox apologetic comparison; claims paraphrased from public sources, no attribution of intent. Opposing source documents claim, not Orthodox doctrinal evidence. Responses editorial summaries, not quotations or independent theological approval.",
+  "cases": [
+    {
+      "id": "AP01",
+      "topic": "Божество Христа",
+      "tradition": "Свидетели Иеговы",
+      "question": "Почему Слово названо богом, а не Богом?",
+      "disputedReferences": [
+        "John.1.1"
+      ],
+      "contextReferences": [
+        "John.1.3",
+        "John.1.14",
+        "John.20.28"
+      ],
+      "claim": "Слово понимается как божественное, но не как Всемогущий Бог.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1985926",
+      "orthodoxResponse": "Отсутствие греческого артикля перед именной частью сказуемого не делает ее автоматически неопределенной. Иоанн отличает Слово от Отца, одновременно исповедуя Его божественную природу. Через Слово возникло все сотворенное.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-evangelie-ot-ioanna/",
+      "orthodoxLocator": "Беседы 2–4 на Ин. 1:1–3",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP02",
+      "topic": "Божество Христа",
+      "tradition": "Свидетели Иеговы",
+      "question": "Если Отец больше Сына, разве Сын Бог?",
+      "disputedReferences": [
+        "John.14.28"
+      ],
+      "contextReferences": [
+        "John.14.9",
+        "John.14.10",
+        "John.10.30",
+        "Phil.2.6",
+        "Phil.2.7",
+        "Heb.2.9"
+      ],
+      "claim": "Слова Христа рассматриваются как свидетельство неравенства по божественному достоинству.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101989240",
+      "orthodoxResponse": "Православие различает божественную природу Сына, Его воплощенное уничижение и отношения Лиц Троицы. Златоуст объясняет Ин. 14:28 через воплощение.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/v-den-pamjati-muchenikov/",
+      "orthodoxLocator": "Рассуждение об Ин. 14:28",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP03",
+      "topic": "Божество Христа",
+      "tradition": "Свидетели Иеговы",
+      "question": "Перворожденный всей твари означает первое создание?",
+      "disputedReferences": [
+        "Col.1.15"
+      ],
+      "contextReferences": [
+        "Col.1.16",
+        "Col.1.17",
+        "John.1.3",
+        "Heb.1.2"
+      ],
+      "claim": "Первенство Сына трактуется как Его сотворенность.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101989240",
+      "orthodoxResponse": "Первородство следует читать вместе со стихами о творении всего через Сына и Его предсуществовании. Первенство не тождественно сотворенности.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/tolkovanie-na-poslanie-k-kolossjanam/",
+      "orthodoxLocator": "Беседа на Кол. 1:15–17",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP04",
+      "topic": "Божество Христа",
+      "tradition": "Свидетели Иеговы",
+      "question": "Иисус Христос и архангел Михаил — одна личность?",
+      "disputedReferences": [
+        "1Thess.4.16",
+        "Rev.12.7"
+      ],
+      "contextReferences": [
+        "Heb.1.5",
+        "Heb.1.6",
+        "Heb.1.13",
+        "Jude.1.9",
+        "Dan.10.13"
+      ],
+      "claim": "Голос архангела при пришествии Христа истолковывается как тождество Христа и Михаила.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/2010250",
+      "orthodoxResponse": "Голос архангела не устанавливает тождество личностей. Евр. 1 отличает Сына от ангелов; Михаил назван одним из первых князей.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Damaskin/tochnoe-izlozhenie-pravoslavnoj-very/1",
+      "orthodoxLocator": "Учение о Сыне; связь с Михаилом — редакционное сопоставление",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP05",
+      "topic": "Святой Дух",
+      "tradition": "Свидетели Иеговы",
+      "question": "Святой Дух — безличная сила Бога?",
+      "disputedReferences": [
+        "Acts.2.4"
+      ],
+      "contextReferences": [
+        "Acts.5.3",
+        "Acts.5.4",
+        "Acts.13.2",
+        "John.14.26",
+        "1Cor.12.11",
+        "Matt.28.19"
+      ],
+      "claim": "Излияние Духа и Его действие понимаются как действие безличной силы.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101989271",
+      "orthodoxResponse": "Писание приписывает Духу волю, речь, учительство и личное действие. Дары и действие Духа не исчерпывают вопрос о Его природе.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Vasilij_Velikij/o_svyatom_duhe/",
+      "orthodoxLocator": "О Святом Духе",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP06",
+      "topic": "Душа и смерть",
+      "tradition": "Свидетели Иеговы",
+      "question": "Мертвые ничего не знают — значит, душа перестает существовать?",
+      "disputedReferences": [
+        "Eccl.9.5",
+        "Eccl.9.10"
+      ],
+      "contextReferences": [
+        "Eccl.9.6",
+        "Luke.16.22",
+        "Luke.16.23",
+        "Luke.23.43",
+        "Phil.1.23",
+        "Rev.6.9"
+      ],
+      "claim": "Экклесиаст понимается как описание полного отсутствия сознательной жизни умерших.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101998058",
+      "orthodoxResponse": "Контекст Экклесиаста говорит об участии умерших в земной жизни под солнцем. Новый Завет содержит свидетельства о пребывании со Христом после смерти. Православие не учит независимой от Бога бессмертности.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Damaskin/tochnoe-izlozhenie-pravoslavnoj-very/",
+      "orthodoxLocator": "Книга 2, учение о человеке; связь с Экклесиастом — редакционное сопоставление",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP07",
+      "topic": "Последний суд",
+      "tradition": "Свидетели Иеговы",
+      "question": "Вечная мука — только окончательное уничтожение?",
+      "disputedReferences": [
+        "Matt.25.46",
+        "Rev.20.14"
+      ],
+      "contextReferences": [
+        "Matt.25.41",
+        "Mark.9.48",
+        "Rev.14.11",
+        "Rev.20.10"
+      ],
+      "claim": "Геенна трактуется как окончательное прекращение существования.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101989234",
+      "orthodoxResponse": "В Мф. 25:46 вечность относится и к наказанию, и к жизни. Православие исповедует воскресение и суд, не сводя эсхатологический язык к физическому механизму.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-poslanie-k-rimljanam/25",
+      "orthodoxLocator": "Беседа 25: Мф. 25:46 и суд",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP08",
+      "topic": "Царство Божие",
+      "tradition": "Свидетели Иеговы",
+      "question": "Только 144 тысячи будут на небе?",
+      "disputedReferences": [
+        "Rev.7.4",
+        "Rev.14.1"
+      ],
+      "contextReferences": [
+        "Rev.7.9",
+        "Rev.7.15",
+        "John.17.24",
+        "Eph.4.4"
+      ],
+      "claim": "Число 144000 понимается буквально как ограниченная группа небесных соправителей.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1101989104",
+      "orthodoxResponse": "Апокалипсис использует числа и образы; текст о великом множестве перед престолом необходимо рассматривать вместе с перечнем колен. Из этих мест не следует обязательное разделение всех спасаемых на два класса.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Andrej_Kesarijskij/tolkovanie_na_apokalipsis/7",
+      "orthodoxLocator": "Глава 7, Откр. 7:4–9",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP09",
+      "topic": "Иконы",
+      "tradition": "Свидетели Иеговы",
+      "question": "Не делай себе кумира — разве иконы не запрещены?",
+      "disputedReferences": [
+        "Exod.20.4",
+        "Exod.20.5"
+      ],
+      "contextReferences": [
+        "Exod.25.18",
+        "Num.21.8",
+        "2Kgs.18.4",
+        "John.1.14",
+        "Col.1.15"
+      ],
+      "claim": "Использование изображений в богопочитании считается несовместимым с заповедью.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/102014367",
+      "orthodoxResponse": "Запрещено служить изображению как богу. Бог повелел создать херувимов и медного змея; когда змей стал предметом идолопоклонства, его уничтожили. Воплощение Христа и различение почитания образа и служения Богу лежат в основании православной практики.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Damaskin/tochnoe-izlozhenie-pravoslavnoj-very-per-a-i-sagardy-v-a-beljaeva-s-m-zarina-n-m-malahova/4_7",
+      "orthodoxLocator": "Об иконах",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP10",
+      "topic": "Крест",
+      "tradition": "Свидетели Иеговы",
+      "question": "Был ли Христос распят на столбе, а не кресте?",
+      "disputedReferences": [
+        "Matt.27.40"
+      ],
+      "contextReferences": [
+        "John.20.25",
+        "Matt.27.37",
+        "Gal.6.14",
+        "1Cor.1.18"
+      ],
+      "claim": "Греческие слова stauros и xylon понимаются как указание только на простой столб.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/2011170",
+      "orthodoxResponse": "Значение слова определяется эпохой и контекстом, а не только древнейшим словарным значением. Иустин во II веке описывает крест с поперечной перекладиной через аналогии с парусом и распростертыми руками. Библейские детали сами по себе не доказывают точную форму орудия.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Iustin_Filosof/apologia/",
+      "orthodoxLocator": "Первая апология, 55",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP11",
+      "topic": "Эсхатология",
+      "tradition": "Свидетели Иеговы",
+      "question": "Доказывают ли семь времен Даниила воцарение Христа в 1914 году?",
+      "disputedReferences": [
+        "Dan.4.20",
+        "Dan.4.22",
+        "Luke.21.24"
+      ],
+      "contextReferences": [
+        "Dan.4.25",
+        "Dan.4.31",
+        "Acts.1.7",
+        "Matt.28.18"
+      ],
+      "claim": "Семь времен пересчитываются в 2520 лет от 607 года до н. э. до 1914 года.",
+      "claimSource": "https://wol.jw.org/ru/wol/d/r2/lp-u/1102021232",
+      "orthodoxResponse": "В непосредственном контексте пророчество относится к Навуходоносору. Второе исполнение и выбранная хронология требуют самостоятельного доказательства. Христос говорит о полученной власти уже после воскресения; Деян. 1:7 предостерегает от вычисления сроков.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/sekty/",
+      "orthodoxLocator": "Редакционное сопоставление; точное святоотеческое толкование Даниила требуется",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP12",
+      "topic": "Суббота",
+      "tradition": "Адвентисты седьмого дня",
+      "question": "Почему православные празднуют воскресенье, если заповедана суббота?",
+      "disputedReferences": [
+        "Exod.20.8",
+        "Exod.20.10"
+      ],
+      "contextReferences": [
+        "Acts.20.7",
+        "1Cor.16.2",
+        "Col.2.16",
+        "Col.2.17",
+        "John.20.19"
+      ],
+      "claim": "Обязательность соблюдения седьмого дня сохраняется в христианстве.",
+      "claimSource": "https://adventist.org/beliefs/official/the-sabbath",
+      "orthodoxResponse": "Воскресное собрание связано с воскресением Христа и засвидетельствовано уже в ранней Церкви. Павел предостерегает от осуждения за субботу. Православие сохраняет особое литургическое значение субботы, но не отождествляет его с ветхозаветным предписанием.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Iustin_Filosof/apologia/",
+      "orthodoxLocator": "Первая апология, 67",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP13",
+      "topic": "Предание",
+      "tradition": "Реформатская традиция (Вестминстерское исповедание)",
+      "question": "Достаточно ли только Писания для определения вероучения?",
+      "disputedReferences": [
+        "2Tim.3.16",
+        "2Tim.3.17"
+      ],
+      "contextReferences": [
+        "2Thess.2.15",
+        "1Cor.11.2",
+        "2Tim.2.2",
+        "1Tim.3.15"
+      ],
+      "claim": "Писание считается высшей окончательной нормой; соборы и предания подлежат проверке Писанием.",
+      "claimSource": "https://www.opc.org/wcf.html",
+      "orthodoxResponse": "Православие исповедует богодухновенность Писания внутри апостольского Предания. Павел прямо упоминает и устную, и письменную передачу учения. Это не оправдывает произвольные человеческие обычаи.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Vasilij_Velikij/o_svyatom_duhe/",
+      "orthodoxLocator": "Глава 27; Вестминстерское исповедание I.9–10",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP14",
+      "topic": "Вера и дела",
+      "tradition": "Реформатская традиция (Вестминстерское исповедание)",
+      "question": "Если спасение не от дел, зачем необходимы добрые дела?",
+      "disputedReferences": [
+        "Eph.2.8",
+        "Eph.2.9"
+      ],
+      "contextReferences": [
+        "Eph.2.10",
+        "Jas.2.24",
+        "Gal.5.6",
+        "Phil.2.12",
+        "Phil.2.13"
+      ],
+      "claim": "Вера понимается как единственное средство оправдания, при этом живая вера сопровождается любовью и добрыми делами.",
+      "claimSource": "https://www.opc.org/wcf.html",
+      "orthodoxResponse": "Православие также отвергает возможность заслужить спасение независимо от благодати. Однако спасение предполагает живое участие человека в благодати: вера действует любовью. Не следует противопоставлять Павла Иакову.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-poslanie-k-efesjanam/4",
+      "orthodoxLocator": "Беседа 4; Вестминстерское исповедание XI.1–2",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP15",
+      "topic": "Евхаристия",
+      "tradition": "Южная баптистская конвенция",
+      "question": "Причастие — только символическое воспоминание?",
+      "disputedReferences": [
+        "Luke.22.19"
+      ],
+      "contextReferences": [
+        "John.6.53",
+        "John.6.55",
+        "1Cor.10.16",
+        "1Cor.11.27",
+        "1Cor.11.29"
+      ],
+      "claim": "Вечеря Господня исповедуется как символическое действие в память смерти Христа.",
+      "claimSource": "https://bfm.sbc.net/bfm2000/",
+      "orthodoxResponse": "В православном понимании воспоминание не исключает действительного причастия Телу и Крови Христа. Павел говорит об общении Тела и Крови и ответственности за недостойное причащение. Иустин свидетельствует о реалистическом понимании Евхаристии во II веке.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Iustin_Filosof/apologia/",
+      "orthodoxLocator": "Первая апология, 65–67; Baptist Faith and Message VII",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP16",
+      "topic": "Крещение",
+      "tradition": "Южная баптистская конвенция",
+      "question": "Крещение — только внешний знак уже совершившегося обращения?",
+      "disputedReferences": [
+        "Rom.6.3",
+        "Rom.6.4"
+      ],
+      "contextReferences": [
+        "John.3.5",
+        "Acts.2.38",
+        "Titus.3.5",
+        "1Pet.3.21",
+        "Gal.3.27"
+      ],
+      "claim": "Крещение верующего погружением описывается как акт послушания и символ веры.",
+      "claimSource": "https://bfm.sbc.net/bfm2000/",
+      "orthodoxResponse": "Православие признает символическое значение погружения, но не сводит Таинство к нему: крещение связано с новым рождением, оставлением грехов и соединением со Христом.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/oglasitelnye-gomilii/",
+      "orthodoxLocator": "Огласительные гомилии; Baptist Faith and Message VII",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP17",
+      "topic": "Крещение умерших",
+      "tradition": "Церковь Иисуса Христа Святых последних дней",
+      "question": "Разрешает ли Павел креститься вместо умерших?",
+      "disputedReferences": [
+        "1Cor.15.29"
+      ],
+      "contextReferences": [
+        "1Cor.15.12",
+        "1Cor.15.30",
+        "Rom.6.4",
+        "John.3.5"
+      ],
+      "claim": "Практика заместительного крещения живых за умерших связывается с этим стихом; его принятие умершим считается добровольным.",
+      "claimSource": "https://www.churchofjesuschrist.org/study/manual/gospel-topics/baptisms-for-the-dead?lang=eng",
+      "orthodoxResponse": "Павел доказывает воскресение, а не формулирует повеление креститься за умерших. Златоуст отвергает заместительную практику маркионитов и связывает стих с исповеданием воскресения тела в крещении. Это одна из исторических экзегез трудного места.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-1-e-poslanie-k-korinfjanam/40",
+      "orthodoxLocator": "Беседа 40, толкование 1 Кор. 15:29",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    },
+    {
+      "id": "AP18",
+      "topic": "Душа и смерть",
+      "tradition": "Адвентисты седьмого дня",
+      "question": "Смерть — бессознательное состояние до воскресения?",
+      "disputedReferences": [
+        "Eccl.9.5",
+        "John.11.11"
+      ],
+      "contextReferences": [
+        "John.11.14",
+        "Luke.23.43",
+        "Phil.1.23",
+        "Rev.6.9",
+        "1Cor.15.42"
+      ],
+      "claim": "До воскресения смерть понимается как бессознательное состояние всех умерших.",
+      "claimSource": "https://adventist.org/beliefs/official/death-and-resurrection",
+      "orthodoxResponse": "Образ сна подчеркивает временность смерти перед воскресением, но не сам по себе устанавливает отсутствие сознательной жизни. Православие различает состояние души после смерти и будущее воскресение тела.",
+      "orthodoxSource": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-1-e-poslanie-k-korinfjanam/41",
+      "orthodoxLocator": "Беседа 41 о воскресении и поминовении усопших",
+      "reviewStatus": "DRAFT",
+      "sourceRole": "DOCUMENTED_POSITION",
+      "answerRole": "EDITORIAL_ORTHODOX_SUMMARY"
+    }
+  ],
+  "researchSources": [
+    {
+      "url": "https://azbyka.ru/otechnik/sekty/",
+      "role": "HISTORICAL_DISCOVERY_INDEX"
+    },
+    {
+      "url": "https://azbyka.ru/otechnik/Ioann_Smolin/mech-duhovnyj-v-ograzhdenie-ot-sektantskih-lzheuchenij/3",
+      "role": "HISTORICAL_AUTHOR_COMMENTARY"
+    }
+  ]
+}
