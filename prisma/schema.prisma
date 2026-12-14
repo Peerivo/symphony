@@ -580,6 +580,7 @@ model KnowledgeConceptRelation {
   @@id([fromId, toId])
 }
 model ExternalSourceReference {
+  authority String @default("UNCLASSIFIED")
   sourceId String
   editionId String
   osis String

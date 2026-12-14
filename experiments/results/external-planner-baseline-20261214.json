@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "mode": "BASELINE_ONLY",
+  "sourceSha256": "96ef36c7e398c2816e422696881468d0bb642b625f53c006e18cdf4b4219b115",
+  "conceptCount": 45,
+  "method": "Public-source question paraphrases; external question origin, editorial reference mappings; not independently graded; source answers excluded from runtime corpus. Frozen before local scoring; not used for tuning in this increment.",
+  "metrics": {
+    "baseline": {
+      "hit1": 0.25,
+      "hit5": 0.3333333333333333,
+      "hit10": 0.3333333333333333,
+      "precision10": 0.03333333333333333,
+      "recall10": 0.11388888888888889,
+      "mrr10": 0.27777777777777773,
+      "ndcg10": 0.1380187905894341
+    },
+    "consensus": {
+      "hit1": 0.08333333333333333,
+      "hit5": 0.3333333333333333,
+      "hit10": 0.4166666666666667,
+      "precision10": 0.049999999999999996,
+      "recall10": 0.18333333333333332,
+      "mrr10": 0.19444444444444442,
+      "ndcg10": 0.13850242661057255
+    },
+    "planned": {
+      "hit1": 0.25,
+      "hit5": 0.3333333333333333,
+      "hit10": 0.3333333333333333,
+      "precision10": 0.03333333333333333,
+      "recall10": 0.11388888888888889,
+      "mrr10": 0.27777777777777773,
+      "ndcg10": 0.1380187905894341
+    }
+  },
+  "rows": [
+    {
+      "id": "ext-01",
+      "status": "DISABLED",
+      "expected": [
+        "Matt.6.13",
+        "Luke.11.4"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Matt.6.9",
+            "Luke.11.2",
+            "1Thess.5.17",
+            "Luke.18.1"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Matt.6.9",
+            "Luke.11.2",
+            "Gal.4.1",
+            "Gal.4.6",
+            "1Thess.5.17",
+            "Luke.18.1",
+            "Matt.6.11",
+            "Luke.11.3",
+            "1Kgs.1.11",
+            "1Kgs.1.13"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Matt.6.9",
+            "Luke.11.2",
+            "1Thess.5.17",
+            "Luke.18.1"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-02",
+      "status": "DISABLED",
+      "expected": [
+        "Matt.25.35",
+        "Matt.25.40",
+        "Deut.6.5",
+        "Lev.19.18",
+        "1John.4.20"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Matt.25.40",
+            "Hos.2.19",
+            "1Tim.4.1",
+            "Luke.10.33",
+            "Prov.19.17",
+            "Jas.2.16",
+            "2Cor.9.7"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.2,
+          "mrr10": 1,
+          "ndcg10": 0.3391602052736161
+        },
+        "consensus": {
+          "refs": [
+            "Hos.2.19",
+            "1Tim.4.1",
+            "Matt.25.40",
+            "Luke.10.33",
+            "Prov.19.17",
+            "Jas.2.16",
+            "1Tim.4.6",
+            "Rom.12.1",
+            "Rom.12.3",
+            "Jude.1.18"
+          ],
+          "hit1": 0,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.2,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.16958010263680806
+        },
+        "planned": {
+          "refs": [
+            "Matt.25.40",
+            "Hos.2.19",
+            "1Tim.4.1",
+            "Luke.10.33",
+            "Prov.19.17",
+            "Jas.2.16",
+            "2Cor.9.7"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.2,
+          "mrr10": 1,
+          "ndcg10": 0.3391602052736161
+        }
+      }
+    },
+    {
+      "id": "ext-03",
+      "status": "DISABLED",
+      "expected": [
+        "Mark.15.40",
+        "John.7.3",
+        "John.7.5"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "John.19.25",
+            "Matt.1.16",
+            "Luke.10.39",
+            "John.11.20",
+            "John.11.45",
+            "Matt.13.55",
+            "John.20.16",
+            "Mark.16.9",
+            "John.12.3",
+            "John.11.32"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "John.19.25",
+            "John.20.16",
+            "Matt.1.16",
+            "John.11.20",
+            "Matt.13.55",
+            "Luke.10.39",
+            "John.11.32",
+            "Matt.1.18",
+            "John.11.45",
+            "John.20.17"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "John.19.25",
+            "Matt.1.16",
+            "Luke.10.39",
+            "John.11.20",
+            "John.11.45",
+            "Matt.13.55",
+            "John.20.16",
+            "Mark.16.9",
+            "John.12.3",
+            "John.11.32"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-04",
+      "status": "DISABLED",
+      "expected": [
+        "Matt.23.9",
+        "1Tim.1.18",
+        "1Pet.5.13"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Luke.18.4",
+            "2Chr.26.17",
+            "1Cor.12.12",
+            "2Sam.7.7",
+            "1Sam.21.1",
+            "2Kgs.11.9",
+            "Jer.31.32",
+            "2Kgs.12.7",
+            "2Chr.23.8",
+            "2Chr.24.24"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "1Sam.21.1",
+            "2Sam.7.7",
+            "Luke.18.4",
+            "2Chr.26.17",
+            "1Sam.21.2",
+            "1Cor.12.12",
+            "2Kgs.11.9",
+            "Jer.31.32",
+            "2Kgs.12.7",
+            "2Chr.23.8"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Luke.18.4",
+            "2Chr.26.17",
+            "1Cor.12.12",
+            "2Sam.7.7",
+            "1Sam.21.1",
+            "2Kgs.11.9",
+            "Jer.31.32",
+            "2Kgs.12.7",
+            "2Chr.23.8",
+            "2Chr.24.24"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-05",
+      "status": "DISABLED",
+      "expected": [
+        "Mark.11.13",
+        "Mark.11.14",
+        "Matt.21.19"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Matt.7.17",
+            "Luke.2.6",
+            "Matt.7.18",
+            "Luke.6.43",
+            "Lev.26.4",
+            "Luke.14.17",
+            "Gen.3.2",
+            "Deut.28.42",
+            "Matt.12.33",
+            "1Sam.20.27"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Matt.7.17",
+            "Luke.6.43",
+            "Matt.7.18",
+            "Matt.12.33",
+            "Luke.2.6",
+            "1Sam.20.27",
+            "Gen.3.2",
+            "Lev.26.4",
+            "Luke.14.17",
+            "Ezek.7.12"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Matt.7.17",
+            "Luke.2.6",
+            "Matt.7.18",
+            "Luke.6.43",
+            "Lev.26.4",
+            "Luke.14.17",
+            "Gen.3.2",
+            "Deut.28.42",
+            "Matt.12.33",
+            "1Sam.20.27"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-06",
+      "status": "DISABLED",
+      "expected": [
+        "Mark.10.25",
+        "Matt.19.24",
+        "Luke.18.25"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Eccl.12.11",
+            "Josh.10.18",
+            "Josh.10.27",
+            "Josh.8.9",
+            "Deut.4.12",
+            "Josh.11.23",
+            "Mark.4.16",
+            "Josh.2.23",
+            "1Pet.3.21",
+            "John.4.50"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Eccl.12.11",
+            "Josh.10.18",
+            "Josh.10.27",
+            "Josh.11.23",
+            "Gen.24.30",
+            "Josh.8.9",
+            "Deut.4.12",
+            "Mark.4.16",
+            "Josh.2.23",
+            "1Pet.3.21"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Eccl.12.11",
+            "Josh.10.18",
+            "Josh.10.27",
+            "Josh.8.9",
+            "Deut.4.12",
+            "Josh.11.23",
+            "Mark.4.16",
+            "Josh.2.23",
+            "1Pet.3.21",
+            "John.4.50"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-07",
+      "status": "DISABLED",
+      "expected": [
+        "Matt.17.24",
+        "Matt.17.27"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Matt.17.25",
+            "Matt.17.26",
+            "Matt.17.24",
+            "John.21.2",
+            "John.21.3",
+            "John.21.7",
+            "John.21.6",
+            "Luke.9.16",
+            "Luke.9.20",
+            "John.6.8"
+          ],
+          "hit1": 0,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.5,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.3065735963827292
+        },
+        "planned": {
+          "refs": [],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-08",
+      "status": "DISABLED",
+      "expected": [
+        "1Cor.15.23",
+        "1Cor.15.24",
+        "1Cor.15.26"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "1Cor.15.20",
+            "Rev.20.6",
+            "1Cor.15.26",
+            "Acts.4.33",
+            "1Pet.1.3",
+            "Acts.2.31",
+            "Rom.6.3",
+            "1Cor.15.12",
+            "Rom.6.23",
+            "1Pet.3.21"
+          ],
+          "hit1": 0,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.3333333333333333,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.23463936301137822
+        },
+        "consensus": {
+          "refs": [
+            "Rev.20.6",
+            "1Cor.15.26",
+            "Rom.6.3",
+            "Acts.2.31",
+            "1Pet.1.3",
+            "Rom.5.10",
+            "1Cor.15.12",
+            "Acts.4.33",
+            "Rom.6.23",
+            "1Pet.3.21"
+          ],
+          "hit1": 0,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.3333333333333333,
+          "mrr10": 0.5,
+          "ndcg10": 0.2960819109658652
+        },
+        "planned": {
+          "refs": [
+            "1Cor.15.20",
+            "Rev.20.6",
+            "1Cor.15.26",
+            "Acts.4.33",
+            "1Pet.1.3",
+            "Acts.2.31",
+            "Rom.6.3",
+            "1Cor.15.12",
+            "Rom.6.23",
+            "1Pet.3.21"
+          ],
+          "hit1": 0,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.3333333333333333,
+          "mrr10": 0.3333333333333333,
+          "ndcg10": 0.23463936301137822
+        }
+      }
+    },
+    {
+      "id": "ext-09",
+      "status": "DISABLED",
+      "expected": [
+        "Gen.9.13",
+        "Gen.9.16"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Acts.13.16",
+            "Deut.29.12"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Deut.29.12",
+            "Acts.13.16",
+            "Luke.1.22",
+            "Luke.1.25",
+            "Deut.29.10",
+            "1Kgs.20.34",
+            "1Kgs.20.33",
+            "Deut.29.14",
+            "Deut.29.15",
+            "Deut.6.5"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Acts.13.16",
+            "Deut.29.12"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-10",
+      "status": "DISABLED",
+      "expected": [
+        "Eccl.10.18"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Matt.24.17",
+            "2Sam.11.2",
+            "Neh.8.2",
+            "Mark.13.15",
+            "2Kgs.23.12",
+            "Ps.128.6",
+            "Neh.10.28",
+            "Neh.8.3",
+            "Luke.12.3",
+            "Luke.5.19"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "consensus": {
+          "refs": [
+            "Neh.8.2",
+            "2Sam.11.2",
+            "Matt.24.17",
+            "Mark.13.15",
+            "Mark.2.4",
+            "Neh.8.3",
+            "2Kgs.23.12",
+            "Neh.10.28",
+            "Jer.5.15",
+            "Luke.12.3"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        },
+        "planned": {
+          "refs": [
+            "Matt.24.17",
+            "2Sam.11.2",
+            "Neh.8.2",
+            "Mark.13.15",
+            "2Kgs.23.12",
+            "Ps.128.6",
+            "Neh.10.28",
+            "Neh.8.3",
+            "Luke.12.3",
+            "Luke.5.19"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 0,
+          "precision10": 0,
+          "recall10": 0,
+          "mrr10": 0,
+          "ndcg10": 0
+        }
+      }
+    },
+    {
+      "id": "ext-11",
+      "status": "DISABLED",
+      "expected": [
+        "John.2.1",
+        "John.2.9",
+        "John.2.11"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "John.2.9"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.3333333333333333,
+          "mrr10": 1,
+          "ndcg10": 0.46927872602275644
+        },
+        "consensus": {
+          "refs": [
+            "John.2.9",
+            "John.2.10",
+            "John.2.8",
+            "John.2.11",
+            "Luke.5.34",
+            "Luke.5.37",
+            "Mark.2.22",
+            "Mark.2.19",
+            "Matt.9.17",
+            "Matt.9.15"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.2,
+          "recall10": 0.6666666666666666,
+          "mrr10": 1,
+          "ndcg10": 0.6713860725233041
+        },
+        "planned": {
+          "refs": [
+            "John.2.9"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.3333333333333333,
+          "mrr10": 1,
+          "ndcg10": 0.46927872602275644
+        }
+      }
+    },
+    {
+      "id": "ext-12",
+      "status": "DISABLED",
+      "expected": [
+        "Rom.9.11",
+        "Rom.9.13"
+      ],
+      "methods": {
+        "baseline": {
+          "refs": [
+            "Rom.9.13",
+            "Heb.11.20",
+            "Gen.27.41",
+            "Gen.25.34",
+            "Gen.33.5",
+            "Gen.25.33",
+            "Josh.24.4",
+            "Gen.25.31",
+            "Gen.29.1",
+            "Gen.25.29"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.5,
+          "mrr10": 1,
+          "ndcg10": 0.6131471927654584
+        },
+        "consensus": {
+          "refs": [
+            "Heb.11.20",
+            "Gen.27.41",
+            "Gen.25.34",
+            "Gen.25.33",
+            "Gen.33.5",
+            "Rom.9.13",
+            "Gen.28.5",
+            "Gen.25.29",
+            "Gen.25.31",
+            "Josh.24.4"
+          ],
+          "hit1": 0,
+          "hit5": 0,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.5,
+          "mrr10": 0.16666666666666666,
+          "ndcg10": 0.21840743681816419
+        },
+        "planned": {
+          "refs": [
+            "Rom.9.13",
+            "Heb.11.20",
+            "Gen.27.41",
+            "Gen.25.34",
+            "Gen.33.5",
+            "Gen.25.33",
+            "Josh.24.4",
+            "Gen.25.31",
+            "Gen.29.1",
+            "Gen.25.29"
+          ],
+          "hit1": 1,
+          "hit5": 1,
+          "hit10": 1,
+          "precision10": 0.1,
+          "recall10": 0.5,
+          "mrr10": 1,
+          "ndcg10": 0.6131471927654584
+        }
+      }
+    }
+  ]
+}

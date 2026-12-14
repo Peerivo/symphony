@@ -130,13 +130,13 @@ async function seedKnowledgeRegistry(tx,Prisma,concepts,registry,expected){
    await tx.$executeRaw`INSERT INTO "KnowledgeConceptRelation" ("fromId","toId") VALUES (${c.id},${to})`;relations++;
   }
  }
- for(const d of registry.documents.filter(d=>d.saintCorpusEligible===true)){
+ for(const d of registry.documents.filter(d=>["PATRISTIC","AUTHOR_COMMENTARY"].includes(d.sourceAuthority))){
   const u=new URL(d.url);if(u.origin!=="https://azbyka.ru"||u.username||u.password||u.hash)throw Error("invalid source URL");
-  const source=await tx.source.create({data:{name:d.title,kind:d.kind,canonicalUrl:d.url,rightsStatus:"LINK_ONLY",rightsEvidence:"Page and references observed; text reuse rights not established; link only",fetchedAt:new Date(registry.observedDate+"T00:00:00Z")}});
+  const source=await tx.source.create({data:{name:d.title,kind:d.kind,canonicalUrl:d.url,rightsStatus:"LINK_ONLY",rightsEvidence:"Page and references observed; text reuse rights not established; link only; authority="+d.sourceAuthority,fetchedAt:new Date(registry.observedDate+"T00:00:00Z")}});
   for(const osis of new Set(d.references)){
    if(!expected.has(osis))throw Error("invalid external reference");
-   await tx.$executeRaw`INSERT INTO "ExternalSourceReference" ("sourceId","editionId","osis","locator","verifiedAt") VALUES (${source.id},${prefix},${osis},${osis},${new Date(registry.observedDate+"T00:00:00Z")})`;sourceLinks++;
+   await tx.$executeRaw`INSERT INTO "ExternalSourceReference" ("sourceId","editionId","osis","locator","verifiedAt","authority") VALUES (${source.id},${prefix},${osis},${osis},${new Date(registry.observedDate+"T00:00:00Z")},${d.sourceAuthority})`;sourceLinks++;
   }
  }
- return {concepts:concepts.length,aliases,conceptLinks,relations,sourceDocuments:registry.documents.filter(d=>d.saintCorpusEligible===true).length,sourceLinks};
+ return {concepts:concepts.length,aliases,conceptLinks,relations,sourceDocuments:registry.documents.filter(d=>["PATRISTIC","AUTHOR_COMMENTARY"].includes(d.sourceAuthority)).length,sourceLinks};
 }

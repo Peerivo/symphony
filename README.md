@@ -142,3 +142,6 @@ E5-base: полный отчёт в experiments/results/e5-base-benchmark-result
 
 ### Consensus search and edition registry
 See [ADR-0004](docs/ADR-0004-CONSENSUS-EDITION-REGISTRY.md) for experimental consensus, preserved legacy DB migration, saint-only corpus policy and benchmark limitations.
+
+### Semantic planner and differentiated commentary
+See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in via operator configuration and answer consent. External-source fixture and blind review tools included; no live model evaluation claimed.
