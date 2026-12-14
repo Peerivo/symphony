@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+  "benchmarkSha256": "24a00e48ee8afc96863543b1c8ffc7477ca125910b73eae9fd1aa311cb0cb84c",
+  "baseline": {
+    "development": {
+      "count": 30,
+      "hitAt1": 30,
+      "hitAt5": 30,
+      "hitAt10": 30,
+      "mrrAt10": 1
+    },
+    "challenge": {
+      "count": 20,
+      "hitAt1": 8,
+      "hitAt5": 8,
+      "hitAt10": 8,
+      "mrrAt10": 0.4
+    }
+  },
+  "models": {
+    "e5-small": {
+      "model": "e5-small",
+      "manifest": {
+        "version": 1,
+        "modelId": "intfloat/multilingual-e5-small",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3:639b885325b1a02b1c8262b3",
+        "dimensions": 384,
+        "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+        "count": 31169,
+        "vectorsSha256": "eb554e288636cbb7e57e3ff9f4234ac3f438471dba137cdf7088051ad8e05ab9"
+      },
+      "settings": {
+        "hfRevision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "passagePrefix": "passage: ",
+        "queryPrefix": "query: ",
+        "maxSeqLength": 512,
+        "normalization": "l2",
+        "dtype": "float32",
+        "sentenceTransformers": "5.1.2",
+        "transformers": "4.57.1",
+        "torch": "2.14.1+cu130"
+      },
+      "device": "cpu",
+      "seconds": {
+        "load": 12.305491571000005,
+        "corpus": 769.4727971510001,
+        "queryBatch": 0.5419250719999127,
+        "searchBatch": 0.23688840999989225
+      },
+      "dense": {
+        "development": {
+          "count": 30,
+          "hitAt1": 3,
+          "hitAt5": 7,
+          "hitAt10": 7,
+          "mrrAt10": 0.1511111111111111
+        },
+        "challenge": {
+          "count": 20,
+          "hitAt1": 4,
+          "hitAt5": 6,
+          "hitAt10": 8,
+          "mrrAt10": 0.25297619047619047
+        }
+      },
+      "hybrid": {
+        "development": {
+          "count": 30,
+          "hitAt1": 30,
+          "hitAt5": 30,
+          "hitAt10": 30,
+          "mrrAt10": 1
+        },
+        "challenge": {
+          "count": 20,
+          "hitAt1": 9,
+          "hitAt5": 9,
+          "hitAt10": 10,
+          "mrrAt10": 0.45714285714285713
+        }
+      }
+    }
+  },
+  "status": "COMPLETE",
+  "failures": {}
+}

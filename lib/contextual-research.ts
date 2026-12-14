@@ -1,6 +1,5 @@
-import {expansionCandidates,reformulateQuestion} from "./search-expansion";
-import {findQuoteCandidate,matchConcepts,rankCandidates} from "./concept-retrieval";
-import {indexedEvidence,searchIndex,searchSparseVectors} from "./scripture-index";
+import {retrieveScripture} from "./concept-retrieval";
+import {indexedEvidence} from "./scripture-index";
 import {research,buildEvidence,type Evidence} from "./research";
 import {searchCorpus} from "./search";
 import {compileResearchContext,type ResearchContext} from "./research-context";
@@ -12,18 +11,11 @@ export async function contextualResearch(query:string,context:ResearchContext,de
  if(!base)return null;
  if(plan.scope==="COMPARATIVE_REFERENCE")return {...await withAzbyka(base,query,depth,async()=>null),indexStatus:"NOT_REQUESTED" as const,context:{...plan,concepts:[],references:[],needsClarification:false}};
  const lexical=base.evidence.flatMap(e=>e.osis?[e.osis]:[]);
- let indexStatus:"AVAILABLE"|"UNAVAILABLE"|"NOT_REQUESTED"="NOT_REQUESTED", indexRefs:string[]=[];
- if(useIndex){
-  try{indexRefs=plan.usedHistory?[]:searchIndex(query).map(v=>v.osis);indexStatus="AVAILABLE"}
-  catch{indexStatus="UNAVAILABLE"}
- }
- const concepts=plan.explicitReferences.length||plan.usedHistory?[]:matchConcepts(query);
- let sparse:string[]=[];
- if(useIndex&&indexStatus==="AVAILABLE"&&!plan.usedHistory&&!plan.explicitReferences.length)try{sparse=searchSparseVectors(query).map(v=>v.osis)}catch{/* Lexical ranking remains available. */}
- const reformulated=plan.usedHistory||plan.explicitReferences.length?[]:reformulateQuestion(query);
- const expanded=useIndex&&indexStatus==="AVAILABLE"?expansionCandidates(reformulated):[];
- const quote=findQuoteCandidate(query,indexRefs)??(useIndex&&indexStatus==="AVAILABLE"?reformulated.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean):null)??null;
- const ranked=rankCandidates(plan,lexical,indexRefs,concepts,12,quote,undefined,sparse,expanded);
+ let indexStatus:"AVAILABLE"|"UNAVAILABLE"|"NOT_REQUESTED"=useIndex?"AVAILABLE":"NOT_REQUESTED";
+ let retrieval;
+ try{retrieval=retrieveScripture(query,context,lexical,12,{useIndex});}
+ catch{indexStatus="UNAVAILABLE";retrieval=retrieveScripture(query,context,lexical,12,{useIndex:false});}
+ const {matches:concepts,references:ranked}=retrieval;
  const evidence:Evidence[]=[];
  let remaining=16000;
  const add=(e:Evidence)=>{
