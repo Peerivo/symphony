@@ -1,4 +1,5 @@
 """Generate the portable Colab notebook from checked-in experiment inputs."""
+import argparse
 import base64
 import gzip
 import hashlib
@@ -6,6 +7,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--model", choices=["all", "e5-base", "bge-m3"], default="all")
+args = parser.parse_args()
+target = args.model
+selected = ["e5-small", "e5-base", "bge-m3"] if target == "all" else [target]
 cells = []
 def add(kind, text):
     c = {"cell_type": kind, "id": f"step-{len(cells)+1}", "metadata": {}, "source": text.splitlines(keepends=True)}
@@ -18,6 +24,13 @@ add("markdown", """# Симфония — сравнение эмбеддинг�
 В Colab выберите **Среда выполнения → Сменить среду выполнения → GPU**, затем **Выполнить все**.
 Платные API и REG.RU не используются. Модели скачиваются с Hugging Face и выполняются в выделенной среде Colab.
 Бесплатная GPU доступна не всегда. В случае ошибки уменьшите размер батча. Никаких результатов заранее не подставлено.
+""" + ("\nОтдельный запуск: **" + target + "**. E5-small уже измерен 8 декабря 2026 года; повторно не рассчитывается.\n" if target != "all" else ""))
+if target != "all":
+    add("code", """import torch, subprocess
+if not torch.cuda.is_available():
+    raise RuntimeError("Выберите GPU: Среда выполнения → Сменить среду выполнения. CPU здесь намеренно не используется.")
+print("GPU:", torch.cuda.get_device_name(0))
+subprocess.run(["nvidia-smi"], check=True)
 """)
 add("code", """import subprocess, sys
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q",
@@ -49,10 +62,9 @@ subprocess.check_call([sys.executable, str(ROOT / "scripts/embedding_benchmark.p
 """
 add("code", setup)
 add("markdown", """## Расчёт
-Векторы всех трёх моделей рассчитываются последовательно; E5 использует рекомендованные префиксы query / passage, BGE-M3 — плотный режим без префиксов. Все модели ограничены 512 токенами, выход float32, L2-нормирование. Точные ссылки сохраняют приоритет в гибридном поиске. Сравнение не является независимой богословской экспертизой.
+Выбранные модели рассчитываются последовательно; E5 использует рекомендованные префиксы query / passage, BGE-M3 — плотный режим без префиксов. Все модели ограничены 512 токенами, выход float32, L2-нормирование. Точные ссылки сохраняют приоритет в гибридном поиске. Сравнение не является независимой богословской экспертизой.
 """)
-add("code", """BATCH_SIZE = 32
-MODELS = ["e5-small", "e5-base", "bge-m3"]
+add("code", f"""BATCH_SIZE = {16 if target == "bge-m3" else 32}\nMODELS = {selected!r}
 import uuid
 OUT = ROOT / ("results-" + uuid.uuid4().hex[:8])
 run = subprocess.run([sys.executable, str(ROOT / "scripts/embedding_benchmark.py"),
@@ -73,7 +85,10 @@ for name, r in report["models"].items():
     for mode in ("dense", "hybrid"):
         show(name, mode, r[mode])
 from google.colab import files
-files.download(str(OUT / "benchmark-results.json"))
+report_file = OUT / (MODELS[0] + "-benchmark-results.json") if len(MODELS) == 1 else OUT / "benchmark-results.json"
+if report_file.name != "benchmark-results.json":
+    report_file.write_bytes((OUT / "benchmark-results.json").read_bytes())
+files.download(str(report_file))
 """)
 add("markdown", """## Экспорт выбранной базы
 Сначала сравните метрики и промахи. Выберите имя модели вручную, затем выполните следующую ячейку. 20 сложных вопросов недостаточно для окончательного выбора: необходима расширенная независимая оценка. Файл результата можно передать обратно в чат.
@@ -100,7 +115,7 @@ for c in cells:
 notebook = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-out = ROOT / "experiments" / "symphony-embedding-benchmark.ipynb"
+out = ROOT / "experiments" / ("symphony-embedding-benchmark.ipynb" if target == "all" else f"symphony-{target}-benchmark.ipynb")
 out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n")
 print(out.relative_to(ROOT))

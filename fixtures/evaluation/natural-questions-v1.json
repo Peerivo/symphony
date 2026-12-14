@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "natural-1",
+    "split": "development",
+    "category": "theology",
+    "query": "Почему Бог меня оставил?",
+    "expected": [
+      "Matt.27.46",
+      "Ps.21.2",
+      "Isa.49.15",
+      "Heb.13.5"
+    ],
+    "origin": "owner-question-or-paraphrase"
+  },
+  {
+    "id": "natural-2",
+    "split": "development",
+    "category": "theology",
+    "query": "Зачем молиться, если Бог и так всё знает?",
+    "expected": [
+      "Matt.6.8",
+      "Matt.6.9",
+      "Luke.18.1"
+    ],
+    "origin": "owner-question-or-paraphrase"
+  },
+  {
+    "id": "natural-3",
+    "split": "development",
+    "category": "apologetics",
+    "query": "Почему христиане поклоняются иконам?",
+    "expected": [
+      "John.1.14",
+      "John.1.18",
+      "Col.1.15",
+      "Exod.25.18"
+    ],
+    "origin": "owner-question-or-paraphrase"
+  },
+  {
+    "id": "natural-4",
+    "split": "development",
+    "category": "apologetics",
+    "query": "Если причащаюсь тела и крови, это каннибализм?",
+    "expected": [
+      "John.6.53",
+      "John.6.63",
+      "1Cor.11.26"
+    ],
+    "origin": "owner-question-or-paraphrase"
+  },
+  {
+    "id": "natural-5",
+    "split": "development",
+    "category": "theology",
+    "query": "Почему Бог не исполняет мои просьбы?",
+    "expected": [
+      "Jas.4.3",
+      "1John.5.14",
+      "Matt.26.39"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-6",
+    "split": "development",
+    "category": "theology",
+    "query": "Почему Бог не слышит меня?",
+    "expected": [
+      "Ps.12.2",
+      "Isa.49.15",
+      "Heb.13.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-7",
+    "split": "development",
+    "category": "life",
+    "query": "Как жить, если кажется что Господь далеко?",
+    "expected": [
+      "Ps.21.2",
+      "Isa.49.15",
+      "Heb.13.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-8",
+    "split": "development",
+    "category": "theology",
+    "query": "Зачем просить Бога о помощи, когда Он знает нужды?",
+    "expected": [
+      "Matt.6.8",
+      "Matt.7.7",
+      "Luke.11.13"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-9",
+    "split": "development",
+    "category": "apologetics",
+    "query": "Почему изображение Христа не идол?",
+    "expected": [
+      "John.1.14",
+      "Col.1.15",
+      "Exod.25.18"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-10",
+    "split": "development",
+    "category": "theology",
+    "query": "Что значит хлеб жизни в Евхаристии?",
+    "expected": [
+      "John.6.35",
+      "John.6.51",
+      "1Cor.10.16"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-11",
+    "split": "development",
+    "category": "moral",
+    "query": "Как научиться не держать зла на того кто ранил?",
+    "expected": [
+      "Eph.4.32",
+      "Rom.12.19",
+      "Col.3.13"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-12",
+    "split": "development",
+    "category": "moral",
+    "query": "Может ли прощение означать согласие со злом?",
+    "expected": [
+      "Rom.12.21",
+      "Matt.18.15",
+      "Eph.4.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-13",
+    "split": "development",
+    "category": "theology",
+    "query": "Как соотносятся свобода человека и воля Бога?",
+    "expected": [
+      "Deut.30.19",
+      "Phil.2.13",
+      "Matt.23.37"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-14",
+    "split": "development",
+    "category": "life",
+    "query": "Как сохранять надежду когда всё рушится?",
+    "expected": [
+      "Rom.12.12",
+      "2Cor.4.8",
+      "2Cor.4.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-15",
+    "split": "development",
+    "category": "philosophy",
+    "query": "Есть ли смысл делать добро если никто не заметит?",
+    "expected": [
+      "Matt.6.4",
+      "Gal.6.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-16",
+    "split": "development",
+    "category": "apologetics",
+    "query": "Почему нельзя увидеть Бога а Христа видели?",
+    "expected": [
+      "John.1.18",
+      "John.1.14",
+      "John.14.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-17",
+    "split": "development",
+    "category": "complex",
+    "query": "Зачем молиться и как понимать молчание Бога?",
+    "expected": [
+      "Matt.6.8",
+      "Luke.18.1",
+      "Ps.12.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-18",
+    "split": "development",
+    "category": "complex",
+    "query": "Как простить человека и не позволять ему снова вредить?",
+    "expected": [
+      "Rom.12.21",
+      "Matt.18.15",
+      "Eph.4.32"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-19",
+    "split": "development",
+    "category": "theology",
+    "query": "Как понять что Бог любит человека даже если он грешник?",
+    "expected": [
+      "Rom.5.8",
+      "Luke.15.20",
+      "John.3.16"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-20",
+    "split": "development",
+    "category": "life",
+    "query": "Как побороть привычку сравнивать себя с другими?",
+    "expected": [
+      "Phil.2.3",
+      "Gal.6.4",
+      "2Cor.10.12"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-21",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Почему Иисус говорит что пришел не мир принести?",
+    "expected": [
+      "Matt.10.34",
+      "Luke.12.51"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-22",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Может ли человек заслужить спасение своими заслугами?",
+    "expected": [
+      "Eph.2.8",
+      "Eph.2.9",
+      "Titus.3.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-23",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Почему на кресте Христос просил простить врагов?",
+    "expected": [
+      "Luke.23.34",
+      "Matt.5.44"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-24",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Что означает родиться свыше?",
+    "expected": [
+      "John.3.3",
+      "John.3.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-25",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Что такое Царство Божие внутри нас?",
+    "expected": [
+      "Luke.17.21",
+      "Rom.14.17"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-26",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Как понимать что Бог есть любовь?",
+    "expected": [
+      "1John.4.8",
+      "1John.4.16"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-27",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "В чем состоит новая заповедь Иисуса?",
+    "expected": [
+      "John.13.34",
+      "John.15.12"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-28",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Почему нельзя одновременно служить Богу и маммоне?",
+    "expected": [
+      "Matt.6.24",
+      "Luke.16.13"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-29",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Почему вера без дел мертва?",
+    "expected": [
+      "Jas.2.17",
+      "Jas.2.26"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-30",
+    "split": "candidate-holdout",
+    "category": "theology",
+    "query": "Зачем Христос умыл ноги ученикам?",
+    "expected": [
+      "John.13.14",
+      "John.13.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-31",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Запрещает ли Библия любые изображения?",
+    "expected": [
+      "Exod.20.4",
+      "Exod.25.18",
+      "Num.21.8"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-32",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Где Христос говорит что Он и Отец одно?",
+    "expected": [
+      "John.10.30",
+      "John.14.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-33",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Откуда христиане взяли учение о Святом Духе?",
+    "expected": [
+      "John.14.26",
+      "Acts.2.4",
+      "Matt.28.19"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-34",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Почему младенец Иисус называется Богом?",
+    "expected": [
+      "John.1.1",
+      "John.1.14",
+      "Isa.9.6"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-35",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Есть ли в Писании молитва за врагов?",
+    "expected": [
+      "Matt.5.44",
+      "Luke.6.28"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-36",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Как доказать что воскресение не просто метафора?",
+    "expected": [
+      "Luke.24.39",
+      "1Cor.15.14",
+      "John.20.27"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-37",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Где сказано что апостолы передавали предание устно?",
+    "expected": [
+      "2Thess.2.15",
+      "1Cor.11.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-38",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Как понимать слова о едином посреднике?",
+    "expected": [
+      "1Tim.2.5",
+      "Heb.7.25"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-39",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Иисус пришел отменить закон Моисея или исполнить?",
+    "expected": [
+      "Matt.5.17",
+      "Matt.5.18"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-40",
+    "split": "candidate-holdout",
+    "category": "apologetics",
+    "query": "Где сказано исповедовать грехи друг другу?",
+    "expected": [
+      "Jas.5.16",
+      "1John.1.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-41",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "У меня умер близкий человек, как не потерять надежду?",
+    "expected": [
+      "1Thess.4.13",
+      "John.11.25"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-42",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Боюсь что завтра останусь без денег и работы",
+    "expected": [
+      "Matt.6.34",
+      "Phil.4.6"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-43",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Что делать когда не хватает сил на трудности?",
+    "expected": [
+      "2Cor.12.9",
+      "Phil.4.13",
+      "Matt.11.28"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-44",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Мне тяжело попросить прощения у родных",
+    "expected": [
+      "Matt.5.23",
+      "Matt.5.24",
+      "Rom.12.18"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-45",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Как справиться с постоянным чувством вины?",
+    "expected": [
+      "1John.1.9",
+      "Rom.8.1",
+      "Luke.15.20"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-46",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Хочется перестать обижаться на родителей",
+    "expected": [
+      "Col.3.13",
+      "Eph.4.32",
+      "Exod.20.12"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-47",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Как научиться говорить нет без злости?",
+    "expected": [
+      "Matt.5.37",
+      "Eph.4.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-48",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Никто не ценит мой труд, стоит ли продолжать?",
+    "expected": [
+      "Col.3.23",
+      "Gal.6.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-49",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Как не впасть в отчаяние когда нет выхода?",
+    "expected": [
+      "2Cor.4.8",
+      "2Cor.4.9",
+      "Rom.5.3"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-50",
+    "split": "candidate-holdout",
+    "category": "life",
+    "query": "Как успокоиться если всё время боюсь?",
+    "expected": [
+      "Phil.4.6",
+      "1Pet.5.7",
+      "John.14.27"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-51",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Можно ли обмануть ради собственной выгоды?",
+    "expected": [
+      "Eph.4.25",
+      "Col.3.9",
+      "Prov.12.22"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-52",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Как относиться к человеку который просит помощи?",
+    "expected": [
+      "Luke.10.33",
+      "Matt.25.40"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-53",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Почему нужно сдерживать обещания?",
+    "expected": [
+      "Matt.5.37",
+      "Jas.5.12"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-54",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Нужно ли помогать тому кто не отблагодарит?",
+    "expected": [
+      "Luke.6.35",
+      "Matt.5.46"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-55",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Что значит воздавать добром за зло?",
+    "expected": [
+      "Rom.12.21",
+      "1Pet.3.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-56",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Почему не стоит радоваться чужой беде?",
+    "expected": [
+      "Prov.24.17",
+      "Rom.12.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-57",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Что говорит Библия о лицеприятии к богатым?",
+    "expected": [
+      "Jas.2.1",
+      "Jas.2.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-58",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Как перестать злословить за спиной?",
+    "expected": [
+      "Eph.4.29",
+      "Jas.4.11"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-59",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Как быть если меня тянет к чужому имуществу?",
+    "expected": [
+      "Exod.20.17",
+      "Luke.12.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-60",
+    "split": "candidate-holdout",
+    "category": "moral",
+    "query": "Можно ли отказать человеку в милостыне?",
+    "expected": [
+      "Matt.5.42",
+      "Prov.3.27"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-61",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Что делает жизнь человека подлинно богатой?",
+    "expected": [
+      "Luke.12.21",
+      "Matt.6.20"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-62",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Почему знание не всегда делает человека лучше?",
+    "expected": [
+      "1Cor.8.1",
+      "1Cor.8.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-63",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Что такое свобода от греха?",
+    "expected": [
+      "John.8.34",
+      "John.8.36",
+      "Rom.6.22"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-64",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Можно ли познать истину без любви?",
+    "expected": [
+      "1Cor.8.3",
+      "1Cor.13.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-65",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Почему человек не должен считать себя мерой всего?",
+    "expected": [
+      "Prov.3.5",
+      "Isa.55.9"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-66",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Почему нельзя строить счастье только на удовольствиях?",
+    "expected": [
+      "Eccl.2.11",
+      "Luke.12.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-67",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Как понять что время жизни ограничено?",
+    "expected": [
+      "Ps.89.12",
+      "Jas.4.14"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-68",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Что важнее внешняя красота или душа?",
+    "expected": [
+      "1Sam.16.7",
+      "1Pet.3.4"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-69",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "В чем ценность человека перед Богом?",
+    "expected": [
+      "Gen.1.27",
+      "Matt.10.31"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-70",
+    "split": "candidate-holdout",
+    "category": "philosophy",
+    "query": "Есть ли у человека выбор между добром и злом?",
+    "expected": [
+      "Deut.30.19",
+      "Josh.24.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-71",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Что говорит Библия о единобожии в сравнении с исламом?",
+    "expected": [
+      "Deut.6.4",
+      "Mark.12.29"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-72",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Как христиане понимают Иисуса в сравнении с мусульманами?",
+    "expected": [
+      "John.1.1",
+      "John.1.14"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-73",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Почему ислам и христианство различаются в понимании распятия?",
+    "expected": [
+      "1Cor.15.3",
+      "1Cor.15.4"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-74",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Что говорит Евангелие о рождении Иисуса у Девы Марии?",
+    "expected": [
+      "Luke.1.35",
+      "Matt.1.23"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-75",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Что христиане имеют в виду под Словом Божиим?",
+    "expected": [
+      "John.1.1",
+      "John.1.14"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-76",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Где в Библии сказано о едином Боге?",
+    "expected": [
+      "Deut.6.4",
+      "Isa.45.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-77",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Что означает Мессия в Евангелии от Иоанна?",
+    "expected": [
+      "John.1.41",
+      "John.4.25"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-78",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Почему христиане исповедуют воскресение Христа?",
+    "expected": [
+      "1Cor.15.14",
+      "1Cor.15.20"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-79",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Что говорит Писание о благой вести и вере во Христа?",
+    "expected": [
+      "John.20.31",
+      "Rom.1.16"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-80",
+    "split": "candidate-holdout",
+    "category": "interreligious",
+    "query": "Есть ли у христиан заповедь о любви к иноверцам и врагам?",
+    "expected": [
+      "Matt.5.44",
+      "Luke.10.33"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-81",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Ин 3:16",
+    "expected": [
+      "John.3.16"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-82",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Мф 5:3–5",
+    "expected": [
+      "Matt.5.3",
+      "Matt.5.4",
+      "Matt.5.5"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-83",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Рим 8:28",
+    "expected": [
+      "Rom.8.28"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-84",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "1 Кор 13:4",
+    "expected": [
+      "1Cor.13.4"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-85",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Псалом 50:12",
+    "expected": [
+      "Ps.50.12"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-86",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Бытие 1:27",
+    "expected": [
+      "Gen.1.27"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-87",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Иак 2:17",
+    "expected": [
+      "Jas.2.17"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-88",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Лк 15:20",
+    "expected": [
+      "Luke.15.20"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-89",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Гал 5:22",
+    "expected": [
+      "Gal.5.22"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-90",
+    "split": "candidate-holdout",
+    "category": "reference",
+    "query": "Флп 4:8",
+    "expected": [
+      "Phil.4.8"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-91",
+    "split": "candidate-holdout",
+    "category": "implicit",
+    "query": "Хочется чтобы меня все уважали",
+    "expected": [
+      "John.5.44",
+      "Gal.1.10"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-92",
+    "split": "candidate-holdout",
+    "category": "implicit",
+    "query": "Зачем извиняться если другой начал первым?",
+    "expected": [
+      "Matt.5.23",
+      "Rom.12.18"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-93",
+    "split": "candidate-holdout",
+    "category": "implicit",
+    "query": "Срываюсь на близких, потом жалею",
+    "expected": [
+      "Jas.1.19",
+      "Eph.4.26"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-94",
+    "split": "candidate-holdout",
+    "category": "implicit",
+    "query": "Неприятно когда другие добиваются большего",
+    "expected": [
+      "Phil.2.3",
+      "Gal.5.26"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-95",
+    "split": "candidate-holdout",
+    "category": "implicit",
+    "query": "Как остановить поток дурных мыслей?",
+    "expected": [
+      "Phil.4.8",
+      "Rom.12.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-96",
+    "split": "candidate-holdout",
+    "category": "complex",
+    "query": "Как совместить смирение и защиту от несправедливости?",
+    "expected": [
+      "Phil.2.3",
+      "Acts.22.25",
+      "Eph.4.15"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-97",
+    "split": "candidate-holdout",
+    "category": "complex",
+    "query": "Почему нужно делать добро и при этом не показывать его?",
+    "expected": [
+      "Matt.5.16",
+      "Matt.6.1"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-98",
+    "split": "candidate-holdout",
+    "category": "complex",
+    "query": "Чем вера отличается от знания и почему нужна любовь?",
+    "expected": [
+      "Heb.11.1",
+      "1Cor.8.1",
+      "1Cor.13.2"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-99",
+    "split": "candidate-holdout",
+    "category": "complex",
+    "query": "Как совместить просьбы к Богу с доверием Его воле?",
+    "expected": [
+      "Matt.26.39",
+      "1John.5.14"
+    ],
+    "origin": "synthetic-editorial"
+  },
+  {
+    "id": "natural-100",
+    "split": "candidate-holdout",
+    "category": "complex",
+    "query": "Как отличить покаяние от самоуничижения и поверить в прощение?",
+    "expected": [
+      "2Cor.7.10",
+      "1John.1.9",
+      "Rom.8.1"
+    ],
+    "origin": "synthetic-editorial"
+  }
+]

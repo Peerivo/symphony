@@ -1,0 +1,3625 @@
+{
+  "version": 1,
+  "method": "binary partial editorial qrels; unjudged treated as non-relevant; not independently reviewed",
+  "overall": {
+    "count": 100,
+    "hit@1": 0.21,
+    "recall@1": 0.145,
+    "precision@1": 0.21,
+    "ndcg@1": 0.21,
+    "hit@5": 0.27,
+    "recall@5": 0.19666666666666666,
+    "precision@5": 0.06600000000000002,
+    "ndcg@5": 0.19655113934432916,
+    "hit@10": 0.28,
+    "recall@10": 0.20333333333333328,
+    "precision@10": 0.03500000000000001,
+    "ndcg@10": 0.19957926362831566,
+    "mrrAt10": 0.23533333333333334,
+    "p50Ms": 8.990559999999732,
+    "p95Ms": 38.5643869999999
+  },
+  "splits": {
+    "development": {
+      "count": 20,
+      "hit@1": 0.05,
+      "recall@1": 0.016666666666666666,
+      "precision@1": 0.05,
+      "ndcg@1": 0.05,
+      "hit@5": 0.2,
+      "recall@5": 0.06666666666666667,
+      "precision@5": 0.04,
+      "ndcg@5": 0.056004962229143286,
+      "hit@10": 0.2,
+      "recall@10": 0.08333333333333333,
+      "precision@10": 0.025,
+      "ndcg@10": 0.06278756090076568,
+      "mrrAt10": 0.09333333333333334,
+      "p50Ms": 10.794446999999991,
+      "p95Ms": 303.46305199999995
+    },
+    "candidate-holdout": {
+      "count": 80,
+      "hit@1": 0.25,
+      "recall@1": 0.17708333333333331,
+      "precision@1": 0.25,
+      "ndcg@1": 0.25,
+      "hit@5": 0.2875,
+      "recall@5": 0.22916666666666666,
+      "precision@5": 0.07250000000000002,
+      "ndcg@5": 0.23168768362312564,
+      "hit@10": 0.3,
+      "recall@10": 0.2333333333333333,
+      "precision@10": 0.03750000000000001,
+      "ndcg@10": 0.23377718931020314,
+      "mrrAt10": 0.27083333333333337,
+      "p50Ms": 7.382791999999881,
+      "p95Ms": 21.967440000000124
+    }
+  },
+  "categories": {
+    "theology": {
+      "count": 18,
+      "hit@1": 0.2222222222222222,
+      "recall@1": 0.1111111111111111,
+      "precision@1": 0.2222222222222222,
+      "ndcg@1": 0.2222222222222222,
+      "hit@5": 0.3888888888888889,
+      "recall@5": 0.25925925925925924,
+      "precision@5": 0.1111111111111111,
+      "ndcg@5": 0.236423485213617,
+      "hit@10": 0.3888888888888889,
+      "recall@10": 0.25925925925925924,
+      "precision@10": 0.05555555555555555,
+      "ndcg@10": 0.236423485213617,
+      "mrrAt10": 0.2796296296296296,
+      "p50Ms": 13.0177470000001,
+      "p95Ms": 303.46305199999995
+    },
+    "apologetics": {
+      "count": 14,
+      "hit@1": 0.21428571428571427,
+      "recall@1": 0.10714285714285714,
+      "precision@1": 0.21428571428571427,
+      "ndcg@1": 0.21428571428571427,
+      "hit@5": 0.21428571428571427,
+      "recall@5": 0.10714285714285714,
+      "precision@5": 0.042857142857142864,
+      "ndcg@5": 0.1313886841640268,
+      "hit@10": 0.21428571428571427,
+      "recall@10": 0.10714285714285714,
+      "precision@10": 0.021428571428571432,
+      "ndcg@10": 0.1313886841640268,
+      "mrrAt10": 0.21428571428571427,
+      "p50Ms": 9.449468000000024,
+      "p95Ms": 14.19057799999996
+    },
+    "life": {
+      "count": 13,
+      "hit@1": 0.15384615384615385,
+      "recall@1": 0.0641025641025641,
+      "precision@1": 0.15384615384615385,
+      "ndcg@1": 0.15384615384615385,
+      "hit@5": 0.15384615384615385,
+      "recall@5": 0.10256410256410256,
+      "precision@5": 0.04615384615384616,
+      "ndcg@5": 0.11302144046328896,
+      "hit@10": 0.15384615384615385,
+      "recall@10": 0.1282051282051282,
+      "precision@10": 0.03076923076923077,
+      "ndcg@10": 0.12345620765040032,
+      "mrrAt10": 0.15384615384615385,
+      "p50Ms": 6.8731189999998605,
+      "p95Ms": 30.344690000000128
+    },
+    "moral": {
+      "count": 12,
+      "hit@1": 0,
+      "recall@1": 0,
+      "precision@1": 0,
+      "ndcg@1": 0,
+      "hit@5": 0.16666666666666666,
+      "recall@5": 0.08333333333333333,
+      "precision@5": 0.03333333333333333,
+      "ndcg@5": 0.0644754678724236,
+      "hit@10": 0.16666666666666666,
+      "recall@10": 0.08333333333333333,
+      "precision@10": 0.016666666666666666,
+      "ndcg@10": 0.0644754678724236,
+      "mrrAt10": 0.08333333333333333,
+      "p50Ms": 5.279731000000083,
+      "p95Ms": 14.347389999999905
+    },
+    "philosophy": {
+      "count": 11,
+      "hit@1": 0,
+      "recall@1": 0,
+      "precision@1": 0,
+      "ndcg@1": 0,
+      "hit@5": 0,
+      "recall@5": 0,
+      "precision@5": 0,
+      "ndcg@5": 0,
+      "hit@10": 0,
+      "recall@10": 0,
+      "precision@10": 0,
+      "ndcg@10": 0,
+      "mrrAt10": 0,
+      "p50Ms": 14.003711000000067,
+      "p95Ms": 38.5643869999999
+    },
+    "complex": {
+      "count": 7,
+      "hit@1": 0.14285714285714285,
+      "recall@1": 0.047619047619047616,
+      "precision@1": 0.14285714285714285,
+      "ndcg@1": 0.14285714285714285,
+      "hit@5": 0.2857142857142857,
+      "recall@5": 0.09523809523809523,
+      "precision@5": 0.05714285714285715,
+      "ndcg@5": 0.10055972700487638,
+      "hit@10": 0.42857142857142855,
+      "recall@10": 0.14285714285714285,
+      "precision@10": 0.042857142857142864,
+      "ndcg@10": 0.12443979200004814,
+      "mrrAt10": 0.21428571428571427,
+      "p50Ms": 8.990559999999732,
+      "p95Ms": 27.80913899999996
+    },
+    "interreligious": {
+      "count": 10,
+      "hit@1": 0.1,
+      "recall@1": 0.05,
+      "precision@1": 0.1,
+      "ndcg@1": 0.1,
+      "hit@5": 0.1,
+      "recall@5": 0.05,
+      "precision@5": 0.02,
+      "ndcg@5": 0.06131471927654584,
+      "hit@10": 0.1,
+      "recall@10": 0.05,
+      "precision@10": 0.01,
+      "ndcg@10": 0.06131471927654584,
+      "mrrAt10": 0.1,
+      "p50Ms": 11.56614599999989,
+      "p95Ms": 39.05344100000002
+    },
+    "reference": {
+      "count": 10,
+      "hit@1": 1,
+      "recall@1": 0.9333333333333332,
+      "precision@1": 1,
+      "ndcg@1": 1,
+      "hit@5": 1,
+      "recall@5": 1,
+      "precision@5": 0.24,
+      "ndcg@5": 1,
+      "hit@10": 1,
+      "recall@10": 1,
+      "precision@10": 0.12,
+      "ndcg@10": 1,
+      "mrrAt10": 1,
+      "p50Ms": 0.13038300000016534,
+      "p95Ms": 0.8103349999996681
+    },
+    "implicit": {
+      "count": 5,
+      "hit@1": 0,
+      "recall@1": 0,
+      "precision@1": 0,
+      "ndcg@1": 0,
+      "hit@5": 0,
+      "recall@5": 0,
+      "precision@5": 0,
+      "ndcg@5": 0,
+      "hit@10": 0,
+      "recall@10": 0,
+      "precision@10": 0,
+      "ndcg@10": 0,
+      "mrrAt10": 0,
+      "p50Ms": 6.566784000000098,
+      "p95Ms": 10.0695639999999
+    }
+  },
+  "rows": [
+    {
+      "id": "natural-1",
+      "split": "development",
+      "category": "theology",
+      "query": "Почему Бог меня оставил?",
+      "expected": [
+        "Matt.27.46",
+        "Ps.21.2",
+        "Isa.49.15",
+        "Heb.13.5"
+      ],
+      "origin": "owner-question-or-paraphrase",
+      "top": [
+        "Isa.49.14",
+        "Gen.41.28",
+        "Gen.4.6",
+        "Ps.26.10",
+        "Heb.11.19",
+        "John.8.46",
+        "Ps.37.11",
+        "Jer.16.11",
+        "Ps.118.87",
+        "Ps.70.11"
+      ],
+      "elapsedMs": 303.46305199999995,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-2",
+      "split": "development",
+      "category": "theology",
+      "query": "Зачем молиться, если Бог и так всё знает?",
+      "expected": [
+        "Matt.6.8",
+        "Matt.6.9",
+        "Luke.18.1"
+      ],
+      "origin": "owner-question-or-paraphrase",
+      "top": [
+        "Job.28.23",
+        "Ps.43.22",
+        "Josh.22.22",
+        "Job.22.13",
+        "2Cor.11.31",
+        "2Cor.12.3",
+        "1John.3.20",
+        "Jonah.3.9",
+        "Gen.3.5",
+        "Luke.16.15"
+      ],
+      "elapsedMs": 44.130314,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-3",
+      "split": "development",
+      "category": "apologetics",
+      "query": "Почему христиане поклоняются иконам?",
+      "expected": [
+        "John.1.14",
+        "John.1.18",
+        "Col.1.15",
+        "Exod.25.18"
+      ],
+      "origin": "owner-question-or-paraphrase",
+      "top": [],
+      "elapsedMs": 3.948621000000003,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-4",
+      "split": "development",
+      "category": "apologetics",
+      "query": "Если причащаюсь тела и крови, это каннибализм?",
+      "expected": [
+        "John.6.53",
+        "John.6.63",
+        "1Cor.11.26"
+      ],
+      "origin": "owner-question-or-paraphrase",
+      "top": [
+        "1Cor.11.27",
+        "Lev.17.14",
+        "Lev.17.11",
+        "1Cor.10.16",
+        "Lev.15.19"
+      ],
+      "elapsedMs": 10.794446999999991,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-5",
+      "split": "development",
+      "category": "theology",
+      "query": "Почему Бог не исполняет мои просьбы?",
+      "expected": [
+        "Jas.4.3",
+        "1John.5.14",
+        "Matt.26.39"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ezek.18.19",
+        "Matt.7.24",
+        "Matt.7.26",
+        "Gen.41.28",
+        "Gen.4.6",
+        "Heb.11.19",
+        "Ezek.18.17",
+        "Lev.19.37",
+        "Lev.18.4",
+        "Lev.18.5"
+      ],
+      "elapsedMs": 11.661311000000069,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-6",
+      "split": "development",
+      "category": "theology",
+      "query": "Почему Бог не слышит меня?",
+      "expected": [
+        "Ps.12.2",
+        "Isa.49.15",
+        "Heb.13.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Job.35.13",
+        "Ps.3.5",
+        "Gen.41.28",
+        "Gen.4.6",
+        "John.8.46",
+        "Heb.11.19",
+        "Josh.17.14",
+        "John.1.48",
+        "Job.16.11",
+        "Isa.49.14"
+      ],
+      "elapsedMs": 29.72770199999991,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-7",
+      "split": "development",
+      "category": "life",
+      "query": "Как жить, если кажется что Господь далеко?",
+      "expected": [
+        "Ps.21.2",
+        "Isa.49.15",
+        "Heb.13.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Prov.15.29",
+        "Jer.30.10",
+        "1Cor.9.14",
+        "Ezek.35.9",
+        "Jer.46.27",
+        "Deut.1.6",
+        "Mic.4.7",
+        "Ezek.28.26",
+        "Jer.7.3",
+        "Deut.14.24"
+      ],
+      "elapsedMs": 30.344690000000128,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-8",
+      "split": "development",
+      "category": "theology",
+      "query": "Зачем просить Бога о помощи, когда Он знает нужды?",
+      "expected": [
+        "Matt.6.8",
+        "Matt.7.7",
+        "Luke.11.13"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "2Chr.20.4",
+        "Exod.18.15",
+        "Matt.6.8",
+        "Luke.12.30",
+        "Matt.6.32",
+        "1John.4.7",
+        "Job.18.21",
+        "John.16.30",
+        "Ezra.8.21",
+        "Ezra.7.25"
+      ],
+      "elapsedMs": 13.0177470000001,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "ndcg@5": 0.23463936301137822,
+        "hit@10": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "ndcg@10": 0.23463936301137822,
+        "mrrAt10": 0.3333333333333333
+      }
+    },
+    {
+      "id": "natural-9",
+      "split": "development",
+      "category": "apologetics",
+      "query": "Почему изображение Христа не идол?",
+      "expected": [
+        "John.1.14",
+        "Col.1.15",
+        "Exod.25.18"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 5.185347999999976,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-10",
+      "split": "development",
+      "category": "theology",
+      "query": "Что значит хлеб жизни в Евхаристии?",
+      "expected": [
+        "John.6.35",
+        "John.6.51",
+        "1Cor.10.16"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.6.48",
+        "Mark.8.16",
+        "Matt.16.7",
+        "Lam.5.9",
+        "John.6.35",
+        "2Sam.12.21",
+        "Deut.16.3"
+      ],
+      "elapsedMs": 8.067354999999907,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "ndcg@5": 0.18154179253735267,
+        "hit@10": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "ndcg@10": 0.18154179253735267,
+        "mrrAt10": 0.2
+      }
+    },
+    {
+      "id": "natural-11",
+      "split": "development",
+      "category": "moral",
+      "query": "Как научиться не держать зла на того кто ранил?",
+      "expected": [
+        "Eph.4.32",
+        "Rom.12.19",
+        "Col.3.13"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jer.2.13"
+      ],
+      "elapsedMs": 5.013665000000174,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-12",
+      "split": "development",
+      "category": "moral",
+      "query": "Может ли прощение означать согласие со злом?",
+      "expected": [
+        "Rom.12.21",
+        "Matt.18.15",
+        "Eph.4.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "Matt.6.14",
+        "Eph.4.32"
+      ],
+      "elapsedMs": 4.100484999999935,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-13",
+      "split": "development",
+      "category": "theology",
+      "query": "Как соотносятся свобода человека и воля Бога?",
+      "expected": [
+        "Deut.30.19",
+        "Phil.2.13",
+        "Matt.23.37"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ps.65.12",
+        "Acts.12.22",
+        "Acts.25.16",
+        "John.1.6",
+        "Luke.2.52",
+        "Ps.55.12",
+        "Job.4.17",
+        "Job.20.29",
+        "1Chr.13.2",
+        "Matt.9.8"
+      ],
+      "elapsedMs": 11.101433000000043,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-14",
+      "split": "development",
+      "category": "life",
+      "query": "Как сохранять надежду когда всё рушится?",
+      "expected": [
+        "Rom.12.12",
+        "2Cor.4.8",
+        "2Cor.4.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 9.63804899999991,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-15",
+      "split": "development",
+      "category": "philosophy",
+      "query": "Есть ли смысл делать добро если никто не заметит?",
+      "expected": [
+        "Matt.6.4",
+        "Gal.6.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jer.4.22",
+        "Jas.4.17",
+        "John.9.4",
+        "Matt.12.12",
+        "Mark.3.4",
+        "Jer.13.23",
+        "Gal.6.10",
+        "Rom.7.21",
+        "Ps.35.4",
+        "Eccl.3.12"
+      ],
+      "elapsedMs": 10.752768999999944,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-16",
+      "split": "development",
+      "category": "apologetics",
+      "query": "Почему нельзя увидеть Бога а Христа видели?",
+      "expected": [
+        "John.1.18",
+        "John.1.14",
+        "John.14.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Rev.1.2",
+        "John.6.46",
+        "1Cor.1.3",
+        "2Cor.1.2",
+        "1Tim.1.1",
+        "Gal.1.3",
+        "2Thess.1.12",
+        "Eph.1.2",
+        "Acts.3.9",
+        "Col.1.3"
+      ],
+      "elapsedMs": 7.724744999999984,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-17",
+      "split": "development",
+      "category": "complex",
+      "query": "Зачем молиться и как понимать молчание Бога?",
+      "expected": [
+        "Matt.6.8",
+        "Luke.18.1",
+        "Ps.12.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.6.9",
+        "1Thess.5.17",
+        "Luke.18.1"
+      ],
+      "elapsedMs": 4.2685529999998835,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "ndcg@5": 0.23463936301137822,
+        "hit@10": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "ndcg@10": 0.23463936301137822,
+        "mrrAt10": 0.3333333333333333
+      }
+    },
+    {
+      "id": "natural-18",
+      "split": "development",
+      "category": "complex",
+      "query": "Как простить человека и не позволять ему снова вредить?",
+      "expected": [
+        "Rom.12.21",
+        "Matt.18.15",
+        "Eph.4.32"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "1Sam.23.4",
+        "Heb.6.6",
+        "Mal.3.18",
+        "2Kgs.19.9",
+        "2Chr.33.3",
+        "2Kgs.21.3",
+        "John.1.6",
+        "Gen.2.18",
+        "Mark.5.8"
+      ],
+      "elapsedMs": 27.80913899999996,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-19",
+      "split": "development",
+      "category": "theology",
+      "query": "Как понять что Бог любит человека даже если он грешник?",
+      "expected": [
+        "Rom.5.8",
+        "Luke.15.20",
+        "John.3.16"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.7.34",
+        "Matt.11.19",
+        "Ps.33.13",
+        "1John.4.8",
+        "John.9.24",
+        "Luke.18.13",
+        "Deut.23.5",
+        "Luke.24.7",
+        "Ps.49.16",
+        "John.9.31"
+      ],
+      "elapsedMs": 51.92944299999999,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-20",
+      "split": "development",
+      "category": "life",
+      "query": "Как побороть привычку сравнивать себя с другими?",
+      "expected": [
+        "Phil.2.3",
+        "Gal.6.4",
+        "2Cor.10.12"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "2Cor.10.12",
+        "Mark.15.31",
+        "Rom.2.21",
+        "John.18.34",
+        "Prov.13.7",
+        "Matt.8.18",
+        "Rom.2.1",
+        "Lev.6.11",
+        "John.1.29",
+        "Phil.2.3"
+      ],
+      "elapsedMs": 7.774302999999918,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "ndcg@5": 0.46927872602275644,
+        "hit@10": 1,
+        "recall@10": 0.6666666666666666,
+        "precision@10": 0.2,
+        "ndcg@10": 0.6049306994552042,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-21",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Почему Иисус говорит что пришел не мир принести?",
+      "expected": [
+        "Matt.10.34",
+        "Luke.12.51"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.10.34",
+        "John.16.28",
+        "John.9.39",
+        "Heb.3.7",
+        "Isa.57.19",
+        "John.12.47",
+        "1Tim.1.15",
+        "John.20.19",
+        "John.2.4",
+        "1Cor.1.3"
+      ],
+      "elapsedMs": 27.88680599999998,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-22",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Может ли человек заслужить спасение своими заслугами?",
+      "expected": [
+        "Eph.2.8",
+        "Eph.2.9",
+        "Titus.3.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jer.16.20",
+        "Job.36.25",
+        "Neh.6.11",
+        "John.3.4",
+        "Mark.7.15",
+        "John.3.27",
+        "Job.34.29",
+        "2Sam.19.17",
+        "Prov.18.14",
+        "Prov.14.17"
+      ],
+      "elapsedMs": 7.382791999999881,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-23",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Почему на кресте Христос просил простить врагов?",
+      "expected": [
+        "Luke.23.34",
+        "Matt.5.44"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "Mark.15.32",
+        "1Kgs.3.11",
+        "1Cor.1.17",
+        "Phil.3.18",
+        "John.19.31",
+        "1Sam.29.8",
+        "Matt.6.14",
+        "Eph.4.32"
+      ],
+      "elapsedMs": 13.758113999999978,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-24",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Что означает родиться свыше?",
+      "expected": [
+        "John.3.3",
+        "John.3.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.3.7"
+      ],
+      "elapsedMs": 5.287268999999924,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-25",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Что такое Царство Божие внутри нас?",
+      "expected": [
+        "Luke.17.21",
+        "Rom.14.17"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.17.20",
+        "Luke.13.20",
+        "1Cor.4.20",
+        "Luke.9.2",
+        "Luke.13.18",
+        "Luke.10.9",
+        "Mark.1.15",
+        "Mark.4.30",
+        "Mark.4.26",
+        "Luke.21.31"
+      ],
+      "elapsedMs": 11.300924000000123,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-26",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Как понимать что Бог есть любовь?",
+      "expected": [
+        "1John.4.8",
+        "1John.4.16"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1John.4.16",
+        "Phil.1.8",
+        "1John.4.8",
+        "Rom.5.8",
+        "1John.4.9",
+        "1John.4.12"
+      ],
+      "elapsedMs": 7.79648300000008,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.4,
+        "ndcg@5": 0.9197207891481876,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.2,
+        "ndcg@10": 0.9197207891481876,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-27",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "В чем состоит новая заповедь Иисуса?",
+      "expected": [
+        "John.13.34",
+        "John.15.12"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Eph.3.9",
+        "2John.1.6",
+        "Gal.6.15",
+        "Eph.1.18",
+        "Mark.10.5",
+        "1Tim.6.14",
+        "1John.3.23",
+        "Luke.24.19",
+        "2Cor.13.5"
+      ],
+      "elapsedMs": 20.86948399999983,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-28",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Почему нельзя одновременно служить Богу и маммоне?",
+      "expected": [
+        "Matt.6.24",
+        "Luke.16.13"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.6.24",
+        "Luke.16.13",
+        "Josh.24.24",
+        "Jer.30.9",
+        "1Thess.1.9",
+        "2Cor.11.11",
+        "Josh.24.19",
+        "Heb.12.28",
+        "Exod.8.26",
+        "Rom.7.6"
+      ],
+      "elapsedMs": 14.817060999999967,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.4,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.2,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-29",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Почему вера без дел мертва?",
+      "expected": [
+        "Jas.2.17",
+        "Jas.2.26"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Mark.9.24",
+        "Jas.2.17",
+        "Jas.2.26",
+        "Jas.2.20",
+        "Jas.2.14",
+        "Heb.11.1"
+      ],
+      "elapsedMs": 6.402997000000141,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.4,
+        "ndcg@5": 0.6934264036172708,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.2,
+        "ndcg@10": 0.6934264036172708,
+        "mrrAt10": 0.5
+      }
+    },
+    {
+      "id": "natural-30",
+      "split": "candidate-holdout",
+      "category": "theology",
+      "query": "Зачем Христос умыл ноги ученикам?",
+      "expected": [
+        "John.13.14",
+        "John.13.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.13.14",
+        "John.13.12",
+        "Matt.16.20",
+        "John.20.20",
+        "John.13.5",
+        "Matt.28.9"
+      ],
+      "elapsedMs": 4.926187000000027,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-31",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Запрещает ли Библия любые изображения?",
+      "expected": [
+        "Exod.20.4",
+        "Exod.25.18",
+        "Num.21.8"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 3.136502999999948,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-32",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Где Христос говорит что Он и Отец одно?",
+      "expected": [
+        "John.10.30",
+        "John.14.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.10.30",
+        "1Cor.12.12",
+        "1Thess.3.11",
+        "1Cor.10.4",
+        "1Cor.8.6",
+        "Gen.27.38",
+        "Mark.8.29",
+        "John.11.27",
+        "2Thess.2.16",
+        "Heb.10.5"
+      ],
+      "elapsedMs": 9.449468000000024,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-33",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Откуда христиане взяли учение о Святом Духе?",
+      "expected": [
+        "John.14.26",
+        "Acts.2.4",
+        "Matt.28.19"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Rom.9.1",
+        "2Cor.6.6",
+        "Rom.14.17",
+        "Josh.2.4",
+        "1Thess.1.5",
+        "Ezra.9.2"
+      ],
+      "elapsedMs": 11.327526000000034,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-34",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Почему младенец Иисус называется Богом?",
+      "expected": [
+        "John.1.1",
+        "John.1.14",
+        "Isa.9.6"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Josh.5.9",
+        "Matt.17.19",
+        "Mark.9.28",
+        "Jude.1.1",
+        "Acts.20.21",
+        "Josh.7.20",
+        "Josh.17.14",
+        "1Tim.2.5",
+        "John.1.48",
+        "Rom.5.1"
+      ],
+      "elapsedMs": 9.832934000000023,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-35",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Есть ли в Писании молитва за врагов?",
+      "expected": [
+        "Matt.5.44",
+        "Luke.6.28"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ps.63.2"
+      ],
+      "elapsedMs": 5.933093000000099,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-36",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Как доказать что воскресение не просто метафора?",
+      "expected": [
+        "Luke.24.39",
+        "1Cor.15.14",
+        "John.20.27"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "Matt.6.14",
+        "Eph.4.32",
+        "1Cor.15.20",
+        "John.11.25",
+        "Rom.6.4"
+      ],
+      "elapsedMs": 6.109484000000066,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-37",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Где сказано что апостолы передавали предание устно?",
+      "expected": [
+        "2Thess.2.15",
+        "1Cor.11.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 9.84860700000013,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-38",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Как понимать слова о едином посреднике?",
+      "expected": [
+        "1Tim.2.5",
+        "Heb.7.25"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Tim.2.5",
+        "Exod.18.19",
+        "1John.5.7",
+        "Eccl.12.11",
+        "2Chr.30.12"
+      ],
+      "elapsedMs": 6.595540000000028,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-39",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Иисус пришел отменить закон Моисея или исполнить?",
+      "expected": [
+        "Matt.5.17",
+        "Matt.5.18"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.5.17",
+        "Ps.39.9",
+        "Gal.5.3",
+        "Dan.7.25",
+        "John.1.17",
+        "Rom.15.8",
+        "Matt.3.15",
+        "Exod.18.5",
+        "Josh.8.34",
+        "Deut.31.14"
+      ],
+      "elapsedMs": 14.19057799999996,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-40",
+      "split": "candidate-holdout",
+      "category": "apologetics",
+      "query": "Где сказано исповедовать грехи друг другу?",
+      "expected": [
+        "Jas.5.16",
+        "1John.1.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Pet.4.8",
+        "Exod.32.30",
+        "Heb.3.13",
+        "1John.1.7",
+        "Lev.5.7",
+        "John.1.29",
+        "Num.8.8",
+        "Ezek.24.23",
+        "Lev.15.15",
+        "Lev.5.10"
+      ],
+      "elapsedMs": 12.864833999999973,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-41",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "У меня умер близкий человек, как не потерять надежду?",
+      "expected": [
+        "1Thess.4.13",
+        "John.11.25"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ps.54.14",
+        "Ps.118.116",
+        "Jer.17.17",
+        "Prov.11.7",
+        "Job.19.10",
+        "Prov.26.12",
+        "Prov.29.20",
+        "Prov.25.19",
+        "Ps.39.5",
+        "Job.14.19"
+      ],
+      "elapsedMs": 21.911429,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-42",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Боюсь что завтра останусь без денег и работы",
+      "expected": [
+        "Matt.6.34",
+        "Phil.4.6"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.6.34",
+        "Phil.4.6",
+        "1Pet.5.7",
+        "Rom.12.12"
+      ],
+      "elapsedMs": 9.019888000000037,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.4,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.2,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-43",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Что делать когда не хватает сил на трудности?",
+      "expected": [
+        "2Cor.12.9",
+        "Phil.4.13",
+        "Matt.11.28"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 5.87566199999992,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-44",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Мне тяжело попросить прощения у родных",
+      "expected": [
+        "Matt.5.23",
+        "Matt.5.24",
+        "Rom.12.18"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "Matt.6.14",
+        "Eph.4.32"
+      ],
+      "elapsedMs": 11.588931999999886,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-45",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Как справиться с постоянным чувством вины?",
+      "expected": [
+        "1John.1.9",
+        "Rom.8.1",
+        "Luke.15.20"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 6.101594000000205,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-46",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Хочется перестать обижаться на родителей",
+      "expected": [
+        "Col.3.13",
+        "Eph.4.32",
+        "Exod.20.12"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 4.959269999999833,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-47",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Как научиться говорить нет без злости?",
+      "expected": [
+        "Matt.5.37",
+        "Eph.4.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Cor.14.35"
+      ],
+      "elapsedMs": 2.5770919999999933,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-48",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Никто не ценит мой труд, стоит ли продолжать?",
+      "expected": [
+        "Col.3.23",
+        "Gal.6.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Gen.23.15",
+        "Eccl.2.18",
+        "2Chr.23.6",
+        "Job.35.10",
+        "Mal.1.7",
+        "Song.2.9",
+        "Matt.24.36",
+        "John.10.29",
+        "Lam.2.22",
+        "1Sam.22.8"
+      ],
+      "elapsedMs": 6.8731189999998605,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-49",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Как не впасть в отчаяние когда нет выхода?",
+      "expected": [
+        "2Cor.4.8",
+        "2Cor.4.9",
+        "Rom.5.3"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 5.357583000000204,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-50",
+      "split": "candidate-holdout",
+      "category": "life",
+      "query": "Как успокоиться если всё время боюсь?",
+      "expected": [
+        "Phil.4.6",
+        "1Pet.5.7",
+        "John.14.27"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.18.4"
+      ],
+      "elapsedMs": 4.574700000000121,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-51",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Можно ли обмануть ради собственной выгоды?",
+      "expected": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ezek.44.25"
+      ],
+      "elapsedMs": 4.230144999999993,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-52",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Как относиться к человеку который просит помощи?",
+      "expected": [
+        "Luke.10.33",
+        "Matt.25.40"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Lam.4.17",
+        "Isa.30.5",
+        "Prov.3.13",
+        "Job.25.6",
+        "Jer.17.7",
+        "Isa.51.12",
+        "John.4.29",
+        "Ps.48.21",
+        "2Kgs.22.15",
+        "Job.3.3"
+      ],
+      "elapsedMs": 13.194584999999961,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-53",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Почему нужно сдерживать обещания?",
+      "expected": [
+        "Matt.5.37",
+        "Jas.5.12"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 4.073525999999902,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-54",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Нужно ли помогать тому кто не отблагодарит?",
+      "expected": [
+        "Luke.6.35",
+        "Matt.5.46"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 5.936529999999948,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-55",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Что значит воздавать добром за зло?",
+      "expected": [
+        "Rom.12.21",
+        "1Pet.3.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.5.44",
+        "Rom.12.21",
+        "Prov.13.22",
+        "Deut.30.15",
+        "1Pet.3.13",
+        "Jer.18.20",
+        "Job.30.26",
+        "3John.1.11",
+        "John.5.29",
+        "Prov.17.13"
+      ],
+      "elapsedMs": 10.495272999999997,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.38685280723454163,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.38685280723454163,
+        "mrrAt10": 0.5
+      }
+    },
+    {
+      "id": "natural-56",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Почему не стоит радоваться чужой беде?",
+      "expected": [
+        "Prov.24.17",
+        "Rom.12.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 5.099120999999968,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-57",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Что говорит Библия о лицеприятии к богатым?",
+      "expected": [
+        "Jas.2.1",
+        "Jas.2.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 4.6643340000000535,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-58",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Как перестать злословить за спиной?",
+      "expected": [
+        "Eph.4.29",
+        "Jas.4.11"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jas.3.5",
+        "Eph.4.29",
+        "Matt.12.36",
+        "Prov.18.21",
+        "Jas.1.19",
+        "Matt.7.3"
+      ],
+      "elapsedMs": 5.279731000000083,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.38685280723454163,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.38685280723454163,
+        "mrrAt10": 0.5
+      }
+    },
+    {
+      "id": "natural-59",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Как быть если меня тянет к чужому имуществу?",
+      "expected": [
+        "Exod.20.17",
+        "Luke.12.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ezra.6.8"
+      ],
+      "elapsedMs": 14.347389999999905,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-60",
+      "split": "candidate-holdout",
+      "category": "moral",
+      "query": "Можно ли отказать человеку в милостыне?",
+      "expected": [
+        "Matt.5.42",
+        "Prov.3.27"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.25.40",
+        "Matt.12.12",
+        "Acts.3.2",
+        "Mal.3.8",
+        "Exod.33.20",
+        "Matt.12.10",
+        "Ezek.44.25",
+        "Acts.26.32",
+        "1Kgs.22.8",
+        "Deut.20.19"
+      ],
+      "elapsedMs": 12.878942000000052,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-61",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Что делает жизнь человека подлинно богатой?",
+      "expected": [
+        "Luke.12.21",
+        "Matt.6.20"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.1.4",
+        "Ps.57.12",
+        "Luke.12.16",
+        "Ps.38.7",
+        "Job.33.29",
+        "Prov.28.20",
+        "Luke.16.19",
+        "Ps.38.6",
+        "Jas.2.2",
+        "Jer.17.5"
+      ],
+      "elapsedMs": 20.500223000000005,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-62",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Почему знание не всегда делает человека лучше?",
+      "expected": [
+        "1Cor.8.1",
+        "1Cor.8.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Prov.16.23",
+        "Isa.44.25",
+        "Prov.8.10",
+        "Prov.12.23",
+        "Job.33.29",
+        "Ps.117.8",
+        "Prov.19.22",
+        "Prov.21.28",
+        "Jer.17.5",
+        "Matt.12.12"
+      ],
+      "elapsedMs": 12.850120999999945,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-63",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Что такое свобода от греха?",
+      "expected": [
+        "John.8.34",
+        "John.8.36",
+        "Rom.6.22"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Heb.12.1",
+        "Ezek.45.25"
+      ],
+      "elapsedMs": 4.308451000000105,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-64",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Можно ли познать истину без любви?",
+      "expected": [
+        "1Cor.8.3",
+        "1Cor.13.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Rom.12.2",
+        "2Thess.2.10",
+        "2John.1.3",
+        "John.8.32",
+        "2Cor.3.18"
+      ],
+      "elapsedMs": 11.05206700000008,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-65",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Почему человек не должен считать себя мерой всего?",
+      "expected": [
+        "Prov.3.5",
+        "Isa.55.9"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Heb.5.3",
+        "Lev.21.11",
+        "Num.11.11",
+        "Lev.16.17",
+        "2Sam.19.10",
+        "Num.16.3",
+        "Lev.25.50",
+        "Num.6.6",
+        "Gal.5.3",
+        "2Sam.14.13"
+      ],
+      "elapsedMs": 15.421835999999985,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-66",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Почему нельзя строить счастье только на удовольствиях?",
+      "expected": [
+        "Eccl.2.11",
+        "Luke.12.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Deut.20.20"
+      ],
+      "elapsedMs": 9.927641999999878,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-67",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Как понять что время жизни ограничено?",
+      "expected": [
+        "Ps.89.12",
+        "Jas.4.14"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.18.30",
+        "Dan.7.12",
+        "1Pet.4.3",
+        "Mark.10.30",
+        "Jer.35.7"
+      ],
+      "elapsedMs": 14.482954000000063,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-68",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Что важнее внешняя красота или душа?",
+      "expected": [
+        "1Sam.16.7",
+        "1Pet.3.4"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 14.003711000000067,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-69",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "В чем ценность человека перед Богом?",
+      "expected": [
+        "Gen.1.27",
+        "Matt.10.31"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jer.37.18",
+        "1Thess.4.12",
+        "Luke.5.25",
+        "1Tim.2.5",
+        "John.18.29",
+        "Phil.4.6",
+        "Job.9.2",
+        "2Cor.7.14",
+        "Luke.24.19",
+        "Prov.18.12"
+      ],
+      "elapsedMs": 17.157711999999947,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-70",
+      "split": "candidate-holdout",
+      "category": "philosophy",
+      "query": "Есть ли у человека выбор между добром и злом?",
+      "expected": [
+        "Deut.30.19",
+        "Josh.24.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Rom.12.17",
+        "Ps.37.21",
+        "Prov.31.12",
+        "Prov.17.13",
+        "Ps.34.12",
+        "Rom.12.21",
+        "Ps.108.5",
+        "1Sam.24.18",
+        "1Sam.25.21",
+        "Isa.5.20"
+      ],
+      "elapsedMs": 38.5643869999999,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-71",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Что говорит Библия о единобожии в сравнении с исламом?",
+      "expected": [
+        "Deut.6.4",
+        "Mark.12.29"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 21.967440000000124,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-72",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Как христиане понимают Иисуса в сравнении с мусульманами?",
+      "expected": [
+        "John.1.1",
+        "John.1.14"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 3.3068899999998393,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-73",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Почему ислам и христианство различаются в понимании распятия?",
+      "expected": [
+        "1Cor.15.3",
+        "1Cor.15.4"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 11.56614599999989,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-74",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Что говорит Евангелие о рождении Иисуса у Девы Марии?",
+      "expected": [
+        "Luke.1.35",
+        "Matt.1.23"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.20.16",
+        "John.19.25",
+        "Mark.1.14",
+        "Matt.1.16",
+        "Luke.10.39",
+        "John.11.20",
+        "John.11.45",
+        "Matt.4.23",
+        "Matt.9.35",
+        "Mark.11.22"
+      ],
+      "elapsedMs": 39.05344100000002,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-75",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Что христиане имеют в виду под Словом Божиим?",
+      "expected": [
+        "John.1.1",
+        "John.1.14"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Tim.4.5",
+        "Ps.106.11",
+        "Heb.11.3",
+        "Jas.2.23",
+        "2Pet.3.5",
+        "Luke.4.4",
+        "Mark.4.17",
+        "Luke.8.13",
+        "Deut.9.10",
+        "1Chr.25.5"
+      ],
+      "elapsedMs": 17.50537200000008,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-76",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Где в Библии сказано о едином Боге?",
+      "expected": [
+        "Deut.6.4",
+        "Isa.45.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 10.972590999999966,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-77",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Что означает Мессия в Евангелии от Иоанна?",
+      "expected": [
+        "John.1.41",
+        "John.4.25"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 3.1530789999999342,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-78",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Почему христиане исповедуют воскресение Христа?",
+      "expected": [
+        "1Cor.15.14",
+        "1Cor.15.20"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Cor.15.20",
+        "Rom.1.4",
+        "John.11.25",
+        "Rom.6.4"
+      ],
+      "elapsedMs": 9.215663000000177,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.5,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "ndcg@5": 0.6131471927654584,
+        "hit@10": 1,
+        "recall@10": 0.5,
+        "precision@10": 0.1,
+        "ndcg@10": 0.6131471927654584,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-79",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Что говорит Писание о благой вести и вере во Христа?",
+      "expected": [
+        "John.20.31",
+        "Rom.1.16"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Gal.3.26",
+        "Gal.3.22",
+        "Col.1.4",
+        "Eph.1.15",
+        "1Tim.1.2",
+        "Rom.10.11",
+        "John.19.37",
+        "1Tim.3.13",
+        "Rom.4.3",
+        "John.19.28"
+      ],
+      "elapsedMs": 19.90883699999972,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-80",
+      "split": "candidate-holdout",
+      "category": "interreligious",
+      "query": "Есть ли у христиан заповедь о любви к иноверцам и врагам?",
+      "expected": [
+        "Matt.5.44",
+        "Luke.10.33"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Cor.13.4",
+        "Ps.118.98",
+        "John.13.34",
+        "Matt.22.39"
+      ],
+      "elapsedMs": 5.372100000000046,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-81",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Ин 3:16",
+      "expected": [
+        "John.3.16"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "John.3.16"
+      ],
+      "elapsedMs": 0.8103349999996681,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-82",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Мф 5:3–5",
+      "expected": [
+        "Matt.5.3",
+        "Matt.5.4",
+        "Matt.5.5"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.5.3",
+        "Matt.5.4",
+        "Matt.5.5"
+      ],
+      "elapsedMs": 0.17670999999972992,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.6,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.3,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-83",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Рим 8:28",
+      "expected": [
+        "Rom.8.28"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Rom.8.28"
+      ],
+      "elapsedMs": 0.17962599999964368,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-84",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "1 Кор 13:4",
+      "expected": [
+        "1Cor.13.4"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Cor.13.4"
+      ],
+      "elapsedMs": 0.13038300000016534,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-85",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Псалом 50:12",
+      "expected": [
+        "Ps.50.12"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Ps.50.12"
+      ],
+      "elapsedMs": 0.1056220000000394,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-86",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Бытие 1:27",
+      "expected": [
+        "Gen.1.27"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Gen.1.27"
+      ],
+      "elapsedMs": 0.14329899999984264,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-87",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Иак 2:17",
+      "expected": [
+        "Jas.2.17"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jas.2.17"
+      ],
+      "elapsedMs": 0.11262700000042969,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-88",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Лк 15:20",
+      "expected": [
+        "Luke.15.20"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.15.20"
+      ],
+      "elapsedMs": 0.10441899999977977,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-89",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Гал 5:22",
+      "expected": [
+        "Gal.5.22"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Gal.5.22"
+      ],
+      "elapsedMs": 0.07795299999997951,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-90",
+      "split": "candidate-holdout",
+      "category": "reference",
+      "query": "Флп 4:8",
+      "expected": [
+        "Phil.4.8"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Phil.4.8"
+      ],
+      "elapsedMs": 0.08454000000028827,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 1,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 1,
+        "precision@5": 0.2,
+        "ndcg@5": 1,
+        "hit@10": 1,
+        "recall@10": 1,
+        "precision@10": 0.1,
+        "ndcg@10": 1,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-91",
+      "split": "candidate-holdout",
+      "category": "implicit",
+      "query": "Хочется чтобы меня все уважали",
+      "expected": [
+        "John.5.44",
+        "Gal.1.10"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 6.566784000000098,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-92",
+      "split": "candidate-holdout",
+      "category": "implicit",
+      "query": "Зачем извиняться если другой начал первым?",
+      "expected": [
+        "Matt.5.23",
+        "Rom.12.18"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Luke.14.18",
+        "Exod.12.2",
+        "Luke.22.23",
+        "Heb.5.12",
+        "1John.3.11",
+        "2John.1.5",
+        "Acts.27.18",
+        "Luke.12.1",
+        "Judg.20.31",
+        "2Cor.11.4"
+      ],
+      "elapsedMs": 7.013507000000118,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-93",
+      "split": "candidate-holdout",
+      "category": "implicit",
+      "query": "Срываюсь на близких, потом жалею",
+      "expected": [
+        "Jas.1.19",
+        "Eph.4.26"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 3.762912000000142,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-94",
+      "split": "candidate-holdout",
+      "category": "implicit",
+      "query": "Неприятно когда другие добиваются большего",
+      "expected": [
+        "Phil.2.3",
+        "Gal.5.26"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 10.0695639999999,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-95",
+      "split": "candidate-holdout",
+      "category": "implicit",
+      "query": "Как остановить поток дурных мыслей?",
+      "expected": [
+        "Phil.4.8",
+        "Rom.12.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [],
+      "elapsedMs": 3.064542999999958,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-96",
+      "split": "candidate-holdout",
+      "category": "complex",
+      "query": "Как совместить смирение и защиту от несправедливости?",
+      "expected": [
+        "Phil.2.3",
+        "Acts.22.25",
+        "Eph.4.15"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Phil.2.3",
+        "Matt.11.29",
+        "Jas.4.6"
+      ],
+      "elapsedMs": 11.91937599999983,
+      "metrics": {
+        "hit@1": 1,
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1,
+        "ndcg@1": 1,
+        "hit@5": 1,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "ndcg@5": 0.46927872602275644,
+        "hit@10": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "ndcg@10": 0.46927872602275644,
+        "mrrAt10": 1
+      }
+    },
+    {
+      "id": "natural-97",
+      "split": "candidate-holdout",
+      "category": "complex",
+      "query": "Почему нужно делать добро и при этом не показывать его?",
+      "expected": [
+        "Matt.5.16",
+        "Matt.6.1"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Jas.4.17",
+        "Matt.12.12",
+        "Mark.3.4",
+        "Deut.3.24",
+        "Rom.7.21",
+        "Gal.6.10",
+        "Ps.35.4",
+        "Jer.13.23",
+        "Eccl.3.12",
+        "Matt.20.15"
+      ],
+      "elapsedMs": 8.990559999999732,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-98",
+      "split": "candidate-holdout",
+      "category": "complex",
+      "query": "Чем вера отличается от знания и почему нужна любовь?",
+      "expected": [
+        "Heb.11.1",
+        "1Cor.8.1",
+        "1Cor.13.2"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "1Cor.13.13",
+        "Gal.5.22",
+        "Gal.5.6",
+        "Heb.9.5",
+        "2Thess.1.3",
+        "Mal.1.2",
+        "Eccl.9.6",
+        "1Thess.1.8"
+      ],
+      "elapsedMs": 20.76467700000012,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-99",
+      "split": "candidate-holdout",
+      "category": "complex",
+      "query": "Как совместить просьбы к Богу с доверием Его воле?",
+      "expected": [
+        "Matt.26.39",
+        "1John.5.14"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Deut.15.19"
+      ],
+      "elapsedMs": 4.522766000000047,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 0,
+        "recall@10": 0,
+        "precision@10": 0,
+        "ndcg@10": 0,
+        "mrrAt10": 0
+      }
+    },
+    {
+      "id": "natural-100",
+      "split": "candidate-holdout",
+      "category": "complex",
+      "query": "Как отличить покаяние от самоуничижения и поверить в прощение?",
+      "expected": [
+        "2Cor.7.10",
+        "1John.1.9",
+        "Rom.8.1"
+      ],
+      "origin": "synthetic-editorial",
+      "top": [
+        "Matt.18.22",
+        "Acts.5.31",
+        "Matt.6.14",
+        "Eph.4.32",
+        "Luke.15.20",
+        "1John.1.9",
+        "Acts.3.19"
+      ],
+      "elapsedMs": 2.8930310000000645,
+      "metrics": {
+        "hit@1": 0,
+        "recall@1": 0,
+        "precision@1": 0,
+        "ndcg@1": 0,
+        "hit@5": 0,
+        "recall@5": 0,
+        "precision@5": 0,
+        "ndcg@5": 0,
+        "hit@10": 1,
+        "recall@10": 0.3333333333333333,
+        "precision@10": 0.1,
+        "ndcg@10": 0.16716045496620227,
+        "mrrAt10": 0.16666666666666666
+      }
+    }
+  ]
+}

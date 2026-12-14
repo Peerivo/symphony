@@ -9,7 +9,7 @@ import {contextualResearch} from "../lib/contextual-research";
 import {externalCommentaryForVerse} from "../lib/external-commentary";
 const fresh={purpose:"auto" as const,previousReferences:[]};
 test("concept graph has unique nodes, existing Bible references and valid edges",()=>{
- const ids=new Set(concepts.map(c=>c.id));assert.equal(ids.size,26);
+ const ids=new Set(concepts.map(c=>c.id));assert.equal(ids.size,concepts.length);
  for(const c of concepts){assert.ok(c.refs.every(r=>!!indexedVerse(r)));assert.ok(c.related.every(r=>ids.has(r)));assert.ok(c.phrases.length>=4);}
  const match=matchConcepts("Хочется отплатить своему обидчику");
  assert.equal(match[0]?.id,"revenge");
@@ -38,4 +38,24 @@ test("contextual research retrieves actual text, not concept paraphrase",async()
  assert.equal(result?.context.references[0],"Rom.12.19");
  assert.equal(result?.azbyka.pages[0]?.osis,"Rom.12.19");
  assert.equal(result?.evidence[0]?.text,indexedVerse("Rom.12.19")?.text);
+});
+
+test("natural-language search and portable skill share ranked candidates",async()=>{
+ const {scriptureSkill}=await import("../lib/scripture-skill");
+ const empty={verses:[],questions:[],claims:[],fragments:[]};
+ for(const [query,expected] of [
+  ["Почему Бог меня оставил?","Matt.27.46"],
+  ["Зачем молиться, если Бог и так всё знает?","Matt.6.8"],
+  ["Почему христиане поклоняются иконам?","John.1.14"],
+  ["Если причащаюсь тела и крови, это каннибализм?","John.6.53"],
+ ]){
+  const ranked=retrieveScripture(query).references;
+  assert.ok(ranked.slice(0,5).includes(expected),query);
+  const skill=await scriptureSkill({query,maxBytes:10000});
+  const pack=await contextualResearch(query,fresh,"standard",async()=>null,async()=>empty,true);
+  assert.deepEqual(skill.references,ranked);
+  assert.deepEqual(pack?.context.references,ranked);
+  assert.ok(skill.evidence.some(e=>e.osis===expected),query);
+  assert.ok(pack?.evidence.some(e=>e.osis===expected),query);
+ }
 });

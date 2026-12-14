@@ -1,3 +1,4 @@
+import {stem} from "./scripture-lexicon";
 import {normalizeSearchText,parseReference} from "./search-query";
 import {scriptureTopics} from "./scripture-topics";
 import {externalCommentaryForVerse} from "./external-commentary";
@@ -21,7 +22,7 @@ export function explicitReferences(query:string){
 export function topicMatches(query:string){
  const words=normalizeSearchText(query).split(" ");
  const phrase=words.join(" ");
- const match=(t:string)=>words.some(w=>w===t||(t.length>=6&&w.length>=6&&w.slice(0,5)===t.slice(0,5)));
+ const match=(t:string)=>words.some(w=>w===t||(t.length>=5&&w.length>=5&&stem(w)===stem(t))||(t.length>=6&&w.length>=6&&w.slice(0,5)===t.slice(0,5)));
  return scriptureTopics.map(topic=>{
   const score=Math.max(0,...topic.terms.map(term=>{
    const normalized=normalizeSearchText(term),tokens=normalized.split(" ");

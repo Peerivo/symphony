@@ -1,4 +1,4 @@
-import {expansionCandidates,reformulateQuestion} from "./search-expansion";
+import {expansionCandidates,reformulateQuestion,diversifyCandidates,type SearchExpansion} from "./search-expansion";
 import {verifiedSemanticRanks} from "./semantic-rank";
 import {normalizeSearchText,prepareSearchQuery,parseReference} from "./search-query";
 import {stem} from "./scripture-lexicon";
@@ -63,17 +63,26 @@ export function rankCandidates(plan:ReturnType<typeof compileResearchContext>,le
  const preferred=quote?[quote]:plan.topics.length?[plan.references[0]]:matches.length?[primary[0]]:[];
  const neural=semantic===undefined?[]:verifiedSemanticRanks(semantic)??[];
  const ranked=fuseReferences([plan.references,lexical,index,primary,neural,sparse,expanded],limit);
- return [...new Set([...preferred,...ranked,...adjacent])].filter(Boolean).slice(0,limit);
+ // Strong curated semantic signals should not be buried by correlated BM25/sparse lists.
+ // Keep a small diversified early window; exact addresses and remembered quotes still win.
+ const strong=matches.filter(m=>m.score>=7);
+ const anchors=quote?[]:strong.length?[...new Set(strong.flatMap(m=>m.refs.slice(0,2)))].slice(0,4):[];
+
+ return [...new Set([...preferred,...anchors,...ranked,...adjacent])].filter(Boolean).slice(0,limit);
 }
-export function retrieveScripture(query:string,context:ResearchContext={purpose:"auto",previousReferences:[]},lexical:readonly string[]=[],limit=12){
- const plan=compileResearchContext(query,context);
- if(plan.scope==="COMPARATIVE_REFERENCE")return {plan,matches:[] as ConceptMatch[],references:[] as string[],verses:[] as NonNullable<ReturnType<typeof indexedVerse>>[]};
- const matches=plan.explicitReferences.length||plan.usedHistory?[]:matchConcepts(query);
- const index=plan.usedHistory?[]:searchIndex(query).map(v=>v.osis);
- const sparse=plan.usedHistory||plan.explicitReferences.length?[]:searchSparseVectors(query).map(v=>v.osis);
- const reformulated=plan.usedHistory||plan.explicitReferences.length?[]:reformulateQuestion(query);
- const expanded=expansionCandidates(reformulated);
- const quote=findQuoteCandidate(query,index)??reformulated.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean)??null;
- const references=parseReference(query)?index.slice(0,limit):rankCandidates(plan,lexical,index,matches,limit,quote,undefined,sparse,expanded);
- return {plan,matches,references,verses:references.flatMap(r=>{const v=indexedVerse(r);return v?[v]:[]})};
+type RetrievalOptions={useIndex?:boolean;semantic?:unknown;searchExpansion?:SearchExpansion};
+export function retrieveScripture(query:string,context:ResearchContext={purpose:"auto",previousReferences:[]},lexical:readonly string[]=[],limit=12,options:RetrievalOptions={}){
+ const plan=compileResearchContext(query,context),useIndex=options.useIndex!==false;
+ const canExpand=plan.scope==="SCRIPTURE"&&!plan.usedHistory&&!plan.explicitReferences.length;
+ const automatic=canExpand&&useIndex?reformulateQuestion(query):[];
+ const hints=canExpand&&useIndex?options.searchExpansion??{queries:[],references:[]}: {queries:[],references:[]};
+ const matches=canExpand?matchConcepts(query):[];
+ const index=useIndex&&plan.scope==="SCRIPTURE"&&!plan.usedHistory?searchIndex(query).map(v=>v.osis):[];
+ let sparse:string[]=[];
+ if(useIndex&&canExpand)try{sparse=searchSparseVectors(query).map(v=>v.osis)}catch{/* BM25 remains available. */}
+ const expanded=useIndex?expansionCandidates([...automatic,...hints.queries],hints.references):[];
+ const quote=useIndex?(findQuoteCandidate(query,index)??automatic.map(q=>findQuoteCandidate(q,searchIndex(q).map(v=>v.osis))).find(Boolean)??null):null;
+ const ranked=useIndex&&parseReference(query)?index.slice(0,limit):rankCandidates(plan,lexical,index,matches,limit,quote,options.semantic,sparse,expanded);
+ const references=canExpand&&!quote&&(hints.queries.length||hints.references.length)?diversifyCandidates(ranked,expansionCandidates(hints.queries,hints.references),limit):ranked;
+ return {plan,matches,references,verses:useIndex?references.flatMap(r=>{const v=indexedVerse(r);return v?[v]:[]}):[],retrievalPlan:{automaticQueries:automatic,suggestedQueries:hints.queries,suggestedReferences:hints.references,expandedCandidates:expanded}};
 }
