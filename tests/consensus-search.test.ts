@@ -35,13 +35,19 @@ test("model-neutral skill accepts verified semantic navigation hypotheses",async
 });
 
 test("observed Azbyka metadata is link-only, never evidence or arbitrary fetch",async()=>{
- const {azbykaDiscoveryLinks,azbykaSiteSearch,isReviewedSaintWork}=await import("../lib/azbyka-discovery");
+ const {azbykaDiscoveryLinks,azbykaSiteSearch,isReviewedSaintWork,reviewedCommentaryAuthority}=await import("../lib/azbyka-discovery");
  const links=azbykaDiscoveryLinks(["Matt.10.34","John.999.999"]);
  assert.ok(links.some(x=>x.title.includes("Феофилакт")));
  assert.ok(links.every(x=>x.mode==="LINK_ONLY"&&x.editorialStatus==="DRAFT"&&!Object.hasOwn(x,"text")));
  assert.deepEqual(azbykaDiscoveryLinks(["Matt.21.19","Mark.11.25","Luke.12.16"]),[]);
  assert.ok(isReviewedSaintWork("https://azbyka.ru/otechnik/Ioann_Zlatoust/tolkovanie-na-pervoe-poslanie-k-fessalonikijtsam/7"));
- assert.ok(!isReviewedSaintWork("https://azbyka.ru/otechnik/Veniamin_Platonov/duh-evangelskoj-zapovedi-o-proshenii-obid/"));
+ const secondary="https://azbyka.ru/otechnik/Veniamin_Platonov/duh-evangelskoj-zapovedi-o-proshenii-obid/";
+ assert.ok(!isReviewedSaintWork(secondary));
+ assert.equal(reviewedCommentaryAuthority(secondary),"AUTHOR_COMMENTARY");
+ assert.equal(reviewedCommentaryAuthority("https://azbyka.ru/otechnik/Veniamin_Platonov/unknown/"),null);
+ assert.ok(azbykaDiscoveryLinks(["Matt.18.22"]).some(x=>x.sourceAuthority==="AUTHOR_COMMENTARY"));
+ assert.ok(azbykaDiscoveryLinks(["Gen.1.1"]).some(x=>x.sourceAuthority==="AUTHOR_COMMENTARY"));
+ assert.deepEqual(azbykaDiscoveryLinks(["Luke.12.16","Matt.21.19","Mark.11.25"]),[]);
  assert.ok(!isReviewedSaintWork("https://example.invalid/otechnik/Ioann_Zlatoust/foo"));
  assert.equal(azbykaSiteSearch.url,"https://azbyka.ru/sear/");
 });

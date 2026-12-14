@@ -4,7 +4,7 @@ import type {Evidence} from "./research";
 type Node=T.Node;
 type Element=T.Element;
 export type Permission={workUrl:string;rightsEvidence:string;display:boolean;model:boolean};
-export type Author={id:string;name:string;url:string;workUrl:string|null;workTitle:string|null;status:"LINK_ONLY"|"TEXT_PERMITTED"};
+export type Author={sourceAuthority?:import("./azbyka-discovery").CommentaryAuthority;id:string;name:string;url:string;workUrl:string|null;workTitle:string|null;status:"LINK_ONLY"|"TEXT_PERMITTED"};
 export type Parsed={authors:Author[];evidence:Evidence[]};
 const host="https://azbyka.ru";
 const isElement=(n:Node):n is Element=>"tagName" in n;

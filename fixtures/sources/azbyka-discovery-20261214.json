@@ -13,7 +13,8 @@
         "Matt.10.36"
       ],
       "saintCorpusEligible": true,
-      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import"
+      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import",
+      "sourceAuthority": "PATRISTIC"
     },
     {
       "url": "https://azbyka.ru/otechnik/Ioann_Zlatoust/tolkovanie-na-pervoe-poslanie-k-fessalonikijtsam/7",
@@ -27,7 +28,8 @@
         "1Cor.15.52"
       ],
       "saintCorpusEligible": true,
-      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import"
+      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import",
+      "sourceAuthority": "PATRISTIC"
     },
     {
       "url": "https://azbyka.ru/otechnik/Veniamin_Platonov/duh-evangelskoj-zapovedi-o-proshenii-obid/",
@@ -43,7 +45,9 @@
         "Matt.18.22",
         "Matt.10.16"
       ],
-      "saintCorpusEligible": false
+      "saintCorpusEligible": false,
+      "sourceAuthority": "AUTHOR_COMMENTARY",
+      "authorVerification": "Named historical Orthodox bishop; work verified on Azbyka; additional author commentary, not church-wide teaching"
     },
     {
       "url": "https://azbyka.ru/pochemu-bog-ne-otvechaet-na-molitvy",
@@ -59,7 +63,8 @@
         "Matt.5.23",
         "Matt.5.24"
       ],
-      "saintCorpusEligible": false
+      "saintCorpusEligible": false,
+      "sourceAuthority": "EXCLUDED"
     },
     {
       "url": "https://azbyka.ru/kak-razlichit-obidu-zadetuju-gordynju-i-dushevnuju-bol",
@@ -72,7 +77,8 @@
         "1Pet.1.22",
         "1Pet.1.23"
       ],
-      "saintCorpusEligible": false
+      "saintCorpusEligible": false,
+      "sourceAuthority": "EXCLUDED"
     },
     {
       "url": "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/nastolnaja-kniga-svjashhennosluzhitelja/12",
@@ -87,7 +93,19 @@
         "Luke.12.21",
         "1Cor.6.12"
       ],
-      "saintCorpusEligible": false
+      "saintCorpusEligible": false,
+      "sourceAuthority": "EXCLUDED"
+    },
+    {
+      "url": "https://azbyka.ru/otechnik/Lopuhin/biblejskaja-istorija-vethogo-zaveta/1_3",
+      "title": "А. П. Лопухин. Библейская история Ветхого Завета — сотворение мира",
+      "kind": "WORK",
+      "references": [
+        "Gen.1.1"
+      ],
+      "saintCorpusEligible": false,
+      "sourceAuthority": "AUTHOR_COMMENTARY",
+      "authorVerification": "Named historical Orthodox scholar; exact work section and explicit Gen.1.1 verified; edition provenance pending"
     }
   ]
 }

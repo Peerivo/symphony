@@ -22,7 +22,7 @@ export function rankCommentary(query:string,candidates:readonly Evidence[]){
   return terms.reduce((n,t)=>n+(words.some(w=>w===t||(t.length>=5&&w.startsWith(t.slice(0,4))))?1:0),0);
  };
  const seen=new Set<string>(), authors=new Map<string,number>();
- const ranked=candidates.map((e,i)=>({e,i,score:score(e)})).sort((a,b)=>b.score-a.score||a.i-b.i);
+ const ranked=candidates.map((e,i)=>({e,i,score:score(e)})).sort((a,b)=>Number(a.e.sourceAuthority==="AUTHOR_COMMENTARY")-Number(b.e.sourceAuthority==="AUTHOR_COMMENTARY")||b.score-a.score||a.i-b.i);
  const selected:Evidence[]=[];
  for(const {e} of ranked){
   const key=normalizeSearchText(e.text),author=e.attribution??e.source;

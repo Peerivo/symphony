@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "method": "Public-source question paraphrases; external question origin, editorial reference mappings; not independently graded; source answers excluded from runtime corpus. Frozen before local scoring; not used for tuning in this increment.",
+  "cases": [
+    {
+      "id": "ext-01",
+      "query": "Почему в молитвословах текст Отче наш отличается от евангельского?",
+      "expected": [
+        "Matt.6.13",
+        "Luke.11.4"
+      ],
+      "url": "https://azbyka.ru/vopros/pochemu-tekst-molitvy-gospodnej-razlichaetsja/",
+      "annotation": "Discussion cites Matthew ending and compares Luke's prayer; Luke verse is editorial mapping"
+    },
+    {
+      "id": "ext-02",
+      "query": "Почему в рассказе о последнем суде говорится о милосердии, а не о необходимости веры?",
+      "expected": [
+        "Matt.25.35",
+        "Matt.25.40",
+        "Deut.6.5",
+        "Lev.19.18",
+        "1John.4.20"
+      ],
+      "url": "https://azbyka.ru/vopros/pochemu-v-mf-25-35-45-ne-upomjanuty-vera-i-drugie-neobhodimye-dobrodeteli/",
+      "annotation": "Question passage and named answer references"
+    },
+    {
+      "id": "ext-03",
+      "query": "Как понимать упоминания братьев Иисуса, если Мария почитается Приснодевой?",
+      "expected": [
+        "Mark.15.40",
+        "John.7.3",
+        "John.7.5"
+      ],
+      "url": "https://azbyka.ru/vopros/pochemu-v-biblii-napisano-odno-a-v-cerkvi-delaetsja-drugoe/",
+      "annotation": "Question and answer cite these passages"
+    },
+    {
+      "id": "ext-04",
+      "query": "Почему священников называют отцами, хотя Христос запрещает так называть людей?",
+      "expected": [
+        "Matt.23.9",
+        "1Tim.1.18",
+        "1Pet.5.13"
+      ],
+      "url": "https://azbyka.ru/vopros/pochemu-v-biblii-napisano-odno-a-v-cerkvi-delaetsja-drugoe/",
+      "annotation": "Question and answer references"
+    },
+    {
+      "id": "ext-05",
+      "query": "Почему Иисус проклял дерево без плодов, хотя время плодов еще не наступило?",
+      "expected": [
+        "Mark.11.13",
+        "Mark.11.14",
+        "Matt.21.19"
+      ],
+      "url": "https://azbyka.ru/otechnik/Innokentij_Hersonskij/poslednie_dni_zhizni_hrista/",
+      "annotation": "Work explicitly cites both episodes"
+    },
+    {
+      "id": "ext-06",
+      "query": "Как понимать образ верблюда и узкого отверстия иглы в словах Иисуса о богатых?",
+      "expected": [
+        "Mark.10.25",
+        "Matt.19.24",
+        "Luke.18.25"
+      ],
+      "url": "https://azbyka.ru/krylatye-frazy-novogo-zaveta",
+      "annotation": "Mark passage cited; parallel Gospel addresses editorial mapping"
+    },
+    {
+      "id": "ext-07",
+      "query": "Зачем Петру было велено достать монету из рыбы для уплаты подати?",
+      "expected": [
+        "Matt.17.24",
+        "Matt.17.27"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 18; exact narrative mapped editorially"
+    },
+    {
+      "id": "ext-08",
+      "query": "Почему смерть названа последним врагом и что означает первенство Христа в воскресении?",
+      "expected": [
+        "1Cor.15.23",
+        "1Cor.15.24",
+        "1Cor.15.26"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 21 and explicit Pauline references"
+    },
+    {
+      "id": "ext-09",
+      "query": "Что означает радуга как знак договора Бога с людьми?",
+      "expected": [
+        "Gen.9.13",
+        "Gen.9.16"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 22; Genesis narrative mapped editorially"
+    },
+    {
+      "id": "ext-10",
+      "query": "Как понимать изречение о лености, из-за которой оседает кровля дома?",
+      "expected": [
+        "Eccl.10.18"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 34 cites Ecclesiastes"
+    },
+    {
+      "id": "ext-11",
+      "query": "Каков смысл брачного пира в Кане и превращения воды в вино?",
+      "expected": [
+        "John.2.1",
+        "John.2.9",
+        "John.2.11"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 35; Gospel narrative mapped editorially"
+    },
+    {
+      "id": "ext-12",
+      "query": "Почему Бог предпочел Иакова Исаву еще до рождения братьев?",
+      "expected": [
+        "Rom.9.11",
+        "Rom.9.13"
+      ],
+      "url": "https://azbyka.ru/otechnik/Maksim_Ispovednik/voprosy-i-nedoumenija/1",
+      "annotation": "Question 38; Pauline passage mapped editorially"
+    }
+  ]
+}

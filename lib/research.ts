@@ -1,3 +1,4 @@
+import {reviewedCommentaryAuthority,type CommentaryAuthority} from "./azbyka-discovery";
 import { quranEdition } from "./quran";
 import { searchCorpus } from "./search";
 import { prepareSearchQuery } from "./search-query";
@@ -11,7 +12,7 @@ const MAX_TOTAL_TEXT = 16000;
 export type Evidence = {
   id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT" | "EXTERNAL_COMMENTARY";
   text: string; truncated: boolean; source: string; url: string; locator: string;
-  osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean; retrievedAt?: string; rightsEvidence?: string; pageUrl?: string;
+  sourceAuthority?: CommentaryAuthority; osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean; retrievedAt?: string; rightsEvidence?: string; pageUrl?: string;
 };
 type Candidate = Omit<Evidence, "truncated">;
 
@@ -39,7 +40,7 @@ export function buildEvidence(result: CorpusResult): Evidence[] {
     if (!url || !f.source || !f.locator || !f.quotedText?.trim()) return null;
     const id = "fragment:" + f.id;
     candidates.push({ id, kind: "SOURCE_FRAGMENT", text: f.quotedText,
-      source: f.source.name, url, locator: f.locator, attribution, modelEligible: f.source.rightsStatus === "PUBLIC_DOMAIN" });
+      source: f.source.name, url, locator: f.locator, attribution, sourceAuthority:reviewedCommentaryAuthority(url)??undefined, modelEligible: f.source.rightsStatus === "PUBLIC_DOMAIN" });
     return { id, url, source: f.source.name, locator: f.locator };
   };
   for (const f of result.fragments) addFragment(f, f.speaker?.name);
@@ -48,7 +49,7 @@ export function buildEvidence(result: CorpusResult): Evidence[] {
     const supporting = addFragment(claim.sourceFragment);
     if (supporting) candidates.push({ id: "claim:" + claim.id, kind: "ATTRIBUTED_CLAIM",
       text: claim.text, source: supporting.source, url: supporting.url, locator: supporting.locator,
-      attribution: claim.person?.name || claim.tradition?.name, supportingFragmentId: supporting.id });
+      attribution: claim.person?.name || claim.tradition?.name, sourceAuthority:reviewedCommentaryAuthority(supporting.url)??undefined, supportingFragmentId: supporting.id });
   }
   const seen = new Set<string>();
   const evidence: Evidence[] = [];

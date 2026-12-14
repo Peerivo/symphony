@@ -6,7 +6,8 @@ import {readIntake,takeBudget,intakeFailure,IntakeError} from "../../../lib/inta
 import {contextualResearch} from "../../../lib/contextual-research";
 import {readResearchContext} from "../../../lib/research-context";
 import {researchTopic,getResearchTopic} from "../../../lib/topic-research";
-import {configuredModel} from "../../../lib/model-provider";
+import {planSemanticSearch} from "../../../lib/semantic-planner";
+import {configuredModel,configuredPlanner} from "../../../lib/model-provider";
 import {synthesize} from "../../../lib/answer";
 
 export async function POST(request:Request){
@@ -33,8 +34,11 @@ export async function POST(request:Request){
    const groups=pack.topic.comparative?["ISLAM","ORTHODOX_CHRISTIANITY"].map(tradition=>pack.coverage.filter(c=>c.source.tradition===tradition).flatMap(c=>c.evidenceIds)):[];
    return Response.json({pack,answer:await synthesize(pack.topic.question,pack.evidence,model,groups,researchDepths[depth].bytes)},{headers});
   }
-  const pack=await contextualResearch(body.query as string,context,depth,provider,undefined,undefined,options);
+  // User already consented to model processing on this route. Never send queries from research-only API.
+  const semanticPlan=body.searchExpansion===undefined?await planSemanticSearch(body.query as string,context,configuredPlanner()):null;
+  const planned=semanticPlan?.status==="MODEL"?{...options,searchExpansion:semanticPlan.expansion}:options;
+  const pack=await contextualResearch(body.query as string,context,depth,provider,undefined,undefined,planned);
   if(!pack)throw new IntakeError(400,"query_invalid");
-  return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
+  return Response.json({pack,semanticPlanning:semanticPlan?{status:semanticPlan.status,themes:semanticPlan.themes}: {status:"CALLER_HINTS"},answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
  }catch(error){return intakeFailure(error)}
 }
