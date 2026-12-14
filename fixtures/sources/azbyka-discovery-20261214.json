@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "observedDate": "2026-12-14",
+  "method": "site search then page opened; explicit scripture references only; no text copied; source rights not established; DRAFT link metadata",
+  "documents": [
+    {
+      "url": "https://azbyka.ru/otechnik/Feofilakt_Bolgarskij/tolkovanie-na-evangelie-ot-matfeja/10",
+      "title": "Феофилакт Болгарский. Толкование на Евангелие от Матфея, глава 10",
+      "kind": "COMMENTARY",
+      "references": [
+        "Matt.10.34",
+        "Matt.10.35",
+        "Matt.10.36"
+      ],
+      "saintCorpusEligible": true,
+      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import"
+    },
+    {
+      "url": "https://azbyka.ru/otechnik/Ioann_Zlatoust/tolkovanie-na-pervoe-poslanie-k-fessalonikijtsam/7",
+      "title": "Иоанн Златоуст. Толкование на 1-е послание к Фессалоникийцам, беседа 7",
+      "kind": "PATRISTIC",
+      "references": [
+        "1Thess.4.13",
+        "1Thess.4.14",
+        "Col.1.18",
+        "1Cor.15.36",
+        "1Cor.15.52"
+      ],
+      "saintCorpusEligible": true,
+      "authorVerification": "Named saint on author and work page; original historical work; translation edition to verify before full-text import"
+    },
+    {
+      "url": "https://azbyka.ru/otechnik/Veniamin_Platonov/duh-evangelskoj-zapovedi-o-proshenii-obid/",
+      "title": "Епископ Вениамин (Платонов). Дух евангельской заповеди о прощении обид",
+      "kind": "WORK",
+      "references": [
+        "Matt.5.23",
+        "Matt.18.15",
+        "Matt.18.16",
+        "Matt.18.17",
+        "Matt.6.14",
+        "Matt.18.21",
+        "Matt.18.22",
+        "Matt.10.16"
+      ],
+      "saintCorpusEligible": false
+    },
+    {
+      "url": "https://azbyka.ru/pochemu-bog-ne-otvechaet-na-molitvy",
+      "title": "Почему Бог не всегда отвечает на наши молитвы",
+      "kind": "ARTICLE",
+      "references": [
+        "Matt.21.19",
+        "Matt.21.20",
+        "Matt.21.21",
+        "Matt.21.22",
+        "Jas.2.26",
+        "Matt.6.12",
+        "Matt.5.23",
+        "Matt.5.24"
+      ],
+      "saintCorpusEligible": false
+    },
+    {
+      "url": "https://azbyka.ru/kak-razlichit-obidu-zadetuju-gordynju-i-dushevnuju-bol",
+      "title": "Как различить обиду (задетую гордыню) и душевную боль",
+      "kind": "ARTICLE",
+      "references": [
+        "Mark.11.25",
+        "Mark.11.26",
+        "Matt.22.39",
+        "1Pet.1.22",
+        "1Pet.1.23"
+      ],
+      "saintCorpusEligible": false
+    },
+    {
+      "url": "https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/nastolnaja-kniga-svjashhennosluzhitelja/12",
+      "title": "Настольная книга священнослужителя. Годичный круг евангельских чтений",
+      "kind": "WORK",
+      "references": [
+        "Luke.12.16",
+        "Luke.12.17",
+        "Luke.12.18",
+        "Luke.12.19",
+        "Luke.12.20",
+        "Luke.12.21",
+        "1Cor.6.12"
+      ],
+      "saintCorpusEligible": false
+    }
+  ]
+}

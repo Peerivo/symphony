@@ -1,3 +1,4 @@
+import {readResearchOptions} from "../../../lib/research-options";
 import {dialogueGoal} from "../../../lib/dialogue-plan";
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
 import {withAzbyka,isDepth,researchDepths} from "../../../lib/federated-research";
@@ -12,8 +13,10 @@ export async function POST(request:Request){
  try{
   const body=await readIntake(request);
   if(body.consent!==true)throw new IntakeError(400,"consent_required");
-  if(Object.keys(body).some(k=>!["consent","query","topicId","depth","context"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth)))throw new IntakeError(400,"query_invalid");
+  if(Object.keys(body).some(k=>!["consent","query","topicId","depth","context","searchExpansion","consensusRounds"].includes(k))||Number("query" in body)+Number("topicId" in body)!==1||(body.depth!==undefined&&!isDepth(body.depth)))throw new IntakeError(400,"query_invalid");
   const context=readResearchContext(body.context);
+    const options=readResearchOptions(body);
+    if(!options||("topicId" in body&&(body.searchExpansion!==undefined||body.consensusRounds!==undefined)))throw new IntakeError(400,"search_options_invalid");
   if(!context||("topicId" in body&&body.context!==undefined))throw new IntakeError(400,"context_invalid");
   const isTopic=typeof body.topicId==="string";
   if(isTopic?!getResearchTopic(body.topicId as string):typeof body.query!=="string"||body.query.length>300)throw new IntakeError(400,"query_invalid");
@@ -30,7 +33,7 @@ export async function POST(request:Request){
    const groups=pack.topic.comparative?["ISLAM","ORTHODOX_CHRISTIANITY"].map(tradition=>pack.coverage.filter(c=>c.source.tradition===tradition).flatMap(c=>c.evidenceIds)):[];
    return Response.json({pack,answer:await synthesize(pack.topic.question,pack.evidence,model,groups,researchDepths[depth].bytes)},{headers});
   }
-  const pack=await contextualResearch(body.query as string,context,depth,provider);
+  const pack=await contextualResearch(body.query as string,context,depth,provider,undefined,undefined,options);
   if(!pack)throw new IntakeError(400,"query_invalid");
   return Response.json({pack,answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
  }catch(error){return intakeFailure(error)}

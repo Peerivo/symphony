@@ -22,3 +22,5 @@ description: "Проверяемый поиск по Священному Пис
 
 ## Вложенное исследование
 Опционально depth: standard (до 4 посещений, один переход) или deep (до 8 посещений, два перехода); compact по умолчанию. Поле recursive показывает путь и причину остановки. Офлайн-скилл использует проверенный файловый индекс, не подключает БД и удалённые толкования. При проверке ответа передавай ту же глубину. Навигационная связь не является богословским доказательством.
+
+Experimental consensusRounds (0..6) is opt-in. Prefer 0 for candidate breadth, additional rounds only for evidence gaps. Model hints are hypotheses, not evidence. Primary Christian evidence: Scripture and genuine works of canonized Orthodox saints, with edition provenance and exact attribution; exclude modern editorial additions.

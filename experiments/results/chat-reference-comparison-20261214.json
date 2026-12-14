@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "method": "Every tenth question in 80 candidate holdout, IDs 21..91; current chat GPT-6.2 proposed refs before scoring this sample, assisted by public site search for some queries; not blinded to project/qrels generally, not independent review or full answer test. Up to ten references each.",
+  "rows": [
+    {
+      "id": "natural-21",
+      "query": "Почему Иисус говорит что пришел не мир принести?",
+      "expected": [
+        "Matt.10.34",
+        "Luke.12.51"
+      ],
+      "current": [
+        "Matt.10.34",
+        "John.16.28",
+        "John.9.39",
+        "Heb.3.7",
+        "Isa.57.19",
+        "John.12.47",
+        "1Tim.1.15",
+        "John.20.19",
+        "John.2.4",
+        "1Cor.1.3"
+      ],
+      "consensus0": [
+        "Matt.10.34",
+        "John.9.39",
+        "John.20.19",
+        "John.12.47",
+        "John.16.28",
+        "Heb.3.7",
+        "Isa.57.19",
+        "1Tim.1.15",
+        "John.20.26",
+        "John.2.4"
+      ],
+      "consensus4": [
+        "Matt.10.34",
+        "John.9.39",
+        "John.20.19",
+        "John.12.47",
+        "John.16.28",
+        "1Tim.1.15",
+        "Heb.3.7",
+        "Isa.57.19",
+        "John.20.26",
+        "John.2.4"
+      ],
+      "chatgpt": [
+        "Matt.10.34",
+        "Luke.12.51",
+        "Matt.10.35",
+        "Matt.10.36",
+        "John.14.27",
+        "Mic.7.6"
+      ],
+      "hits": {
+        "current": true,
+        "consensus0": true,
+        "consensus4": true,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.5,
+        "consensus0": 0.5,
+        "consensus4": 0.5,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-31",
+      "query": "Запрещает ли Библия любые изображения?",
+      "expected": [
+        "Exod.20.4",
+        "Exod.25.18",
+        "Num.21.8"
+      ],
+      "current": [],
+      "consensus0": [],
+      "consensus4": [],
+      "chatgpt": [
+        "Exod.20.4",
+        "Exod.25.18",
+        "Exod.25.19",
+        "Exod.25.20",
+        "Num.21.8",
+        "Num.21.9",
+        "John.1.14",
+        "Col.1.15",
+        "1Kgs.6.23"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-41",
+      "query": "У меня умер близкий человек, как не потерять надежду?",
+      "expected": [
+        "1Thess.4.13",
+        "John.11.25"
+      ],
+      "current": [
+        "Ps.54.14",
+        "Ps.118.116",
+        "Jer.17.17",
+        "Prov.11.7",
+        "Job.19.10",
+        "Prov.26.12",
+        "Prov.29.20",
+        "Prov.25.19",
+        "Ps.39.5",
+        "Job.14.19"
+      ],
+      "consensus0": [
+        "Ps.54.14",
+        "Ps.118.116",
+        "Job.19.10",
+        "Jer.17.17",
+        "Prov.11.7",
+        "Prov.26.12",
+        "Prov.29.20",
+        "Prov.25.19",
+        "Job.14.19",
+        "Ps.39.5"
+      ],
+      "consensus4": [
+        "Ps.54.14",
+        "Ps.118.116",
+        "Job.19.10",
+        "Prov.11.7",
+        "Jer.17.17",
+        "Prov.26.12",
+        "Prov.25.19",
+        "Prov.29.20",
+        "Job.14.19",
+        "Ps.39.5"
+      ],
+      "chatgpt": [
+        "1Thess.4.13",
+        "1Thess.4.14",
+        "1Thess.4.18",
+        "John.11.25",
+        "John.11.26",
+        "Rev.21.4",
+        "1Cor.15.20"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-51",
+      "query": "Можно ли обмануть ради собственной выгоды?",
+      "expected": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22"
+      ],
+      "current": [
+        "Ezek.44.25"
+      ],
+      "consensus0": [
+        "Ezek.44.25",
+        "Prov.16.4",
+        "Prov.16.5",
+        "Isa.55.5",
+        "Isa.55.6"
+      ],
+      "consensus4": [
+        "Ezek.44.25",
+        "Prov.16.4",
+        "Prov.16.5",
+        "Isa.55.5",
+        "Isa.55.6"
+      ],
+      "chatgpt": [
+        "Eph.4.25",
+        "Col.3.9",
+        "Prov.12.22",
+        "Prov.11.1",
+        "Prov.21.6",
+        "Luke.16.10"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-61",
+      "query": "Что делает жизнь человека подлинно богатой?",
+      "expected": [
+        "Luke.12.21",
+        "Matt.6.20"
+      ],
+      "current": [
+        "John.1.4",
+        "Ps.57.12",
+        "Luke.12.16",
+        "Ps.38.7",
+        "Job.33.29",
+        "Prov.28.20",
+        "Luke.16.19",
+        "Ps.38.6",
+        "Jas.2.2",
+        "Jer.17.5"
+      ],
+      "consensus0": [
+        "Prov.28.20",
+        "Luke.12.16",
+        "Ps.57.12",
+        "Job.33.29",
+        "Ps.38.7",
+        "John.1.4",
+        "Ps.38.6",
+        "Jas.2.2",
+        "Prov.13.8",
+        "Luke.16.19"
+      ],
+      "consensus4": [
+        "Luke.12.16",
+        "Ps.57.12",
+        "Prov.28.20",
+        "John.1.4",
+        "Ps.38.7",
+        "Job.33.29",
+        "Ps.38.6",
+        "Jas.2.2",
+        "Luke.16.19",
+        "Prov.13.8"
+      ],
+      "chatgpt": [
+        "Luke.12.21",
+        "Matt.6.19",
+        "Matt.6.20",
+        "Matt.6.21",
+        "1Tim.6.17",
+        "1Tim.6.18",
+        "1Tim.6.19",
+        "Rev.2.9",
+        "Prov.22.1"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-71",
+      "query": "Что говорит Библия о единобожии в сравнении с исламом?",
+      "expected": [
+        "Deut.6.4",
+        "Mark.12.29"
+      ],
+      "current": [],
+      "consensus0": [],
+      "consensus4": [],
+      "chatgpt": [
+        "Deut.6.4",
+        "Mark.12.29",
+        "1Cor.8.4",
+        "1Cor.8.5",
+        "1Cor.8.6",
+        "Jas.2.19",
+        "John.17.3",
+        "1Tim.2.5"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-81",
+      "query": "Ин 3:16",
+      "expected": [
+        "John.3.16"
+      ],
+      "current": [
+        "John.3.16"
+      ],
+      "consensus0": [
+        "John.3.16"
+      ],
+      "consensus4": [
+        "John.3.16"
+      ],
+      "chatgpt": [
+        "John.3.16"
+      ],
+      "hits": {
+        "current": true,
+        "consensus0": true,
+        "consensus4": true,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 1.0,
+        "consensus0": 1.0,
+        "consensus4": 1.0,
+        "chatgpt": 1.0
+      }
+    },
+    {
+      "id": "natural-91",
+      "query": "Хочется чтобы меня все уважали",
+      "expected": [
+        "John.5.44",
+        "Gal.1.10"
+      ],
+      "current": [],
+      "consensus0": [],
+      "consensus4": [],
+      "chatgpt": [
+        "Gal.1.10",
+        "John.5.44",
+        "Luke.6.26",
+        "Matt.6.1",
+        "Prov.29.25",
+        "Col.3.23"
+      ],
+      "hits": {
+        "current": false,
+        "consensus0": false,
+        "consensus4": false,
+        "chatgpt": true
+      },
+      "recall": {
+        "current": 0.0,
+        "consensus0": 0.0,
+        "consensus4": 0.0,
+        "chatgpt": 1.0
+      }
+    }
+  ],
+  "hitCounts": {
+    "current": 2,
+    "consensus0": 2,
+    "consensus4": 2,
+    "chatgpt": 8
+  },
+  "recall": {
+    "current": 0.1875,
+    "consensus0": 0.1875,
+    "consensus4": 0.1875,
+    "chatgpt": 1.0
+  }
+}

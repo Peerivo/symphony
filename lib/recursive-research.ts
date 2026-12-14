@@ -49,10 +49,19 @@ export async function expandResearch(initial:readonly Evidence[],roots:readonly 
  const deadline=Date.now()+b.ms;
  while(queue.length&&remaining>0&&evidence.length<24){
   const left=deadline-Date.now();if(left<=0)return result("DEADLINE");
-  const node=queue.shift()!,controller=new AbortController();
-  let timer:ReturnType<typeof setTimeout>|undefined;
-  try{
-   const data=await Promise.race([resolve(node.osis,controller.signal),new Promise<never>((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error("deadline"))},left)})]);
+  const level=queue[0].level,batch:Node[]=[];
+  while(batch.length<2&&queue[0]?.level===level)batch.push(queue.shift()!);
+  const completed=await Promise.all(batch.map(async node=>{
+   const controller=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;
+   try{
+    const data=await Promise.race([resolve(node.osis,controller.signal),new Promise<never>((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error("deadline"))},left)})]);
+    return {node,data,status:"FOUND" as const};
+   }catch{return {node,data:null,status:controller.signal.aborted?"TIMEOUT" as const:"UNAVAILABLE" as const}}
+   finally{if(timer)clearTimeout(timer)}
+  }));
+  // Process in scheduling order, not network completion order.
+  for(const {node,data,status} of completed){
+   if(!data){steps.push({...node,status,added:0});continue;}
    let added=0;
    for(const e of data.evidence){
     if(e.kind==="SCRIPTURE"&&e.osis!==node.osis){contextPool.push(e);continue;}
@@ -61,8 +70,8 @@ export async function expandResearch(initial:readonly Evidence[],roots:readonly 
    steps.push({...node,status:data.evidence.length||data.links.length?"FOUND":"EMPTY",added,provider:data.provider});
    const links=[...data.links,...data.evidence.filter(e=>ids.has(e.id)).flatMap(citedReferences)];
    let branches=0;for(const d of links){if(branches>=b.fanout)break;if(schedule({...d,parent:node.osis,level:node.level+1}))branches++;}
-  }catch{steps.push({...node,status:controller.signal.aborted?"TIMEOUT":"UNAVAILABLE",added:0});if(controller.signal.aborted)return result("DEADLINE")}
-  finally{if(timer)clearTimeout(timer)}
+  }
+  if(completed.some(x=>x.status==="TIMEOUT"))return result("DEADLINE");
  }
  return result(queue.length?"EVIDENCE_LIMIT":omitted>0?"NODE_LIMIT":"EXHAUSTED");
 }

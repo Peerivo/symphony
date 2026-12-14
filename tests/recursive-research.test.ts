@@ -71,3 +71,14 @@ test("reserve a second-hop budget and do not let neighbors displace discoveries"
  assert.ok(result.evidence.some(x=>x.osis==="Eph.4.32"));
  assert.ok(result.trace.steps.length<=8);
 });
+
+test("independent roots execute concurrently but trace stays deterministic",async()=>{
+ let active=0,peak=0;
+ const roots=["Matt.5.44","Rom.12.19"];
+ const result=await expandResearch([],roots,"standard",async(r)=>{
+  active++;peak=Math.max(peak,active);
+  await new Promise(resolve=>setTimeout(resolve,r===roots[0]?20:5));active--;
+  return {evidence:[verse(r)],links:[]};
+ });
+ assert.equal(peak,2);assert.deepEqual(result.trace.steps.map(x=>x.osis),roots);
+});
