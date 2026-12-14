@@ -31,7 +31,9 @@ const report={edition:prefix,sourceSha256:provenance.files["synodal.json"],manif
 if(process.argv.length===2){console.log(JSON.stringify({...report,mode:"DRY_RUN"}));}
 else if(process.argv.length===3&&process.argv[2]==="--apply-test"){
  await applyTest();
-}else throw Error("usage: node scripts/prepare-synodal-db.mjs [--apply-test]");
+}else if(process.argv.length===3&&process.argv[2]==="--apply-edition-test"){
+ await applyEditionTest();
+}else throw Error("usage: node scripts/prepare-synodal-db.mjs [--apply-test|--apply-edition-test]");
 
 async function applyTest(){
  const url=new URL(process.env.TEST_DATABASE_URL||"");
@@ -64,4 +66,77 @@ async function applyTest(){
   },{isolationLevel:"Serializable",maxWait:2000,timeout:60000});
   console.log(JSON.stringify({...report,mode:"TEST_ONLY",readback:"VERIFIED",published:0,elapsedMs:Date.now()-start}));
  }finally{await db.$disconnect();}
+}
+
+async function applyEditionTest(){
+ const url=new URL(process.env.TEST_DATABASE_URL||"");
+ if(!["postgres:","postgresql:"].includes(url.protocol)||url.hostname!=="127.0.0.1"||url.pathname!=="/symphony_test")throw Error("explicit loopback symphony_test database required");
+ process.env.DATABASE_URL=url.href;process.env.DIRECT_URL=url.href;
+ const {PrismaClient,Prisma}=await import("@prisma/client");
+ const {concepts}=await import("../lib/scripture-concepts.ts");
+ const registry=JSON.parse(readFileSync(new URL("../fixtures/sources/azbyka-discovery-20261214.json",import.meta.url),"utf8"));
+ const db=new PrismaClient({datasources:{db:{url:url.href}}});
+ const id=key=>"syn_"+sha(key).slice(0,40);
+ const insert=async(model,rows)=>{for(let i=0;i<rows.length;i+=500){const batch=rows.slice(i,i+500);if((await model.createMany({data:batch})).count!==batch.length)throw Error("short insert");}};
+ const start=Date.now();
+ try{
+  const result=await db.$transaction(async tx=>{
+   const [target]=await tx.$queryRaw`SELECT current_database() AS database`;
+   if(target.database!=="symphony_test")throw Error("wrong test database");
+   const legacy=await tx.verse.findMany({include:{passage:true},orderBy:{osis:"asc"}});
+   const [existing]=await tx.$queryRaw`SELECT count(*)::int AS n FROM "EditionVerseAddress"`;
+   if(legacy.length!==35||existing.n!==35||await tx.corpus.count()!==1)throw Error("requires migrated 35-verse legacy test fixture, no overwrite");
+   const src=await tx.source.create({data:{...manifest.source,fetchedAt:new Date(manifest.source.fetchedAt)}});
+   const cor=await tx.corpus.create({data:{slug:manifest.corpus.slug,name:manifest.corpus.name,kind:"SCRIPTURE",language:"ru",sourceId:src.id}});
+   await insert(tx.work,manifest.works.map(w=>({id:id(w.key),importKey:w.key,corpusId:cor.id,sourceId:src.id,title:w.title,language:w.language,edition:w.edition})));
+   const pRows=manifest.works.flatMap(w=>w.passages.map(p=>({id:id(p.key),workId:id(w.key),importKey:p.key,parentId:p.parentKey?id(p.parentKey):null,sourceId:src.id,ordinal:p.ordinal,kind:p.kind,text:p.text,locator:p.locator,language:p.language,reviewStatus:"DRAFT"})));
+   await insert(tx.passage,pRows.filter(p=>p.kind==="CHAPTER"));
+   await insert(tx.passage,pRows.filter(p=>p.kind==="VERSE"));
+   await tx.$executeRaw`INSERT INTO "ScriptureEdition" ("id","title","sourceId","revision") VALUES (${prefix},${edition},${src.id},${revision})`;
+   const addresses=passages.filter(p=>p.verse).map(p=>({osis:p.verse.osis,passageId:id(p.key)}));
+   for(let i=0;i<addresses.length;i+=500){
+    const values=addresses.slice(i,i+500).map(a=>Prisma.sql`(${prefix},${a.osis},${a.passageId})`);
+    await tx.$executeRaw`INSERT INTO "EditionVerseAddress" ("editionId","osis","passageId") VALUES ${Prisma.join(values)}`;
+   }
+
+   const expected=new Map(passages.filter(p=>p.verse).map(p=>[p.verse.osis,p.text]));
+   const readback=await tx.$queryRaw`SELECT a.osis,p.text,p."reviewStatus",ch.locator AS chapter FROM "EditionVerseAddress" a JOIN "Passage" p ON p.id=a."passageId" JOIN "Passage" ch ON ch.id=p."parentId" AND ch."workId"=p."workId" WHERE a."editionId"=${prefix}`;
+   if(readback.length!==count.verses||readback.some(v=>v.text!==expected.get(v.osis)||v.reviewStatus!=="DRAFT"||v.chapter!==v.osis.split(".").slice(0,2).join(".")))throw Error("edition readback mismatch");
+   if(JSON.stringify(legacy)!==JSON.stringify(await tx.verse.findMany({include:{passage:true},orderBy:{osis:"asc"}})))throw Error("legacy modified");
+   const [overlap]=await tx.$queryRaw`SELECT count(*)::int AS n FROM "Verse" v JOIN "EditionVerseAddress" a ON a.osis=v.osis AND a."editionId"=${prefix}`;
+   if(overlap.n!==35)throw Error("legacy edition coexistence mismatch");
+   const [difference]=await tx.$queryRaw`SELECT count(*)::int AS n FROM "Verse" v JOIN "Passage" p ON p.id=v."passageId" JOIN "EditionVerseAddress" a ON a.osis=v.osis AND a."editionId"=${prefix} JOIN "Passage" np ON np.id=a."passageId" WHERE p.text<>np.text`;
+   const counts=await seedKnowledgeRegistry(tx,Prisma,concepts,registry,expected);
+   const audit=await tx.submission.create({data:{title:"Edition-aware corpus and concept registry test",sourceId:src.id,sourceUrl:src.canonicalUrl,notes:JSON.stringify({...report,counts,mode:"TEST_ONLY",legacyPreserved:35})}});
+   await tx.ingestionRun.create({data:{sourceId:src.id,submissionId:audit.id,stage:"EXTRACTION",status:"SUCCEEDED",parserVersion:src.parserVersion,rawChecksum:src.checksum,startedAt:new Date(start),finishedAt:new Date()}});
+   return {...counts,legacyPreserved:35,overlappingAddresses:overlap.n,differingTextsPreserved:difference.n};
+  },{isolationLevel:"Serializable",maxWait:2000,timeout:65000});
+  console.log(JSON.stringify({...report,mode:"EDITION_TEST_ONLY",readback:"VERIFIED",published:0,...result,elapsedMs:Date.now()-start}));
+ }finally{await db.$disconnect();}
+}
+
+async function seedKnowledgeRegistry(tx,Prisma,concepts,registry,expected){
+ let aliases=0,conceptLinks=0,relations=0,sourceLinks=0;
+ for(const c of concepts)await tx.$executeRaw`INSERT INTO "KnowledgeConcept" ("id","label","origin") VALUES (${c.id},${c.label},'curated concept graph v1; navigation hypothesis')`;
+ for(const c of concepts){
+  for(const phrase of new Set(c.terms??c.aliases??c.phrases??[])){
+   await tx.$executeRaw`INSERT INTO "KnowledgeConceptAlias" ("conceptId","phrase") VALUES (${c.id},${phrase})`;aliases++;
+  }
+  for(const osis of new Set(c.refs)){
+   if(!expected.has(osis))throw Error("invalid concept address");
+   await tx.$executeRaw`INSERT INTO "KnowledgeConceptAddress" ("conceptId","editionId","osis") VALUES (${c.id},${prefix},${osis})`;conceptLinks++;
+  }
+  for(const to of new Set(c.related)){
+   await tx.$executeRaw`INSERT INTO "KnowledgeConceptRelation" ("fromId","toId") VALUES (${c.id},${to})`;relations++;
+  }
+ }
+ for(const d of registry.documents.filter(d=>d.saintCorpusEligible===true)){
+  const u=new URL(d.url);if(u.origin!=="https://azbyka.ru"||u.username||u.password||u.hash)throw Error("invalid source URL");
+  const source=await tx.source.create({data:{name:d.title,kind:d.kind,canonicalUrl:d.url,rightsStatus:"LINK_ONLY",rightsEvidence:"Page and references observed; text reuse rights not established; link only",fetchedAt:new Date(registry.observedDate+"T00:00:00Z")}});
+  for(const osis of new Set(d.references)){
+   if(!expected.has(osis))throw Error("invalid external reference");
+   await tx.$executeRaw`INSERT INTO "ExternalSourceReference" ("sourceId","editionId","osis","locator","verifiedAt") VALUES (${source.id},${prefix},${osis},${osis},${new Date(registry.observedDate+"T00:00:00Z")})`;sourceLinks++;
+  }
+ }
+ return {concepts:concepts.length,aliases,conceptLinks,relations,sourceDocuments:registry.documents.filter(d=>d.saintCorpusEligible===true).length,sourceLinks};
 }

@@ -139,3 +139,6 @@ E5-base: полный отчёт в experiments/results/e5-base-benchmark-result
 
 ### Многоуровневое исследование и PostgreSQL
 [ADR-0003](docs/ADR-0003-RECURSIVE-KNOWLEDGE.md): bounded standard/deep в API и skill, 292/292 тестов и полный тестовый импорт. Рабочая БД и переключение требуют проверки и разрешения.
+
+### Consensus search and edition registry
+See [ADR-0004](docs/ADR-0004-CONSENSUS-EDITION-REGISTRY.md) for experimental consensus, preserved legacy DB migration, saint-only corpus policy and benchmark limitations.

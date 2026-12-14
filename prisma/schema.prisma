@@ -178,6 +178,8 @@ model Source {
   fragments      SourceFragment[]
   submissions    Submission[]
   ingestionRuns  IngestionRun[]
+  scriptureEditions ScriptureEdition[]
+  externalReferences ExternalSourceReference[]
 }
 
 model Corpus {
@@ -235,6 +237,7 @@ model Passage {
   questionLinks   QuestionPassage[]
   claimLinks      ClaimPassage[]
   viewSignals     PassagePopularitySignal[]
+  editionAddresses EditionVerseAddress[]
 
   @@index([workId, ordinal])
   @@index([kind])
@@ -520,4 +523,71 @@ model IntakeBudget {
   key String @id
   bucket DateTime
   count Int @default(1)
+}
+
+// Additive edition-aware address registry. Legacy Verse identities remain unchanged.
+model ScriptureEdition {
+  id String @id
+  title String
+  sourceId String?
+  source Source? @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  revision String
+  reviewStatus ReviewStatus @default(DRAFT)
+  addresses EditionVerseAddress[]
+}
+model EditionVerseAddress {
+  editionId String
+  osis String
+  passageId String
+  edition ScriptureEdition @relation(fields: [editionId], references: [id], onDelete: Restrict)
+  passage Passage @relation(fields: [passageId], references: [id], onDelete: Restrict)
+  concepts KnowledgeConceptAddress[]
+  externalReferences ExternalSourceReference[]
+  @@id([editionId, osis])
+  @@unique([editionId, passageId])
+  @@index([osis])
+}
+model KnowledgeConcept {
+  id String @id
+  label String
+  origin String
+  reviewStatus ReviewStatus @default(DRAFT)
+  aliases KnowledgeConceptAlias[]
+  addresses KnowledgeConceptAddress[]
+  outgoing KnowledgeConceptRelation[] @relation("ConceptFrom")
+  incoming KnowledgeConceptRelation[] @relation("ConceptTo")
+}
+model KnowledgeConceptAlias {
+  conceptId String
+  phrase String
+  concept KnowledgeConcept @relation(fields: [conceptId], references: [id], onDelete: Restrict)
+  @@id([conceptId, phrase])
+}
+model KnowledgeConceptAddress {
+  conceptId String
+  editionId String
+  osis String
+  concept KnowledgeConcept @relation(fields: [conceptId], references: [id], onDelete: Restrict)
+  address EditionVerseAddress @relation(fields: [editionId, osis], references: [editionId, osis], onDelete: Restrict)
+  @@id([conceptId, editionId, osis])
+  @@index([editionId, osis])
+}
+model KnowledgeConceptRelation {
+  fromId String
+  toId String
+  from KnowledgeConcept @relation("ConceptFrom", fields: [fromId], references: [id], onDelete: Restrict)
+  to KnowledgeConcept @relation("ConceptTo", fields: [toId], references: [id], onDelete: Restrict)
+  @@id([fromId, toId])
+}
+model ExternalSourceReference {
+  sourceId String
+  editionId String
+  osis String
+  locator String
+  verifiedAt DateTime
+  reviewStatus ReviewStatus @default(DRAFT)
+  source Source @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  address EditionVerseAddress @relation(fields: [editionId, osis], references: [editionId, osis], onDelete: Restrict)
+  @@id([sourceId, editionId, osis, locator])
+  @@index([editionId, osis])
 }

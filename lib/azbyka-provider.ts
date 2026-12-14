@@ -1,3 +1,4 @@
+import {isReviewedSaintWork} from "./azbyka-discovery";
 import robotsParser from "robots-parser";
 import {parseAzbyka,type Author,type Permission} from "./azbyka-parser";
 import {externalCommentaryForVerse} from "./external-commentary";
@@ -62,7 +63,14 @@ let runtime:AzbykaProvider|undefined;
 export function configuredAzbyka(budget:()=>Promise<void>):AzbykaProvider{
  if(!runtime){
   const mode=process.env.AZBYKA_MODE??"metadata";
-  runtime=createAzbykaProvider({mode:mode==="metadata"||mode==="permitted"?mode:"link-only",permissions:permissionsFile.version===1?permissionsFile.permissions:[],budget});
+  const provider=createAzbykaProvider({mode:mode==="metadata"||mode==="permitted"?mode:"link-only",permissions:permissionsFile.version===1?permissionsFile.permissions:[],budget});
+  runtime=async osis=>{
+   const result=await provider(osis);if(!result)return null;
+   const authors=result.authors.filter(a=>isReviewedSaintWork(a.workUrl));
+   const urls=new Set(authors.map(a=>a.url));
+   const evidence=result.evidence.filter(e=>urls.has(e.url));
+   return {...result,authors,evidence,status:result.status==="TEXT_PERMITTED"&&!evidence.length?"METADATA":result.status};
+  };
  }
  return runtime;
 }

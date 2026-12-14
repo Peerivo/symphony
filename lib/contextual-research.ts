@@ -1,3 +1,6 @@
+import {azbykaDiscoveryLinks,azbykaSiteSearch} from "./azbyka-discovery";
+import {consensusSearch} from "./consensus-search";
+import type {ResearchOptions} from "./research-options";
 import {expandResearch} from "./recursive-research";
 import {recursiveResolver} from "./recursive-knowledge";
 import {retrieveScripture} from "./concept-retrieval";
@@ -7,7 +10,7 @@ import {searchCorpus} from "./search";
 import {compileResearchContext,type ResearchContext} from "./research-context";
 import {withAzbyka,type ResearchDepth} from "./federated-research";
 import type {AzbykaProvider} from "./azbyka-provider";
-export async function contextualResearch(query:string,context:ResearchContext,depth:ResearchDepth,provider:AzbykaProvider,local:typeof searchCorpus=searchCorpus,useIndex=local===searchCorpus){
+export async function contextualResearch(query:string,context:ResearchContext,depth:ResearchDepth,provider:AzbykaProvider,local:typeof searchCorpus=searchCorpus,useIndex=local===searchCorpus,options:ResearchOptions={}){
  const plan=compileResearchContext(query,context);
  const base=await research(query,local)??(plan.usedHistory?await research(plan.references[0],local):null);
  if(!base)return null;
@@ -15,9 +18,11 @@ export async function contextualResearch(query:string,context:ResearchContext,de
  const lexical=base.evidence.flatMap(e=>e.osis?[e.osis]:[]);
  let indexStatus:"AVAILABLE"|"UNAVAILABLE"|"NOT_REQUESTED"=useIndex?"AVAILABLE":"NOT_REQUESTED";
  let retrieval;
- try{retrieval=retrieveScripture(query,context,lexical,12,{useIndex});}
+ try{retrieval=retrieveScripture(query,context,lexical,12,{useIndex,searchExpansion:options.searchExpansion});}
  catch{indexStatus="UNAVAILABLE";retrieval=retrieveScripture(query,context,lexical,12,{useIndex:false});}
- const {matches:concepts,references:ranked}=retrieval;
+ const {matches:concepts}=retrieval;
+ const consensus=options.consensusRounds!==undefined&&useIndex&&indexStatus==="AVAILABLE"?consensusSearch(query,options.consensusRounds,retrieval):undefined;
+ const ranked=consensus?.references??retrieval.references;
  const evidence:Evidence[]=[];
  let remaining=16000;
  const add=(e:Evidence)=>{
@@ -50,5 +55,5 @@ export async function contextualResearch(query:string,context:ResearchContext,de
  const bounded=selected.filter(e=>!e.supportingFragmentId||selected.some(x=>x.id===e.supportingFragmentId));
  const pack=await withAzbyka({...base,evidence:bounded,indexStatus},query,depth,provider,ranked,depth==="compact"?24:16);
  const expanded=await expandResearch(pack.evidence,ranked,depth,recursiveResolver(useIndex&&indexStatus==="AVAILABLE",local===searchCorpus));
- return {...pack,evidence:expanded.evidence,evidenceStatus:expanded.evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",recursive:expanded.trace,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
+ return {...pack,evidence:expanded.evidence,evidenceStatus:expanded.evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",recursive:expanded.trace,consensus,azbykaDiscovery:azbykaDiscoveryLinks([...ranked,...expanded.evidence.flatMap(e=>e.osis?[e.osis]:[])]),azbykaSiteSearch,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
 }
