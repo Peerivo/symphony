@@ -26,6 +26,9 @@ class BenchmarkTests(unittest.TestCase):
         for case in cases:
             self.assertEqual(bench.hybrid_rank(case, []), case["baseline"])
 
+    def test_bge_uses_fixed_safe_revision(self):
+        self.assertEqual(bench.SAFE_REVISIONS["bge-m3"], "9a0624b896d81da7492a910ffa53731274b6cf3d")
+
     def test_metrics_and_exact_reference(self):
         rows = [{"expected": ["a"]}, {"expected": ["c"]}, {"expected": ["z"]}]
         m = bench.metrics(rows, [["a"], ["x", "c"], ["x"]])

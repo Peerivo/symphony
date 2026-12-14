@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+  "benchmarkSha256": "24a00e48ee8afc96863543b1c8ffc7477ca125910b73eae9fd1aa311cb0cb84c",
+  "baseline": {
+    "development": {
+      "count": 30,
+      "hitAt1": 30,
+      "hitAt5": 30,
+      "hitAt10": 30,
+      "mrrAt10": 1
+    },
+    "challenge": {
+      "count": 20,
+      "hitAt1": 8,
+      "hitAt5": 8,
+      "hitAt10": 8,
+      "mrrAt10": 0.4
+    }
+  },
+  "models": {},
+  "failures": {
+    "bge-m3": "OSError: BAAI/bge-m3 does not appear to have a file named model.safetensors or model.safetensors.index.json and thus cannot be loaded with `safetensors`. Please make sure that the model has been saved with `safe_serialization=True` or do not set `use_safetensors=True`."
+  },
+  "status": "PARTIAL"
+}

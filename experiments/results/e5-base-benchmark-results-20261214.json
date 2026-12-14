@@ -1,0 +1,1608 @@
+{
+  "version": 1,
+  "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+  "benchmarkSha256": "24a00e48ee8afc96863543b1c8ffc7477ca125910b73eae9fd1aa311cb0cb84c",
+  "baseline": {
+    "development": {
+      "count": 30,
+      "hitAt1": 30,
+      "hitAt5": 30,
+      "hitAt10": 30,
+      "mrrAt10": 1
+    },
+    "challenge": {
+      "count": 20,
+      "hitAt1": 8,
+      "hitAt5": 8,
+      "hitAt10": 8,
+      "mrrAt10": 0.4
+    }
+  },
+  "models": {
+    "e5-base": {
+      "model": "e5-base",
+      "manifest": {
+        "version": 1,
+        "modelId": "intfloat/multilingual-e5-base",
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a:076faaef95aff708011fe657",
+        "dimensions": 768,
+        "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+        "count": 31169,
+        "vectorsSha256": "e06c8e90a25e2fd9610a3f57c750277fff4cad7d3fefe35714bcf3a7736a0066"
+      },
+      "settings": {
+        "hfRevision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+        "passagePrefix": "passage: ",
+        "queryPrefix": "query: ",
+        "maxSeqLength": 512,
+        "normalization": "l2",
+        "dtype": "float32",
+        "sentenceTransformers": "5.1.2",
+        "transformers": "4.57.1",
+        "torch": "2.14.1+cu130"
+      },
+      "device": "cuda:0",
+      "seconds": {
+        "load": 15.660461275000046,
+        "corpus": 80.83010780299998,
+        "queryBatch": 0.06851490100001456,
+        "searchBatch": 0.36155859800004464
+      },
+      "dense": {
+        "development": {
+          "count": 30,
+          "hitAt1": 4,
+          "hitAt5": 6,
+          "hitAt10": 7,
+          "mrrAt10": 0.1525
+        },
+        "challenge": {
+          "count": 20,
+          "hitAt1": 5,
+          "hitAt5": 8,
+          "hitAt10": 8,
+          "mrrAt10": 0.3125
+        }
+      },
+      "hybrid": {
+        "development": {
+          "count": 30,
+          "hitAt1": 30,
+          "hitAt5": 30,
+          "hitAt10": 30,
+          "mrrAt10": 1
+        },
+        "challenge": {
+          "count": 20,
+          "hitAt1": 10,
+          "hitAt5": 11,
+          "hitAt10": 11,
+          "mrrAt10": 0.51
+        }
+      },
+      "rows": [
+        {
+          "id": "concept-queries-v1:0",
+          "dense": [
+            "1Tim.4.15",
+            "Ps.66.6",
+            "Ps.66.4",
+            "1Cor.4.7",
+            "John.7.4",
+            "1Pet.3.8",
+            "Ps.33.13",
+            "2Cor.5.9",
+            "Prov.20.6",
+            "Rom.9.18",
+            "1Cor.14.31",
+            "2Cor.3.1"
+          ],
+          "hybrid": [
+            "Luke.6.26",
+            "Deut.4.29",
+            "1Chr.14.8",
+            "1Sam.27.1",
+            "1Tim.4.15",
+            "John.5.44",
+            "Ps.66.6",
+            "Gal.1.10",
+            "Ps.66.4",
+            "Matt.6.1",
+            "1Cor.4.7",
+            "John.7.4"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:1",
+          "dense": [
+            "Eph.6.7",
+            "Phil.1.16",
+            "Lam.3.35",
+            "Matt.6.5",
+            "Eccl.2.26",
+            "1Tim.6.5",
+            "Acts.2.47",
+            "1Chr.16.29",
+            "Heb.9.3",
+            "1Cor.14.19",
+            "Rom.14.22",
+            "Prov.18.1"
+          ],
+          "hybrid": [
+            "Matt.23.27",
+            "1Cor.16.20",
+            "2Cor.13.12",
+            "Rom.16.16",
+            "Matt.6.5",
+            "Acts.9.13",
+            "Prov.22.29",
+            "Prov.18.12",
+            "Ezek.14.1",
+            "Col.3.9",
+            "Rom.12.17",
+            "Eph.6.7"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:2",
+          "dense": [
+            "Eccl.2.21",
+            "1Cor.4.7",
+            "1Cor.3.3",
+            "Rom.2.21",
+            "Song.5.9",
+            "Prov.25.7",
+            "1Cor.3.18",
+            "Luke.12.57",
+            "Eccl.7.16",
+            "Rom.3.8",
+            "Rom.11.18",
+            "1Tim.6.5"
+          ],
+          "hybrid": [
+            "Luke.18.14",
+            "Eccl.1.15",
+            "Prov.12.9",
+            "Num.16.3",
+            "1Sam.1.8",
+            "2Sam.14.14",
+            "2Sam.14.13",
+            "Mal.3.15",
+            "Heb.11.16",
+            "Matt.18.9",
+            "2Chr.25.19",
+            "Eccl.2.21"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:3",
+          "dense": [
+            "Exod.21.23",
+            "2Sam.23.27",
+            "Neh.10.20",
+            "Matt.6.12",
+            "Deut.3.15",
+            "Deut.1.12",
+            "Ps.35.12",
+            "2Sam.23.35",
+            "Ps.63.3",
+            "Neh.10.7",
+            "Rev.3.19",
+            "Num.7.22"
+          ],
+          "hybrid": [
+            "Rom.12.19",
+            "1Sam.14.1",
+            "Deut.19.21",
+            "2Kgs.4.38",
+            "Exod.12.4",
+            "Exod.21.23",
+            "Rom.12.21",
+            "2Sam.23.27",
+            "Matt.5.44",
+            "Neh.10.20",
+            "1Pet.3.9",
+            "Matt.6.12"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:4",
+          "dense": [
+            "John.8.44",
+            "Eph.4.22",
+            "Prov.15.5",
+            "Prov.25.10",
+            "1Cor.6.7",
+            "Ps.108.14",
+            "Ps.74.6",
+            "2Sam.14.7",
+            "Prov.20.9",
+            "Jer.25.5",
+            "Job.21.4",
+            "Ezek.14.3"
+          ],
+          "hybrid": [
+            "Eph.4.32",
+            "John.8.44",
+            "Matt.18.22",
+            "Eph.4.22",
+            "Col.3.13",
+            "Prov.15.5",
+            "Prov.25.10",
+            "1Cor.6.7",
+            "Ps.108.14",
+            "Ps.74.6",
+            "2Sam.14.7",
+            "Prov.20.9"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:5",
+          "dense": [
+            "Amos.6.13",
+            "Acts.5.4",
+            "Esth.4.14",
+            "Rom.14.22",
+            "John.8.22",
+            "Gal.4.30",
+            "Jonah.4.10",
+            "Job.27.8",
+            "Isa.58.9",
+            "Isa.40.27",
+            "Ezek.26.15",
+            "Isa.50.1"
+          ],
+          "hybrid": [
+            "Jas.1.19",
+            "Gal.4.30",
+            "Rom.10.11",
+            "John.19.37",
+            "Rom.4.3",
+            "John.19.28",
+            "1Tim.5.18",
+            "Rom.10.8",
+            "Jas.4.5",
+            "John.12.22",
+            "Rom.9.17",
+            "Ezek.47.23"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:6",
+          "dense": [
+            "Job.34.29",
+            "Job.40.19",
+            "Job.19.28",
+            "Job.21.4",
+            "Prov.24.29",
+            "Prov.26.12",
+            "Job.41.1",
+            "John.9.21",
+            "Job.25.3",
+            "Job.33.13",
+            "Job.37.20",
+            "Hab.2.6"
+          ],
+          "hybrid": [
+            "Jas.3.5",
+            "Gen.24.30",
+            "Josh.5.13",
+            "Job.34.29",
+            "Eph.4.29",
+            "Job.40.19",
+            "Matt.12.36",
+            "Job.19.28",
+            "Prov.18.21",
+            "Job.21.4",
+            "Prov.24.29",
+            "Prov.26.12"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:7",
+          "dense": [
+            "Job.9.25",
+            "Ps.18.13",
+            "Neh.10.20",
+            "1Cor.5.12",
+            "1Cor.4.3",
+            "2Cor.12.5",
+            "Ps.131.4",
+            "2Sam.23.28",
+            "2Sam.23.27",
+            "Ps.118.158",
+            "Job.32.21",
+            "Ps.100.5"
+          ],
+          "hybrid": [
+            "Matt.7.3",
+            "Job.4.18",
+            "Job.9.25",
+            "Matt.7.1",
+            "Ps.18.13",
+            "Rom.2.1",
+            "Neh.10.20",
+            "1Cor.5.12",
+            "1Cor.4.3",
+            "2Cor.12.5",
+            "Ps.131.4",
+            "2Sam.23.28"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:8",
+          "dense": [
+            "Prov.4.14",
+            "Prov.24.34",
+            "Prov.23.10",
+            "Ps.48.6",
+            "Prov.25.7",
+            "Ps.128.8",
+            "Prov.20.24",
+            "Luke.16.12",
+            "Ps.74.6",
+            "1Cor.6.7",
+            "1Cor.7.18",
+            "John.12.5"
+          ],
+          "hybrid": [
+            "Matt.25.40",
+            "Prov.4.14",
+            "Luke.10.33",
+            "Prov.24.34",
+            "Prov.19.17",
+            "Prov.23.10",
+            "Jas.2.16",
+            "Ps.48.6",
+            "Prov.25.7",
+            "Ps.128.8",
+            "Prov.20.24",
+            "Luke.16.12"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:9",
+          "dense": [
+            "Rom.4.4",
+            "Mark.8.37",
+            "John.12.5",
+            "Job.34.33",
+            "Deut.15.10",
+            "Prov.20.22",
+            "Luke.6.45",
+            "Eph.4.28",
+            "Exod.21.23",
+            "Isa.55.2",
+            "Ps.61.11",
+            "Acts.5.4"
+          ],
+          "hybrid": [
+            "2Cor.9.7",
+            "Deut.15.10",
+            "Rom.4.4",
+            "Acts.20.35",
+            "Mark.8.37",
+            "Luke.21.4",
+            "John.12.5",
+            "Prov.11.25",
+            "Job.34.33",
+            "Prov.20.22",
+            "Luke.6.45",
+            "Eph.4.28"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:10",
+          "dense": [
+            "Prov.27.24",
+            "Prov.13.11",
+            "Isa.10.3",
+            "Rom.11.12",
+            "Amos.6.13",
+            "Nah.2.9",
+            "Job.36.19",
+            "Ps.48.17",
+            "Eccl.5.9",
+            "Rev.3.17",
+            "Eccl.5.10",
+            "Prov.6.11"
+          ],
+          "hybrid": [
+            "1Tim.6.10",
+            "Prov.27.24",
+            "Matt.6.24",
+            "Prov.13.11",
+            "Luke.12.15",
+            "Isa.10.3",
+            "Matt.19.24",
+            "Rom.11.12",
+            "Amos.6.13",
+            "Nah.2.9",
+            "Job.36.19",
+            "Ps.48.17"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:11",
+          "dense": [
+            "Ps.37.7",
+            "Ps.70.1",
+            "Neh.10.20",
+            "2Tim.1.12",
+            "Ps.76.6",
+            "Isa.47.7",
+            "Prov.8.21",
+            "Rom.9.2",
+            "Ps.118.147",
+            "Eccl.8.9",
+            "Dan.10.14",
+            "Isa.21.4"
+          ],
+          "hybrid": [
+            "Matt.6.34",
+            "Lev.15.32",
+            "Jas.4.14",
+            "Ps.37.7",
+            "Phil.4.6",
+            "Ps.70.1",
+            "1Pet.5.7",
+            "Neh.10.20",
+            "2Tim.1.12",
+            "Ps.76.6",
+            "Isa.47.7",
+            "Prov.8.21"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:12",
+          "dense": [
+            "Prov.24.33",
+            "Job.30.2",
+            "Col.2.21",
+            "Job.10.20",
+            "Ruth.1.13",
+            "Job.39.34",
+            "Ezek.21.7",
+            "Job.13.19",
+            "1Cor.16.18",
+            "Ps.57.1",
+            "Isa.34.16",
+            "Ps.132.1"
+          ],
+          "hybrid": [
+            "Rom.12.12",
+            "Prov.24.33",
+            "Rom.5.3",
+            "Job.30.2",
+            "Jas.1.3",
+            "Col.2.21",
+            "Heb.10.36",
+            "Job.10.20",
+            "Ruth.1.13",
+            "Job.39.34",
+            "Ezek.21.7",
+            "Job.13.19"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:13",
+          "dense": [
+            "Acts.15.29",
+            "1John.5.21",
+            "2Cor.11.29",
+            "Isa.1.5",
+            "Matt.18.7",
+            "Ps.74.6",
+            "Col.2.21",
+            "Ps.54.9",
+            "Prov.25.8",
+            "Ps.9.22",
+            "Eccl.7.16",
+            "Ezra.4.22"
+          ],
+          "hybrid": [
+            "1Cor.10.13",
+            "2Kgs.10.4",
+            "Job.41.2",
+            "Ezek.14.3",
+            "Ezek.14.4",
+            "Ezek.14.7",
+            "Acts.15.29",
+            "Jas.1.14",
+            "1John.5.21",
+            "Matt.26.41",
+            "2Cor.11.29",
+            "Isa.1.5"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:14",
+          "dense": [
+            "Eph.4.23",
+            "Rom.3.6",
+            "Jer.13.23",
+            "Matt.6.25",
+            "Rom.3.8",
+            "Eccl.1.10",
+            "Jer.16.20",
+            "Job.6.26",
+            "1Cor.3.3",
+            "Rom.14.22",
+            "Rom.6.1",
+            "Jas.2.4"
+          ],
+          "hybrid": [
+            "Rom.12.2",
+            "Luke.1.17",
+            "Eph.4.23",
+            "Phil.4.8",
+            "Rom.3.6",
+            "Jer.13.23",
+            "Luke.6.45",
+            "Matt.6.25",
+            "Rom.3.8",
+            "Eccl.1.10",
+            "Jer.16.20",
+            "Job.6.26"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:15",
+          "dense": [
+            "Job.34.6",
+            "Job.13.7",
+            "Rom.3.8",
+            "Rom.3.4",
+            "Job.22.2",
+            "Rom.6.1",
+            "Rom.6.15",
+            "Prov.24.28",
+            "Jer.18.20",
+            "Luke.24.26",
+            "Isa.57.4",
+            "Job.34.17"
+          ],
+          "hybrid": [
+            "Eph.4.25",
+            "Job.34.6",
+            "Col.3.9",
+            "Job.13.7",
+            "Prov.12.22",
+            "Rom.3.8",
+            "Rom.3.4",
+            "Job.22.2",
+            "Rom.6.1",
+            "Rom.6.15",
+            "Prov.24.28",
+            "Jer.18.20"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:16",
+          "dense": [
+            "1Cor.3.3",
+            "1Cor.6.7",
+            "Mark.2.9",
+            "Prov.17.14",
+            "1Pet.2.20",
+            "Rom.3.6",
+            "2Kgs.14.10",
+            "Matt.9.5",
+            "Luke.5.23",
+            "Amos.3.3",
+            "1Tim.6.5",
+            "Prov.25.8"
+          ],
+          "hybrid": [
+            "Matt.5.23",
+            "Dan.8.3",
+            "1Cor.3.3",
+            "Matt.5.24",
+            "1Cor.6.7",
+            "Rom.12.18",
+            "Mark.2.9",
+            "Matt.5.9",
+            "Prov.17.14",
+            "1Pet.2.20",
+            "Rom.3.6",
+            "2Kgs.14.10"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:17",
+          "dense": [
+            "Rom.13.3",
+            "1Cor.9.12",
+            "Gen.4.7",
+            "John.7.4",
+            "1Tim.5.22",
+            "Rom.10.15",
+            "Rom.13.4",
+            "Isa.8.20",
+            "Rom.3.8",
+            "Ps.74.6",
+            "Eccl.2.21",
+            "1Cor.7.21"
+          ],
+          "hybrid": [
+            "Col.3.23",
+            "Mark.5.3",
+            "Exod.34.3",
+            "Gal.3.15",
+            "Deut.34.6",
+            "Rom.13.3",
+            "2Thess.3.10",
+            "1Cor.9.12",
+            "Prov.6.6",
+            "Gen.4.7",
+            "John.7.4",
+            "1Tim.5.22"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:18",
+          "dense": [
+            "Heb.12.9",
+            "Job.8.8",
+            "Gen.43.27",
+            "Jer.3.4",
+            "1Tim.5.1",
+            "Deut.32.7",
+            "1Sam.10.12",
+            "Zech.1.4",
+            "1Cor.11.22",
+            "Zech.1.5",
+            "Ezek.44.25",
+            "2Kgs.4.13"
+          ],
+          "hybrid": [
+            "Exod.20.12",
+            "Heb.12.9",
+            "Eph.6.2",
+            "Job.8.8",
+            "1Tim.5.4",
+            "Gen.43.27",
+            "Jer.3.4",
+            "1Tim.5.1",
+            "Deut.32.7",
+            "1Sam.10.12",
+            "Zech.1.4",
+            "1Cor.11.22"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:19",
+          "dense": [
+            "Prov.19.18",
+            "Ps.2.12",
+            "Ps.74.6",
+            "Job.14.21",
+            "Col.3.21",
+            "Heb.12.7",
+            "Ps.118.9",
+            "Job.21.4",
+            "Heb.12.5",
+            "1Cor.14.20",
+            "1John.3.7",
+            "Rom.14.10"
+          ],
+          "hybrid": [
+            "Eph.6.4",
+            "Col.3.21",
+            "Prov.19.18",
+            "Ps.2.12",
+            "Deut.6.7",
+            "Ps.74.6",
+            "Mark.10.14",
+            "Job.14.21",
+            "Heb.12.7",
+            "Ps.118.9",
+            "Job.21.4",
+            "Heb.12.5"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:20",
+          "dense": [
+            "Jer.5.31",
+            "Ezek.22.28",
+            "Jer.23.28",
+            "1John.2.4",
+            "Jer.23.37",
+            "Jer.28.9",
+            "Ezek.13.6",
+            "Matt.11.9",
+            "Isa.30.10",
+            "Job.34.17",
+            "Prov.12.17",
+            "Luke.7.26"
+          ],
+          "hybrid": [
+            "1John.4.1",
+            "Ezek.22.28",
+            "Jer.28.15",
+            "Jer.14.14",
+            "Lam.2.14",
+            "Jer.27.15",
+            "Jer.5.31",
+            "Matt.7.15",
+            "Acts.17.11",
+            "Jer.23.28",
+            "1Thess.5.21",
+            "1John.2.4"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:21",
+          "dense": [
+            "Rom.2.21",
+            "1Cor.4.7",
+            "Rom.3.27",
+            "Amos.6.13",
+            "Prov.8.21",
+            "Deut.1.12",
+            "2Sam.19.35",
+            "Hag.2.3",
+            "Job.21.4",
+            "Job.37.19",
+            "Eccl.1.10",
+            "1Chr.17.18"
+          ],
+          "hybrid": [
+            "1Thess.5.18",
+            "Rom.2.21",
+            "Col.3.15",
+            "1Cor.4.7",
+            "Luke.17.17",
+            "Rom.3.27",
+            "Amos.6.13",
+            "Prov.8.21",
+            "Deut.1.12",
+            "2Sam.19.35",
+            "Hag.2.3",
+            "Job.21.4"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:22",
+          "dense": [
+            "Rom.6.1",
+            "Rom.9.14",
+            "Rom.14.22",
+            "Rom.3.6",
+            "Jas.2.20",
+            "Rom.3.4",
+            "Rom.3.3",
+            "Jas.2.24",
+            "Jas.2.14",
+            "2Cor.3.8",
+            "Job.34.17",
+            "Jas.2.17"
+          ],
+          "hybrid": [
+            "Jas.2.17",
+            "Rom.6.1",
+            "Jas.2.26",
+            "Rom.9.14",
+            "Matt.7.21",
+            "Rom.14.22",
+            "Rom.3.6",
+            "Jas.2.20",
+            "Rom.3.4",
+            "Rom.3.3",
+            "Jas.2.24",
+            "Jas.2.14"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:23",
+          "dense": [
+            "Lam.3.29",
+            "Job.17.15",
+            "Prov.11.7",
+            "Rom.8.24",
+            "1Thess.2.19",
+            "Job.41.1",
+            "Job.27.8",
+            "Job.14.14",
+            "Eccl.9.4",
+            "Ps.87.11",
+            "1John.5.16",
+            "2Cor.1.7"
+          ],
+          "hybrid": [
+            "1Thess.4.13",
+            "Job.17.15",
+            "Prov.14.32",
+            "2Cor.1.10",
+            "Rev.3.2",
+            "Lam.3.29",
+            "John.11.25",
+            "1Cor.15.42",
+            "Prov.11.7",
+            "Rom.8.24",
+            "1Thess.2.19",
+            "Job.41.1"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:24",
+          "dense": [
+            "Rom.3.6",
+            "Ps.76.10",
+            "Job.15.11",
+            "Mark.2.9",
+            "Rom.6.1",
+            "2Cor.3.8",
+            "2Tim.2.25",
+            "Mark.2.7",
+            "Ps.12.3",
+            "Job.4.2",
+            "Jas.5.13",
+            "Rom.9.14"
+          ],
+          "hybrid": [
+            "Matt.18.22",
+            "Rom.3.6",
+            "Matt.6.14",
+            "Luke.17.4",
+            "Ps.76.10",
+            "Eph.4.32",
+            "Job.15.11",
+            "Mark.2.9",
+            "Rom.6.1",
+            "2Cor.3.8",
+            "2Tim.2.25",
+            "Mark.2.7"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:25",
+          "dense": [
+            "Mal.1.10",
+            "Neh.13.19",
+            "Luke.13.25",
+            "Ezek.46.1",
+            "Lev.10.7",
+            "Jas.5.13",
+            "2Kgs.13.17",
+            "Matt.6.6",
+            "2Kgs.4.33",
+            "Ps.9.32",
+            "Lam.3.44",
+            "John.20.19"
+          ],
+          "hybrid": [
+            "Matt.6.6",
+            "Mal.1.10",
+            "Matt.6.5",
+            "Neh.13.19",
+            "Matt.6.7",
+            "Luke.13.25",
+            "Ezek.46.1",
+            "Lev.10.7",
+            "Jas.5.13",
+            "2Kgs.13.17",
+            "2Kgs.4.33",
+            "Ps.9.32"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:26",
+          "dense": [
+            "John.5.4",
+            "Isa.23.4",
+            "Job.28.25",
+            "Luke.8.23",
+            "Gen.7.18",
+            "Ps.104.41",
+            "Jer.6.7",
+            "Ezek.47.4",
+            "Exod.15.8",
+            "Prov.8.29",
+            "Hos.5.10",
+            "Ps.136.1"
+          ],
+          "hybrid": [
+            "John.5.4",
+            "Isa.23.4",
+            "Job.28.25",
+            "Luke.8.23",
+            "Gen.7.18",
+            "Ps.104.41",
+            "Jer.6.7",
+            "Ezek.47.4",
+            "Exod.15.8",
+            "Prov.8.29",
+            "Hos.5.10",
+            "Ps.136.1"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:27",
+          "dense": [
+            "Luke.5.39",
+            "Mark.2.22",
+            "Luke.5.38",
+            "Matt.9.17",
+            "Heb.8.13",
+            "Zech.9.17",
+            "Eccl.7.10",
+            "John.2.10",
+            "Luke.5.37",
+            "1John.2.7",
+            "Ezek.15.2",
+            "Prov.25.7"
+          ],
+          "hybrid": [
+            "Luke.5.39",
+            "1Chr.9.29",
+            "Matt.9.17",
+            "Luke.5.37",
+            "Mark.2.22",
+            "Luke.5.38",
+            "Heb.8.13",
+            "Zech.9.17",
+            "Eccl.7.10",
+            "John.2.10",
+            "1John.2.7",
+            "Ezek.15.2"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:28",
+          "dense": [
+            "John.8.32",
+            "Deut.3.15",
+            "Prov.2.9",
+            "Ps.84.11",
+            "Josh.15.52",
+            "Josh.15.50",
+            "Ps.35.11",
+            "Eph.6.14",
+            "Ps.118.142",
+            "1Tim.4.11",
+            "1Chr.1.3",
+            "1Chr.1.2"
+          ],
+          "hybrid": [
+            "John.8.32",
+            "Rom.12.2",
+            "Deut.3.15",
+            "2Cor.3.18",
+            "Prov.2.9",
+            "Ps.84.11",
+            "Josh.15.52",
+            "Josh.15.50",
+            "Ps.35.11",
+            "Eph.6.14",
+            "Ps.118.142",
+            "1Tim.4.11"
+          ]
+        },
+        {
+          "id": "concept-queries-v1:29",
+          "dense": [
+            "Ezra.2.35",
+            "Neh.7.38",
+            "Num.31.39",
+            "Heb.1.10",
+            "Heb.11.18",
+            "Num.26.25",
+            "Prov.9.6",
+            "Num.31.45",
+            "Deut.15.9",
+            "2Kgs.17.12",
+            "1Chr.24.13",
+            "Num.1.27"
+          ],
+          "hybrid": [
+            "John.3.16"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:0",
+          "dense": [
+            "John.7.4",
+            "Prov.25.7",
+            "1Cor.9.15",
+            "Eccl.2.21",
+            "1Cor.10.29",
+            "Rom.3.6",
+            "1Cor.11.22",
+            "Rom.3.8",
+            "1Cor.4.7",
+            "1Cor.3.3",
+            "Luke.12.57",
+            "Mark.12.31"
+          ],
+          "hybrid": [
+            "Deut.25.5",
+            "John.7.4",
+            "Prov.25.7",
+            "1Cor.9.15",
+            "Eccl.2.21",
+            "1Cor.10.29",
+            "Rom.3.6",
+            "1Cor.11.22",
+            "Rom.3.8",
+            "1Cor.4.7",
+            "1Cor.3.3",
+            "Luke.12.57"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:1",
+          "dense": [
+            "Job.9.29",
+            "Job.40.3",
+            "Rev.3.19",
+            "Job.19.28",
+            "Jer.18.20",
+            "Rom.9.19",
+            "Matt.27.4",
+            "Ps.41.10",
+            "Job.14.13",
+            "Isa.48.5",
+            "Job.19.2",
+            "Prov.24.29"
+          ],
+          "hybrid": [
+            "Job.16.11",
+            "Ps.117.18",
+            "Judg.13.1",
+            "Zech.8.14",
+            "Rom.1.28",
+            "Judg.6.1",
+            "John.9.4",
+            "Ps.30.9",
+            "Exod.17.4",
+            "Judg.7.17",
+            "Num.16.28",
+            "Job.9.29"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:2",
+          "dense": [
+            "Deut.15.9",
+            "Lev.25.53",
+            "Job.21.4",
+            "Jer.3.5",
+            "Prov.24.29",
+            "Job.19.28",
+            "1Cor.14.20",
+            "1Cor.6.7",
+            "Ps.74.6",
+            "Heb.3.17",
+            "Prov.3.30",
+            "Ps.14.5"
+          ],
+          "hybrid": [
+            "Eccl.2.26",
+            "Deut.15.9",
+            "Lev.25.53",
+            "Job.21.4",
+            "Jer.3.5",
+            "Prov.24.29",
+            "Job.19.28",
+            "1Cor.14.20",
+            "1Cor.6.7",
+            "Ps.74.6",
+            "Heb.3.17",
+            "Prov.3.30"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:3",
+          "dense": [
+            "Rom.3.8",
+            "John.7.4",
+            "Rom.13.3",
+            "Matt.6.2",
+            "Eccl.2.21",
+            "1Cor.3.3",
+            "Prov.25.7",
+            "Prov.24.29",
+            "1Cor.4.7",
+            "Rom.6.1",
+            "Titus.3.2",
+            "1Cor.9.12"
+          ],
+          "hybrid": [
+            "Esth.1.18",
+            "2Sam.7.7",
+            "2Sam.14.19",
+            "Rom.3.8",
+            "John.7.4",
+            "Rom.13.3",
+            "Matt.6.2",
+            "Eccl.2.21",
+            "1Cor.3.3",
+            "Prov.25.7",
+            "Prov.24.29",
+            "1Cor.4.7"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:4",
+          "dense": [
+            "Rom.3.8",
+            "1Sam.30.24",
+            "1Cor.6.7",
+            "2Cor.10.7",
+            "1Cor.5.12",
+            "1Tim.6.5",
+            "1Cor.4.3",
+            "Song.5.9",
+            "Rom.3.6",
+            "Jas.2.4",
+            "1Cor.11.22",
+            "1Cor.4.7"
+          ],
+          "hybrid": [
+            "Luke.11.26",
+            "Matt.12.45",
+            "Job.34.26",
+            "Jer.26.22",
+            "Mark.15.31",
+            "Isa.43.4",
+            "Matt.27.42",
+            "Luke.23.35",
+            "Luke.16.15",
+            "Num.31.3",
+            "2Chr.13.9",
+            "Rom.3.8"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:5",
+          "dense": [
+            "Job.21.4",
+            "Job.18.2",
+            "Prov.25.10",
+            "Prov.25.8",
+            "Ps.74.6",
+            "1Cor.6.7",
+            "Heb.3.13",
+            "1Cor.3.3",
+            "Acts.19.36",
+            "Job.11.3",
+            "Jer.47.6",
+            "Jer.3.5"
+          ],
+          "hybrid": [
+            "Job.21.4",
+            "Job.18.2",
+            "Prov.25.10",
+            "Prov.25.8",
+            "Ps.74.6",
+            "1Cor.6.7",
+            "Heb.3.13",
+            "1Cor.3.3",
+            "Acts.19.36",
+            "Job.11.3",
+            "Jer.47.6",
+            "Jer.3.5"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:6",
+          "dense": [
+            "Job.38.36",
+            "Prov.20.9",
+            "Mark.8.37",
+            "Luke.6.45",
+            "Jer.17.9",
+            "Matt.23.17",
+            "Prov.16.8",
+            "Eccl.6.11",
+            "Acts.5.4",
+            "Matt.16.26",
+            "Prov.20.6",
+            "Ps.36.16"
+          ],
+          "hybrid": [
+            "Luke.6.45",
+            "Prov.20.9",
+            "Matt.5.8",
+            "Prov.19.21",
+            "2Kgs.5.13",
+            "Job.33.3",
+            "Ps.50.12",
+            "Eccl.7.22",
+            "1Tim.1.5",
+            "Ps.23.4",
+            "Eccl.1.16",
+            "2Tim.2.22"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:7",
+          "dense": [
+            "Matt.6.34",
+            "Prov.3.28",
+            "Jas.4.14",
+            "Rom.13.11",
+            "2Chr.20.17",
+            "Ps.48.6",
+            "Deut.28.67",
+            "Prov.27.1",
+            "Job.7.21",
+            "Isa.10.3",
+            "Col.2.21",
+            "Ruth.3.13"
+          ],
+          "hybrid": [
+            "Matt.6.34",
+            "Prov.3.28",
+            "Jas.4.14",
+            "Rom.13.11",
+            "2Chr.20.17",
+            "Ps.48.6",
+            "Deut.28.67",
+            "Prov.27.1",
+            "Job.7.21",
+            "Isa.10.3",
+            "Col.2.21",
+            "Ruth.3.13"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:8",
+          "dense": [
+            "Matt.6.5",
+            "1Cor.11.13",
+            "Jas.5.13",
+            "Job.34.29",
+            "Jer.6.10",
+            "Jer.23.24",
+            "Gal.2.6",
+            "Rom.2.22",
+            "Ps.101.18",
+            "Rev.15.4",
+            "Job.34.17",
+            "Rom.3.6"
+          ],
+          "hybrid": [
+            "Matt.6.5",
+            "1Cor.11.13",
+            "Jas.5.13",
+            "Job.34.29",
+            "Jer.6.10",
+            "Jer.23.24",
+            "Gal.2.6",
+            "Rom.2.22",
+            "Ps.101.18",
+            "Rev.15.4",
+            "Job.34.17",
+            "Rom.3.6"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:9",
+          "dense": [
+            "2Sam.15.26",
+            "Gen.4.7",
+            "Job.21.4",
+            "1Cor.10.23",
+            "Rom.7.13",
+            "Rom.3.8",
+            "Rom.6.1",
+            "2Cor.1.17",
+            "Rom.11.6",
+            "Luke.6.33",
+            "Gal.1.10",
+            "Job.39.34"
+          ],
+          "hybrid": [
+            "Prov.13.14",
+            "Rom.7.19",
+            "1Sam.25.21",
+            "Jer.8.15",
+            "Rom.7.16",
+            "Eccl.3.12",
+            "1Tim.3.1",
+            "Luke.18.34",
+            "1Tim.5.25",
+            "1Pet.3.17",
+            "2Sam.15.26",
+            "Gen.4.7"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:10",
+          "dense": [
+            "Luke.14.18",
+            "1Cor.3.3",
+            "Luke.7.43",
+            "Prov.26.19",
+            "1Cor.6.7",
+            "Matt.18.33",
+            "Acts.19.40",
+            "Rom.3.8",
+            "Col.3.13",
+            "Ruth.1.13",
+            "Prov.25.8",
+            "Job.34.33"
+          ],
+          "hybrid": [
+            "Heb.5.12",
+            "Luke.14.18",
+            "1Cor.3.3",
+            "Luke.7.43",
+            "Prov.26.19",
+            "1Cor.6.7",
+            "Matt.18.33",
+            "Acts.19.40",
+            "Rom.3.8",
+            "Col.3.13",
+            "Ruth.1.13",
+            "Prov.25.8"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:11",
+          "dense": [
+            "Gal.2.6",
+            "Lam.4.16",
+            "Ps.9.32",
+            "1Sam.16.7",
+            "Matt.19.18",
+            "1Sam.28.13",
+            "2Cor.10.7",
+            "Ps.4.7",
+            "Jer.23.24",
+            "Dan.8.26",
+            "1John.4.12",
+            "1Cor.5.13"
+          ],
+          "hybrid": [
+            "Deut.10.17",
+            "Gal.2.6",
+            "Lam.4.16",
+            "Ps.9.32",
+            "1Sam.16.7",
+            "Matt.19.18",
+            "1Sam.28.13",
+            "2Cor.10.7",
+            "Ps.4.7",
+            "Jer.23.24",
+            "Dan.8.26",
+            "1John.4.12"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:12",
+          "dense": [
+            "Matt.5.4",
+            "Luke.6.21",
+            "Ps.143.15",
+            "Ps.118.1",
+            "Matt.5.7",
+            "Deut.3.15",
+            "Joel.2.17",
+            "2Cor.10.17",
+            "Josh.15.40",
+            "Josh.15.39",
+            "1Chr.1.3",
+            "Ps.149.5"
+          ],
+          "hybrid": [
+            "Matt.5.4",
+            "Luke.6.21",
+            "Ps.143.15",
+            "Ps.118.1",
+            "Matt.5.7",
+            "Deut.3.15",
+            "Joel.2.17",
+            "2Cor.10.17",
+            "Josh.15.40",
+            "Josh.15.39",
+            "1Chr.1.3",
+            "Ps.149.5"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:13",
+          "dense": [
+            "John.14.27",
+            "Ps.118.134",
+            "Exod.25.16",
+            "Gen.13.15",
+            "Jer.49.11",
+            "Ps.118.8",
+            "Ps.118.34",
+            "Num.25.12",
+            "John.17.13",
+            "John.9.5",
+            "Ps.118.146",
+            "Ps.118.29"
+          ],
+          "hybrid": [
+            "John.14.27",
+            "Num.25.12",
+            "John.16.28",
+            "Gen.23.11",
+            "Josh.1.2",
+            "Ezek.13.10",
+            "Dan.4.24",
+            "Jer.16.5",
+            "Dan.10.19",
+            "Mic.3.5",
+            "Ps.118.134",
+            "Exod.25.16"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:14",
+          "dense": [
+            "Phil.4.13",
+            "Neh.10.20",
+            "Col.1.29",
+            "Neh.10.7",
+            "Neh.12.33",
+            "Deut.3.15",
+            "2Sam.23.27",
+            "Isa.2.15",
+            "Josh.15.50",
+            "Ezra.10.40",
+            "Phil.1.4",
+            "Lev.11.15"
+          ],
+          "hybrid": [
+            "Phil.4.13",
+            "Ps.138.6",
+            "Num.11.14",
+            "Ps.87.9",
+            "Deut.7.17",
+            "Acts.8.31",
+            "Ps.39.13",
+            "Acts.26.2",
+            "Isa.3.7",
+            "Luke.16.3",
+            "Luke.11.7",
+            "Neh.10.20"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:15",
+          "dense": [
+            "Jer.18.6",
+            "Matt.17.20",
+            "Jer.49.16",
+            "Isa.45.9",
+            "Luke.13.19",
+            "Matt.13.31",
+            "Ps.2.9",
+            "Josh.8.33",
+            "2Kgs.4.27",
+            "Gal.4.24",
+            "Deut.1.6",
+            "Gen.1.11"
+          ],
+          "hybrid": [
+            "Matt.13.31",
+            "Luke.13.19",
+            "Matt.17.20",
+            "Mark.4.31",
+            "Luke.17.6",
+            "Jer.18.6",
+            "Jer.49.16",
+            "Isa.45.9",
+            "Ps.2.9",
+            "Josh.8.33",
+            "2Kgs.4.27",
+            "Gal.4.24"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:16",
+          "dense": [
+            "Dan.4.11",
+            "2Sam.15.20",
+            "Ps.70.11",
+            "Jer.25.5",
+            "Prov.9.5",
+            "Gen.1.11",
+            "Jonah.4.10",
+            "Isa.16.3",
+            "Jer.34.14",
+            "Deut.15.9",
+            "Rom.6.19",
+            "Jer.26.15"
+          ],
+          "hybrid": [
+            "Rom.12.19",
+            "Rom.12.20",
+            "Rom.12.21"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:17",
+          "dense": [
+            "Ps.82.1",
+            "Jer.25.5",
+            "Acts.27.24",
+            "Ps.91.1",
+            "Jas.5.13",
+            "Ps.70.11",
+            "Ps.50.1",
+            "Ps.47.1",
+            "Prov.9.6",
+            "Deut.12.20",
+            "Rev.13.10",
+            "Ps.82.13"
+          ],
+          "hybrid": [
+            "Ps.22.1"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:18",
+          "dense": [
+            "Col.2.21",
+            "2Thess.3.10",
+            "Hag.1.6",
+            "1Cor.11.34",
+            "Prov.23.7",
+            "Matt.6.25",
+            "Rom.14.3",
+            "Rom.14.15",
+            "Isa.55.2",
+            "Eccl.2.24",
+            "Rom.14.6",
+            "1Kgs.13.17"
+          ],
+          "hybrid": [
+            "2Thess.3.10",
+            "1Sam.9.24",
+            "Col.2.21",
+            "Hag.1.6",
+            "1Cor.11.34",
+            "Prov.23.7",
+            "Matt.6.25",
+            "Rom.14.3",
+            "Rom.14.15",
+            "Isa.55.2",
+            "Eccl.2.24",
+            "Rom.14.6"
+          ]
+        },
+        {
+          "id": "concept-challenge-v1:19",
+          "dense": [
+            "John.6.58",
+            "Lev.26.26",
+            "1Kgs.13.17",
+            "Matt.6.11",
+            "Obad.1.7",
+            "1Kgs.13.9",
+            "Prov.20.17",
+            "Prov.28.21",
+            "2Kgs.18.32",
+            "Amos.8.6",
+            "Ezek.18.16",
+            "Isa.51.14"
+          ],
+          "hybrid": [
+            "Matt.4.4",
+            "John.6.58",
+            "Luke.4.4",
+            "John.6.51",
+            "Rom.5.12",
+            "Gen.42.2",
+            "Deut.8.3",
+            "Gen.34.22",
+            "Joel.3.20",
+            "Lev.26.26",
+            "1Kgs.13.17",
+            "Lev.26.5"
+          ]
+        }
+      ]
+    }
+  },
+  "failures": {},
+  "status": "COMPLETE"
+}
