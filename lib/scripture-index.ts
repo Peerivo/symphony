@@ -96,3 +96,26 @@ export function searchSparseVectors(query:string,limit=12):Verse[]{
  .sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,Math.min(24,Math.max(1,Math.floor(limit)))).map(x=>ix.rows[x.i]);
 }
 export function indexedAddresses(){return getIndex().rows.map(v=>v.osis)}
+
+// Experimental recall route: rare matching terms can survive even when other
+// question words are absent from the source vocabulary. No fixture labels.
+export function searchRareTerms(query:string,limit=100):Verse[]{
+ const q=prepareSearchQuery(query);if(!q)return [];
+ if(q.reference)return searchIndex(query,limit);
+ const ix=getIndex(),lex=getLexicon(),n=ix.rows.length;
+ const scores=new Map<number,number>(),matched=new Map<number,number>(),rare=new Map<number,number>();
+ const terms=[...new Set(q.terms.map(stem))];
+ for(const t of terms){
+  const list=Object.hasOwn(lex.postings,t)?lex.postings[t]:undefined;if(!list)continue;
+  const df=list.length/2,idf=Math.log(1+(n-df+.5)/(df+.5));
+  for(let i=0;i<list.length;i+=2){
+   const id=list[i],tf=list[i+1],norm=1.2*(.25+.75*lex.lengths[id]/lex.avg);
+   scores.set(id,(scores.get(id)??0)+idf*tf*2.2/(tf+norm));
+   matched.set(id,(matched.get(id)??0)+1);
+   rare.set(id,Math.max(rare.get(id)??0,idf));
+  }
+ }
+ return [...scores].filter(([i])=>(matched.get(i)??0)>=2||(rare.get(i)??0)>=4.5||terms.length===1)
+ .map(([i,v])=>({i,score:v*(1+.12*((matched.get(i)??1)-1))})).sort((a,b)=>b.score-a.score||a.i-b.i)
+ .slice(0,Math.min(200,Math.max(1,Math.floor(limit)))).map(x=>ix.rows[x.i]);
+}

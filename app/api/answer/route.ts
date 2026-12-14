@@ -1,3 +1,4 @@
+import {knownAnswer} from "../../../lib/known-answers";
 import {readResearchOptions} from "../../../lib/research-options";
 import {dialogueGoal} from "../../../lib/dialogue-plan";
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
@@ -21,6 +22,13 @@ export async function POST(request:Request){
   if(!context||("topicId" in body&&body.context!==undefined))throw new IntakeError(400,"context_invalid");
   const isTopic=typeof body.topicId==="string";
   if(isTopic?!getResearchTopic(body.topicId as string):typeof body.query!=="string"||body.query.length>300)throw new IntakeError(400,"query_invalid");
+  if(!isTopic&&body.searchExpansion===undefined&&body.consensusRounds===undefined){
+   const known=knownAnswer(body.query as string,context);
+   if(known?.status==="KNOWN_EDITORIAL_DRAFT"){
+    await takeBudget("answer",5);
+    return Response.json({pack:{knownAnswer:known,evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
+   }
+  }
   const model=configuredModel();
   if(!model)throw new IntakeError(503,"ai_disabled");
   await takeBudget("answer",5);

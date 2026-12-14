@@ -26,3 +26,6 @@ description: "Проверяемый поиск по Священному Пис
 Experimental consensusRounds (0..6) is opt-in. Prefer 0 for candidate breadth, additional rounds only for evidence gaps. Model hints are hypotheses, not evidence. Primary Christian evidence: Scripture and genuine works of canonized Orthodox saints, with edition provenance and exact attribution. Reviewed noncanonized church authors may supplement as AUTHOR_COMMENTARY; never present private opinions as Church doctrine. Exclude modern articles and editorial additions.
 
 Semantic planner: propose up to 3 Russian retrieval phrases and 6 canonical OSIS references as navigation hypotheses. Verify against corpus via searchExpansion; never quote generated text as evidence. Optional consent-gated answer API planner also accepts up to 3 known theme IDs. Exact links and quotes take precedence.
+
+## Известные вопросы
+Сначала сопоставляй вопрос с каталогом по смыслу. Поле knownAnswer — отдельный редакционный черновик, не нормативное доказательство. Каталог ID: node --import tsx scripts/known-question-catalog.ts. MODEL_HYPOTHESIS требует смысловой проверки. При сомнении не выбирай карточку. Не подменяй вопрос пользователя похожим вопросом. Если карточка подходит, используй сохранённое объяснение и подлинные стихи без избыточного поиска.

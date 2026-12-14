@@ -1,0 +1,1041 @@
+{
+  "version": 1,
+  "method": "Known stored wording checks and authored unseen paraphrases; not independent; routing correctness only, not theological answer accuracy",
+  "known": {
+    "count": 114,
+    "correct": 114,
+    "positive": 114,
+    "matchedPositive": 114,
+    "negative": 0,
+    "correctNegative": 0,
+    "wrongAutomatic": 0,
+    "rows": [
+      {
+        "query": "Почему Слово названо богом, а не Богом?",
+        "expected": "AP01",
+        "id": "AP01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему в Ин 1:1 слово бог написано с маленькой буквы",
+        "expected": "AP01",
+        "id": "AP01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Было ли Слово Богом",
+        "expected": "AP01",
+        "id": "AP01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Если Отец больше Сына, разве Сын Бог?",
+        "expected": "AP02",
+        "id": "AP02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему Христос говорит что Отец больше Него",
+        "expected": "AP02",
+        "id": "AP02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Отец больше Меня означает что Христос не Бог",
+        "expected": "AP02",
+        "id": "AP02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Перворожденный всей твари означает первое создание?",
+        "expected": "AP03",
+        "id": "AP03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Первородный всей твари значит что Иисус сотворен",
+        "expected": "AP03",
+        "id": "AP03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что означает перворожденный всей твари",
+        "expected": "AP03",
+        "id": "AP03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Иисус Христос и архангел Михаил — одна личность?",
+        "expected": "AP04",
+        "id": "AP04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Является ли Иисус архангелом Михаилом",
+        "expected": "AP04",
+        "id": "AP04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Христос и Михаил это одно лицо",
+        "expected": "AP04",
+        "id": "AP04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Святой Дух — безличная сила Бога?",
+        "expected": "AP05",
+        "id": "AP05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Святой Дух это сила или личность",
+        "expected": "AP05",
+        "id": "AP05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Является ли Святой Дух безличной силой",
+        "expected": "AP05",
+        "id": "AP05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Мертвые ничего не знают — значит, душа перестает существовать?",
+        "expected": "AP06",
+        "id": "AP06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что значит мертвые ничего не знают",
+        "expected": "AP06",
+        "id": "AP06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Перестает ли душа существовать после смерти",
+        "expected": "AP06",
+        "id": "AP06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Вечная мука — только окончательное уничтожение?",
+        "expected": "AP07",
+        "id": "AP07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Вечное наказание или уничтожение грешников",
+        "expected": "AP07",
+        "id": "AP07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Будут ли грешники уничтожены навсегда",
+        "expected": "AP07",
+        "id": "AP07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Только 144 тысячи будут на небе?",
+        "expected": "AP08",
+        "id": "AP08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Только ли 144000 человек попадут на небо",
+        "expected": "AP08",
+        "id": "AP08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что означают 144 тысячи в Откровении",
+        "expected": "AP08",
+        "id": "AP08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Не делай себе кумира — разве иконы не запрещены?",
+        "expected": "AP09",
+        "id": "AP09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему иконы не являются идолами",
+        "expected": "AP09",
+        "id": "AP09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Разве почитание икон не идолопоклонство",
+        "expected": "AP09",
+        "id": "AP09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Был ли Христос распят на столбе, а не кресте?",
+        "expected": "AP10",
+        "id": "AP10",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "На чем распяли Иисуса на кресте или столбе",
+        "expected": "AP10",
+        "id": "AP10",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Христа распяли на столбе",
+        "expected": "AP10",
+        "id": "AP10",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Доказывают ли семь времен Даниила воцарение Христа в 1914 году?",
+        "expected": "AP11",
+        "id": "AP11",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Воцарился ли Иисус в 1914 году",
+        "expected": "AP11",
+        "id": "AP11",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Семь времен Даниила и 1914 год",
+        "expected": "AP11",
+        "id": "AP11",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему православные празднуют воскресенье, если заповедана суббота?",
+        "expected": "AP12",
+        "id": "AP12",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему христиане празднуют воскресенье а не субботу",
+        "expected": "AP12",
+        "id": "AP12",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Обязательно ли христианам соблюдать субботу",
+        "expected": "AP12",
+        "id": "AP12",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Достаточно ли только Писания для определения вероучения?",
+        "expected": "AP13",
+        "id": "AP13",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Достаточно ли одной Библии без Предания",
+        "expected": "AP13",
+        "id": "AP13",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем нужно Священное Предание если есть Библия",
+        "expected": "AP13",
+        "id": "AP13",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Если спасение не от дел, зачем необходимы добрые дела?",
+        "expected": "AP14",
+        "id": "AP14",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Спасаемся ли мы одной верой без дел",
+        "expected": "AP14",
+        "id": "AP14",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Нужны ли добрые дела для спасения",
+        "expected": "AP14",
+        "id": "AP14",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Причастие — только символическое воспоминание?",
+        "expected": "AP15",
+        "id": "AP15",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Евхаристия это только символ",
+        "expected": "AP15",
+        "id": "AP15",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Причастие символ или Тело и Кровь Христа",
+        "expected": "AP15",
+        "id": "AP15",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Крещение — только внешний знак уже совершившегося обращения?",
+        "expected": "AP16",
+        "id": "AP16",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Является ли крещение лишь символом веры",
+        "expected": "AP16",
+        "id": "AP16",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Крещение только внешний обряд",
+        "expected": "AP16",
+        "id": "AP16",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Разрешает ли Павел креститься вместо умерших?",
+        "expected": "AP17",
+        "id": "AP17",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Можно ли креститься за мертвых",
+        "expected": "AP17",
+        "id": "AP17",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что означает крещение для мертвых",
+        "expected": "AP17",
+        "id": "AP17",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Смерть — бессознательное состояние до воскресения?",
+        "expected": "AP18",
+        "id": "AP18",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Спят ли души умерших до воскресения",
+        "expected": "AP18",
+        "id": "AP18",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Смерть это бессознательный сон до воскресения",
+        "expected": "AP18",
+        "id": "AP18",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем обращаться к святым, если посредник один?",
+        "expected": "AP19",
+        "id": "AP19",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем молиться святым если один посредник Христос",
+        "expected": "AP19",
+        "id": "AP19",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как можно просить святых о молитве если посредник один",
+        "expected": "AP19",
+        "id": "AP19",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему почитают мощи, разве это не поклонение останкам?",
+        "expected": "AP20",
+        "id": "AP20",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Не является ли почитание мощей идолопоклонством",
+        "expected": "AP20",
+        "id": "AP20",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем православные почитают мощи",
+        "expected": "AP20",
+        "id": "AP20",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Слово до в Мф. 1:25 означает конец девства Марии?",
+        "expected": "AP21",
+        "id": "AP21",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Перестала ли Мария быть Девой после рождения Иисуса",
+        "expected": "AP21",
+        "id": "AP21",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что означает слово до в Матфея 1:25",
+        "expected": "AP21",
+        "id": "AP21",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Если у Иисуса были братья, почему Мария Приснодева?",
+        "expected": "AP22",
+        "id": "AP22",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Кто такие братья Господни",
+        "expected": "AP22",
+        "id": "AP22",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Были ли у Богородицы другие дети",
+        "expected": "AP22",
+        "id": "AP22",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему священника называют отцом, если Христос запрещает?",
+        "expected": "AP23",
+        "id": "AP23",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему батюшку называют отцом",
+        "expected": "AP23",
+        "id": "AP23",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему называют священников отцами",
+        "expected": "AP23",
+        "id": "AP23",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем исповедоваться священнику, если прощает только Бог?",
+        "expected": "AP24",
+        "id": "AP24",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему надо исповедоваться священнику",
+        "expected": "AP24",
+        "id": "AP24",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем исповедь перед священником если прощает Бог",
+        "expected": "AP24",
+        "id": "AP24",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем нужны епископы и апостольское преемство?",
+        "expected": "AP25",
+        "id": "AP25",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что такое апостольское преемство и зачем оно нужно",
+        "expected": "AP25",
+        "id": "AP25",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем Церкви апостольское преемство",
+        "expected": "AP25",
+        "id": "AP25",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Может ли верующий отпасть от благодати после обращения?",
+        "expected": "AP26",
+        "id": "AP26",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Может ли христианин утратить спасение",
+        "expected": "AP26",
+        "id": "AP26",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Можно ли отпасть от благодати",
+        "expected": "AP26",
+        "id": "AP26",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем молиться за умерших?",
+        "expected": "AP27",
+        "id": "AP27",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему православные молятся за усопших",
+        "expected": "AP27",
+        "id": "AP27",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем молитвы за умерших",
+        "expected": "AP27",
+        "id": "AP27",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Соборование только обычное помазание маслом?",
+        "expected": "AP28",
+        "id": "AP28",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Соборование это таинство или лечение маслом",
+        "expected": "AP28",
+        "id": "AP28",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем соборование если можно просто помазать маслом",
+        "expected": "AP28",
+        "id": "AP28",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как перестать мстить обидчику?",
+        "expected": "P01",
+        "id": "P01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать когда хочется отомстить",
+        "expected": "P01",
+        "id": "P01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как избавиться от желания мести",
+        "expected": "P01",
+        "id": "P01",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как простить человека который меня обидел?",
+        "expected": "P02",
+        "id": "P02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как научиться прощать обиды",
+        "expected": "P02",
+        "id": "P02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как простить обидчика",
+        "expected": "P02",
+        "id": "P02",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как справиться с тревогой о будущем?",
+        "expected": "P03",
+        "id": "P03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как перестать тревожиться о будущем",
+        "expected": "P03",
+        "id": "P03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как не беспокоиться о завтрашнем дне",
+        "expected": "P03",
+        "id": "P03",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как перестать осуждать других людей?",
+        "expected": "P04",
+        "id": "P04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как избавиться от осуждения ближних",
+        "expected": "P04",
+        "id": "P04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как не судить других",
+        "expected": "P04",
+        "id": "P04",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем молиться если Бог всё знает?",
+        "expected": "P05",
+        "id": "P05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Почему нужно молиться если Бог знает наши нужды",
+        "expected": "P05",
+        "id": "P05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Зачем молитва если Бог и так все знает",
+        "expected": "P05",
+        "id": "P05",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как бороться с дурными мыслями?",
+        "expected": "P06",
+        "id": "P06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как избавиться от злых помыслов",
+        "expected": "P06",
+        "id": "P06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать с плохими мыслями",
+        "expected": "P06",
+        "id": "P06",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как перестать зависеть от чужого мнения?",
+        "expected": "P07",
+        "id": "P07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как не жить ради одобрения окружающих",
+        "expected": "P07",
+        "id": "P07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать если важнее всего похвала людей",
+        "expected": "P07",
+        "id": "P07",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как сдержать гнев во время ссоры?",
+        "expected": "P08",
+        "id": "P08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как не наговорить лишнего в гневе",
+        "expected": "P08",
+        "id": "P08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как научиться не срываться в ссорах",
+        "expected": "P08",
+        "id": "P08",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать если я сомневаюсь в вере?",
+        "expected": "P09",
+        "id": "P09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как поступить если появились сомнения в вере",
+        "expected": "P09",
+        "id": "P09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать с маловерием",
+        "expected": "P09",
+        "id": "P09",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Как примириться после ссоры?",
+        "expected": "P10",
+        "id": "P10",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Что делать чтобы помириться после конфликта",
+        "expected": "P10",
+        "id": "P10",
+        "match": "EXACT",
+        "correct": true
+      },
+      {
+        "query": "Нужно ли первым идти на примирение",
+        "expected": "P10",
+        "id": "P10",
+        "match": "EXACT",
+        "correct": true
+      }
+    ]
+  },
+  "paraphrases": {
+    "count": 31,
+    "correct": 31,
+    "positive": 21,
+    "matchedPositive": 21,
+    "negative": 10,
+    "correctNegative": 10,
+    "wrongAutomatic": 0,
+    "rows": [
+      {
+        "query": "Можно ли совершить крещение вместо покойного родственника?",
+        "expected": "AP17",
+        "id": "AP17",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Для чего в храме поминают усопших?",
+        "expected": "AP27",
+        "id": "AP27",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Молитвы умершим и крещение за умерших — это одно и то же?",
+        "expected": null,
+        "id": null,
+        "match": "AMBIGUOUS",
+        "correct": true
+      },
+      {
+        "query": "Не являются ли иконы кумирами?",
+        "expected": "AP09",
+        "id": "AP09",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Почему батюшек именуют отцами?",
+        "expected": "AP23",
+        "id": "AP23",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Михаил и Христос — одна личность?",
+        "expected": "AP04",
+        "id": "AP04",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Действительно ли Иисус является первым сотворенным существом?",
+        "expected": "AP03",
+        "id": "AP03",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Дух Божий имеет личность или представляет силу?",
+        "expected": "AP05",
+        "id": "AP05",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Нужно ли соблюдать субботний день христианину?",
+        "expected": "AP12",
+        "id": "AP12",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Достаточно ли Библии без устного Предания?",
+        "expected": "AP13",
+        "id": "AP13",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Неужели Причастие просто воспоминание?",
+        "expected": "AP15",
+        "id": "AP15",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Зачем помазывать больного маслом, это таинство?",
+        "expected": "AP28",
+        "id": "AP28",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Как простить предателя?",
+        "expected": "P02",
+        "id": "P02",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Хочется отомстить предателю",
+        "expected": "P01",
+        "id": "P01",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Как справляться со страхом будущего?",
+        "expected": "P03",
+        "id": "P03",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Не могу перестать осуждать окружающих",
+        "expected": "P04",
+        "id": "P04",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Зачем молиться Господу, когда Он всё знает?",
+        "expected": "P05",
+        "id": "P05",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Одолевают злые помыслы",
+        "expected": "P06",
+        "id": "P06",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Как избавиться от зависимости от похвалы окружающих?",
+        "expected": "P07",
+        "id": "P07",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Как сдержать раздражение в споре?",
+        "expected": "P08",
+        "id": "P08",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Что делать с сомнениями в вере?",
+        "expected": "P09",
+        "id": "P09",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Как помириться после конфликта?",
+        "expected": "P10",
+        "id": "P10",
+        "match": "SEMANTIC_RULE",
+        "correct": true
+      },
+      {
+        "query": "Почему Бог допустил землетрясение?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Расскажи о Святом Духе",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Мф. 1:25",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Коран 4:171",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Как простить обидчика? И зачем почитают мощи?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Почему Бог знает будущее?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Как выучить Python?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Что такое священство?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      },
+      {
+        "query": "Стоит ли верить прогнозу погоды?",
+        "expected": null,
+        "id": null,
+        "match": "NONE",
+        "correct": true
+      }
+    ]
+  }
+}
