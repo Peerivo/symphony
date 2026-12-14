@@ -136,3 +136,6 @@ M1 должен дать:
 ### Результаты 14 декабря 2026 года
 
 E5-base: полный отчёт в experiments/results/e5-base-benchmark-results-20261214.json, GPU, 31 169 стихов, 50 запросов. Challenge hybrid Hit@1=10/20, Hit@5=11/20, Hit@10=11/20, MRR=0.51. E5-small hybrid Hit@10=10/20. BGE-M3: первый прогон PARTIAL, отсутствие safetensors в main; сохранён отчёт об ошибке. По умолчанию зафиксирован проверенный коммит конвертации Hugging Face https://huggingface.co/BAAI/bge-m3/commit/9a0624b896d81da7492a910ffa53731274b6cf3d (safetensors, trust_remote_code=False); повторный GPU-прогон необходим. Веса и векторные базы не импортированы.
+
+### Многоуровневое исследование и PostgreSQL
+[ADR-0003](docs/ADR-0003-RECURSIVE-KNOWLEDGE.md): bounded standard/deep в API и skill, 292/292 тестов и полный тестовый импорт. Рабочая БД и переключение требуют проверки и разрешения.
