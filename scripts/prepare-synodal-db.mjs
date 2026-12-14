@@ -1,3 +1,4 @@
+import {seedApologeticDrafts} from "./apologetic-draft-import.mjs";
 // Dry-run by default; full-text storage rehearsal is allowed only on a fresh loopback test DB.
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -106,7 +107,8 @@ async function applyEditionTest(){
    const [overlap]=await tx.$queryRaw`SELECT count(*)::int AS n FROM "Verse" v JOIN "EditionVerseAddress" a ON a.osis=v.osis AND a."editionId"=${prefix}`;
    if(overlap.n!==35)throw Error("legacy edition coexistence mismatch");
    const [difference]=await tx.$queryRaw`SELECT count(*)::int AS n FROM "Verse" v JOIN "Passage" p ON p.id=v."passageId" JOIN "EditionVerseAddress" a ON a.osis=v.osis AND a."editionId"=${prefix} JOIN "Passage" np ON np.id=a."passageId" WHERE p.text<>np.text`;
-   const counts=await seedKnowledgeRegistry(tx,Prisma,concepts,registry,expected);
+   const counts={...await seedKnowledgeRegistry(tx,Prisma,concepts,registry,expected),...await seedApologeticDrafts(tx,Prisma,prefix,expected)};
+   const retry=await seedApologeticDrafts(tx,Prisma,prefix,expected);if(retry.apologeticDrafts!==counts.apologeticDrafts||retry.apologeticReferences!==counts.apologeticReferences)throw Error("draft replay mismatch");
    const audit=await tx.submission.create({data:{title:"Edition-aware corpus and concept registry test",sourceId:src.id,sourceUrl:src.canonicalUrl,notes:JSON.stringify({...report,counts,mode:"TEST_ONLY",legacyPreserved:35})}});
    await tx.ingestionRun.create({data:{sourceId:src.id,submissionId:audit.id,stage:"EXTRACTION",status:"SUCCEEDED",parserVersion:src.parserVersion,rawChecksum:src.checksum,startedAt:new Date(start),finishedAt:new Date()}});
    return {...counts,legacyPreserved:35,overlappingAddresses:overlap.n,differingTextsPreserved:difference.n};
