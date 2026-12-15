@@ -154,3 +154,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Known answers first
 [ADR-0007](docs/ADR-0007-KNOWN-ANSWER-ROUTING.md): 38 draft cards, 114 formulations, semantic intent routing and model-neutral ID catalogue. API returns matching stored drafts without external inference. CLI: node --import tsx scripts/known-question-catalog.ts.
+
+### Final model comparison
+[Colab: BGE-M3 Scripture and E5-base/BGE-M3 known questions](https://colab.research.google.com/github/Peerivo/symphony/blob/main/experiments/symphony-final-model-comparison.ipynb). See [ADR-0008](docs/ADR-0008-EMBEDDING-SELECTION.md). E5-small archived from active comparison. Actual GPU result pending.
