@@ -1,3 +1,4 @@
+import {configuredCompactModel,configuredPublicPlanner} from "../lib/model-provider";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {publicSearch,compactPublicAnswer} from "../lib/public-search";
@@ -32,4 +33,35 @@ test("compact synthesis uses only eligible real sources and rejects invented cit
  let called=false;
  assert.equal(await compactPublicAnswer(publicSearch("Как приготовить пиццу?")!,async()=>{called=true;return {}}),null);
  assert.equal(called,false);
+});
+
+test("compound practical intent covers both apostolic authority and conduct",()=>{
+ const r=publicSearch("как относиться к людям которые не уважают Апостолов?")!;
+ assert.equal(r.focus?.id,"apostolic-respect");
+ assert.deepEqual(r.scripture.map(e=>e.osis),["Luke.10.16","2Tim.2.24","2Tim.2.25","John.13.20","1Pet.3.15"]);
+ assert.equal(r.answer?.status,"EDITORIAL_DRAFT");
+ assert.ok(!publicSearch("Как апостолы относились к людям?")?.focus);
+ assert.ok(!publicSearch("Как относиться к людям которые уважают апостолов?")?.focus);
+ const p=publicSearch("Как общаться с людьми которые не почитают апостолов?")!;
+ assert.equal(p.focus?.id,"apostolic-respect");assert.equal(p.answer,null);
+});
+test("semantic planner addresses outrank unrelated lexical matches; exact lookup protected",()=>{
+ const expansion={queries:[],references:["Luke.10.16","2Tim.2.24"]};
+ assert.deepEqual(publicSearch("Что делать при споре о вере?",expansion)?.scripture.map(e=>e.osis),expansion.references);
+ assert.deepEqual(publicSearch("Притч. 3:7",expansion)?.scripture.map(e=>e.osis),["Prov.3.7"]);
+});
+
+test("Cloud.ru provider contract and separate public flag",async()=>{
+ const env={SYMPHONY_AI_ENDPOINT:"https://foundation-models.api.cloud.ru/v1/chat/completions",SYMPHONY_AI_ALLOWED_ORIGIN:"https://foundation-models.api.cloud.ru",SYMPHONY_AI_MODEL:"GigaChat/GigaChat-4-708B-A41",SYMPHONY_AI_API_KEY:"test-only",SYMPHONY_AI_ENABLED:"true",SYMPHONY_PUBLIC_AI_ENABLED:"true"};
+ const bodies:Record<string,unknown>[]=[];
+ const fetcher:typeof fetch=async(url,init)=>{
+  assert.equal(String(url),env.SYMPHONY_AI_ENDPOINT);
+  bodies.push(JSON.parse(String(init?.body)));
+  return Response.json({choices:[{message:{content:JSON.stringify({queries:[],references:["Luke.10.16","2Tim.2.24"],themes:[]})}}]});
+ };
+ assert.equal(configuredPublicPlanner({...env,SYMPHONY_PUBLIC_AI_ENABLED:"false"},fetcher),null);
+ assert.equal(configuredCompactModel({...env,SYMPHONY_AI_API_KEY:""},fetcher),null);
+ await configuredPublicPlanner(env,fetcher)!({question:"Как вести себя в споре?",purpose:"practical",themes:[]});
+ assert.equal(bodies[0].model,env.SYMPHONY_AI_MODEL);
+ assert.equal(bodies[0].max_completion_tokens,1000);
 });
