@@ -172,3 +172,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### First full historical patristic text
 [ADR-0013](docs/ADR-0013-FEOFAN-FULL-TEXT.md). Wikisource revision 5661984, Feofan 1863: 33 sermons / 398 paragraphs / 725 verse links. Offline: printf '{"query":"Как познавать христианство через жизнь?"}' | node --import tsx scripts/patristic-research.ts. Restore full text: node --import tsx scripts/patristic-research.ts --section feofan1863-19. Source excerpts are candidates; optional consent-gated AI drafting requires explicit operator configuration.
+
+### Consolidated patristic index export
+[ADR-0014](docs/ADR-0014-DAILY-READINGS-AND-INDEX-EXPORT.md). 385 Feofan sections, 881 paragraphs. Run [Colab](https://colab.research.google.com/github/Peerivo/symphony/blob/main/experiments/symphony-patristic-e5-export.ipynb), return symphony-patristic-e5-bundle.zip. Validate: python3 scripts/validate_patristic_bundle.py FILE [--out NEW_DIR]. No existing Bible or base question vectors recomputed.

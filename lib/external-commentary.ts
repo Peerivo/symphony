@@ -4,7 +4,7 @@
  * A generated per-verse link is NOT an assertion that commentary is present.
  */
 // Aliases observed in the public Azbyka Bible navigation (2026-11-30).
-const AZBYKA_BOOK_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+export const AZBYKA_BOOK_ALIASES: Readonly<Record<string, string>> = Object.freeze({
  Gen:"Gen",Exod:"Ex",Lev:"Lev",Num:"Num",Deut:"Deut",Josh:"Nav",Judg:"Judg",Ruth:"Rth",
  "1Sam":"1Sam","2Sam":"2Sam","1Kgs":"1King","2Kgs":"2King","1Chr":"1Chron","2Chr":"2Chron",
  Ezra:"Ezr",Neh:"Nehem",Esth:"Est",Job:"Job",Ps:"Ps",Prov:"Prov",Eccl:"Eccl",Song:"Song",
