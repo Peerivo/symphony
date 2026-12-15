@@ -7,6 +7,7 @@ import {compileResearchContext,type ResearchContext} from "./research-context";
 import {indexedEvidence} from "./scripture-index";
 const normalize=(q:string)=>normalizeSearchText(q).replace(/\s+/g," ").trim();
 const cards=[...corpus.cases.map(c=>({id:c.id,question:c.question,aliases:aliases[c.id as keyof typeof aliases]??[],references:[...c.disputedReferences,...c.contextReferences],response:c.orthodoxResponse,source:{url:c.orthodoxSource,locator:c.orthodoxLocator}})),...practical.cases.map(c=>({...c,source:undefined}))];
+export function knownQuestionFormulations(){return cards.flatMap(c=>[c.question,...c.aliases].map(q=>[c.id,q] as [string,string]));}
 export function knownQuestionCatalog(){
  return cards.map(c=>({id:c.id,question:c.question}));
 }
