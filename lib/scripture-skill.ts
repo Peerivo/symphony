@@ -1,4 +1,4 @@
-import {knownAnswer} from "./known-answers";
+import {safeKnownAnswer} from "./known-question-verifier";
 import {azbykaDiscoveryLinks,azbykaSiteSearch} from "./azbyka-discovery";
 import {consensusSearch} from "./consensus-search";
 import {readResearchOptions} from "./research-options";
@@ -46,5 +46,5 @@ export async function scriptureSkill(input:SkillInput,neural?:unknown){
  const selected=selectModelEvidence(input.query,evidence,groups,input.maxBytes??10000,purpose);
  const sufficient=!!selected.selected.length&&groups.every(g=>g.some(id=>selected.selected.some(e=>e.id===id)));
  const addresses=topic?[...new Set(evidence.flatMap(e=>e.osis?[e.osis]:[]))]:refs;
- return {version:1,knownAnswer:topic?null:knownAnswer(input.query,context),goal:purpose,goalSource:topic?"USER_SELECTED_TOPIC":context.purpose==="auto"?"QUERY_HINT":"USER_SELECTED",usedHistory:!topic&&r.plan.usedHistory,edition:synodalEdition.id,vectorKind:topic||r.plan.scope==="COMPARATIVE_REFERENCE"||r.plan.usedHistory||r.plan.explicitReferences.length?"NOT_REQUIRED":neural===undefined?"SPARSE_TF_IDF":"SPARSE_AND_VERIFIED_DENSE",references:addresses,azbykaDiscovery:azbykaDiscoveryLinks(addresses),azbykaSiteSearch,recursive:expanded.trace,consensus,retrievalPlan:r.retrievalPlan,concepts:topic?[]:r.matches.map(m=>m.label),topic:topic?.topic,coverage:topic?.coverage,requiredGroups:groups,evidence:selected.selected,modelInput:selected.input,commentaryLinks:addresses.slice(0,5).flatMap(id=>{const x=externalCommentaryForVerse(id);return x?[x]:[]}),status:sufficient?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",draftingRules};
+ return {version:1,knownAnswer:topic?null:safeKnownAnswer(input.query,context),goal:purpose,goalSource:topic?"USER_SELECTED_TOPIC":context.purpose==="auto"?"QUERY_HINT":"USER_SELECTED",usedHistory:!topic&&r.plan.usedHistory,edition:synodalEdition.id,vectorKind:topic||r.plan.scope==="COMPARATIVE_REFERENCE"||r.plan.usedHistory||r.plan.explicitReferences.length?"NOT_REQUIRED":neural===undefined?"SPARSE_TF_IDF":"SPARSE_AND_VERIFIED_DENSE",references:addresses,azbykaDiscovery:azbykaDiscoveryLinks(addresses),azbykaSiteSearch,recursive:expanded.trace,consensus,retrievalPlan:r.retrievalPlan,concepts:topic?[]:r.matches.map(m=>m.label),topic:topic?.topic,coverage:topic?.coverage,requiredGroups:groups,evidence:selected.selected,modelInput:selected.input,commentaryLinks:addresses.slice(0,5).flatMap(id=>{const x=externalCommentaryForVerse(id);return x?[x]:[]}),status:sufficient?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",draftingRules};
 }

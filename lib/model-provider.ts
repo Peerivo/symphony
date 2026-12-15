@@ -1,3 +1,4 @@
+import {verifierInstructions,type QuestionVerifier} from "./known-question-verifier";
 import {draftingRules} from "./dialogue-plan";
 import {plannerInstructions,type PlannerModel} from "./semantic-planner";
 import type {AnswerModel} from "./answer";
@@ -27,4 +28,9 @@ export function configuredModel(env:Record<string,string|undefined>=process.env,
 export function configuredPlanner(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):PlannerModel|null{
  if(env.SYMPHONY_PLANNER_ENABLED!=="true")return null;
  return configuredJsonModel(env,fetcher,plannerInstructions,700,11000);
+}
+
+export function configuredQuestionVerifier(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):QuestionVerifier|null{
+ if(env.SYMPHONY_QUESTION_VERIFIER_ENABLED!=="true")return null;
+ return configuredJsonModel(env,fetcher,verifierInstructions,120,8000);
 }

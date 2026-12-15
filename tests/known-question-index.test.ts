@@ -1,3 +1,5 @@
+import {validateQuestionBundle} from "../scripts/import-known-question-bundle";
+import fixture from "../fixtures/evaluation/known-question-challenge-v2.json";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -21,4 +23,15 @@ test("reject incompatible catalogue, encoder, checksum, nonnormalized vectors",(
  assert.throws(()=>rankKnownQuestionVectors(manifest,changed,query));
  assert.throws(()=>rankKnownQuestionVectors(manifest,bytes,{...query,vector:Array(dim).fill(0)}));
  assert.throws(()=>rankKnownQuestionVectors({...manifest,vectorsSha256:createHash("sha256").update(changed).digest("hex")},changed,query));
+});
+
+test("bundle import validates query checksum and runs 50 pinned queries",()=>{
+ const q=Buffer.alloc(fixture.cases.length*dim*4);
+ for(let i=0;i<fixture.cases.length;i++)q.writeFloatLE(1,i*dim*4);
+ const bundle={version:1,manifest,vectorsBase64:bytes.toString("base64"),challenge:{queries:fixture.cases.map(c=>c.query),vectorsBase64:q.toString("base64"),vectorsSha256:createHash("sha256").update(q).digest("hex")}};
+ const result=validateQuestionBundle(bundle);
+ assert.equal(result.report.count,50);assert.equal(result.report.positive,30);
+ assert.equal(result.report.mode,"CANDIDATES_ONLY");assert.ok(result.report.rows.every(r=>r.candidates[0]==="AP17"));
+ assert.throws(()=>validateQuestionBundle({...bundle,challenge:{...bundle.challenge,vectorsSha256:"wrong"}}));
+ assert.throws(()=>validateQuestionBundle({...bundle,challenge:{...bundle.challenge,queries:["wrong"]}}));
 });
