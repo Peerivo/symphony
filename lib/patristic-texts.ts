@@ -1,0 +1,114 @@
+import type {Evidence} from "./research";
+import {createHash} from "node:crypto";
+import sections from "../fixtures/patristic/feofan-1863/sections.json";
+import rights from "../fixtures/patristic/feofan-1863/grants.json";
+import {parseReference,prepareSearchQuery,normalizeSearchText} from "./search-query";
+import {indexedVerse} from "./scripture-index";
+import {stem} from "./scripture-lexicon";
+const sha=(s:string)=>createHash("sha256").update(s).digest("hex");
+type Section=typeof sections[number];
+const grantById=new Map(rights.grants.map(g=>[g.sectionId,g]));
+function allowed(s:Section){
+ const g=grantById.get(s.id);
+ return !!g&&g.status==="PUBLIC_DOMAIN"&&g.store&&g.index&&g.display&&g.model&&g.author===s.author&&g.work===s.work&&g.edition===s.edition&&g.url===s.url&&g.sha256===s.sha256&&sha(s.text)===s.sha256;
+}
+function citationSequence(raw:string){
+ let rest=raw,book="",chapter=0;const out:string[]=[];
+ while(rest){
+  const first=rest.match(/^((?:[1-3]\s*)?[А-Яа-яЁё]{1,25})\.?\s*(\d{1,3})\s*[,.:]\s*(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?)(?=\s*[,;]|$)/u);
+  const continuation=book?rest.match(/^(?:(\d{1,3})\s*:\s*)?(\d{1,3}(?:\s*[-–—]\s*\d{1,3})?)(?=\s*[,;]|$)/u):null;
+  let consumed="",verse="";
+  if(first){book=first[1];chapter=Number(first[2]);verse=first[3];consumed=first[0]}
+  else if(continuation){if(continuation[1])chapter=Number(continuation[1]);verse=continuation[2];consumed=continuation[0]}
+  else return null;
+  const r=parseReference(book+" "+chapter+":"+verse);
+  if(!r)return null;
+  const ids=Array.from({length:r.endVerse-r.verse+1},(_,i)=>r.book+"."+r.chapter+"."+(r.verse+i));
+  if(ids.some(x=>!indexedVerse(x)))return null;
+  out.push(...ids);
+  rest=rest.slice(consumed.length).trim();
+  if(rest){if(!/^[,;]/.test(rest))return null;rest=rest.slice(1).trim();if(!rest)return null}
+  if(out.length>100)return null;
+ }
+ return out;
+}
+export function explicitPatristicReferences(text:string){
+ const refs=new Set<string>(),unresolved:string[]=[];
+ for(const m of text.matchAll(/\(([^()]{1,140})\)/gu)){
+  const raw=m[1].normalize("NFKC").trim();
+  if(!/^(?:[1-3]\s*)?[А-Яа-яЁё]{1,25}\.?\s*\d{1,3}\s*[,.:]\s*\d{1,3}/u.test(raw))continue;
+  const ids=citationSequence(raw);
+  if(!ids){unresolved.push(raw);continue}
+  ids.forEach(x=>refs.add(x));
+ }
+ return {references:[...refs],unresolved};
+}
+type Paragraph={section:Section;index:number;start:number;end:number;text:string;references:string[];unresolved:string[];words:Map<string,number>;length:number;title:Set<string>};
+let cache:Paragraph[]|undefined;
+function tokens(s:string){return normalizeSearchText(s).split(" ").filter(t=>t.length>=2).map(stem)}
+function paragraphs(){
+ if(cache)return cache;
+ const out:Paragraph[]=[];
+ for(const s of sections){
+  if(!allowed(s))throw Error("patristic_rights_or_integrity");
+  let start=0;
+  for(const [index,text] of s.text.split("\n\n").entries()){
+   const end=start+text.length,words=new Map<string,number>(),ts=tokens(text);
+   for(const t of ts)words.set(t,(words.get(t)??0)+1);
+   out.push({section:s,index,start,end,text,...explicitPatristicReferences(text),words,length:ts.length,title:new Set(tokens(s.locator))});
+   start=end+2;
+  }
+ }
+ return cache=out;
+}
+export function patristicTextStats(){
+ const ps=paragraphs(),refs=ps.flatMap(p=>p.references);
+ return {sections:sections.length,paragraphs:ps.length,characters:sections.reduce((n,s)=>n+s.text.length,0),paragraphReferenceLinks:refs.length,distinctReferences:new Set(refs).size,unresolvedCitationOccurrences:ps.reduce((n,p)=>n+p.unresolved.length,0)};
+}
+export function patristicCitationRegistry(){
+ return paragraphs().map(p=>({sectionId:p.section.id,paragraph:p.index+1,references:p.references,unresolved:p.unresolved})).filter(p=>p.references.length||p.unresolved.length);
+}
+
+export function patristicSection(id:string){
+ const s=sections.find(x=>x.id===id);
+ return s&&allowed(s)?{...s,reviewStatus:"DRAFT" as const}:null;
+}
+/** Historical source candidates, not an assertion that a citation is an interpretation. */
+export function searchPatristicTexts(query:string,refs:readonly string[]=[],limit=4){
+ const q=prepareSearchQuery(query);if(!q)return [];
+ const ps=paragraphs(),terms=[...new Set(q.terms.map(stem))],avg=ps.reduce((n,p)=>n+p.length,0)/ps.length;
+ const explicit=q.reference?Array.from({length:q.reference.endVerse-q.reference.verse+1},(_,i)=>q.reference!.book+"."+q.reference!.chapter+"."+(q.reference!.verse+i)):null;
+ const wanted=new Set(explicit??refs.slice(0,12));
+ const idf=new Map(terms.map(t=>[t,Math.log(1+(ps.length-ps.filter(p=>p.words.has(t)).length+.5)/(ps.filter(p=>p.words.has(t)).length+.5))]));
+ const ranked=ps.flatMap(p=>{
+  const matched=p.references.filter(r=>wanted.has(r));
+  if(explicit&&!matched.length)return [];
+  const hits=terms.filter(t=>p.words.has(t)||p.title.has(t));
+  if(!matched.length&&hits.length<Math.min(2,terms.length))return [];
+  if(!matched.length&&!hits.length)return [];
+  let lexical=0;
+  for(const t of terms){
+   const f=p.words.get(t)??0;
+   lexical+=(idf.get(t)??0)*(f*2.2/(f+1.2*(.25+.75*p.length/avg))+(p.title.has(t)?.8:0));
+  }
+  return [{p,matched,score:lexical+Math.min(3,matched.length)*(explicit?5:1.2)}];
+ }).sort((a,b)=>b.score-a.score||a.p.section.id.localeCompare(b.p.section.id)||a.p.index-b.p.index);
+ const seen=new Set<string>(),out=[];
+ let chars=0;
+ for(const {p,matched,score} of ranked){
+  if(seen.has(p.section.id)||chars+p.text.length>12000)continue;
+  seen.add(p.section.id);chars+=p.text.length;
+  out.push({id:p.section.id+":p"+(p.index+1),parent:p.section.id,paragraph:p.index+1,start:p.start,end:p.end,text:p.text,checksum:sha(p.text),author:p.section.author,work:p.section.work,edition:p.section.edition,url:p.section.url,locator:p.section.locator+"; абзац "+(p.index+1),references:p.references,matchedReferences:matched,relation:matched.length?"CITES" as const:"THEMATIC_CANDIDATE" as const,score,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const});
+  if(out.length>=Math.min(6,Math.max(1,limit)))break;
+ }
+ return out;
+}
+
+export type PatristicTextCandidate=ReturnType<typeof searchPatristicTexts>[number];
+export function patristicDraftEvidence(rows:readonly PatristicTextCandidate[]):Evidence[]{
+ return rows.flatMap(r=>{
+  const p=paragraphs().find(p=>p.section.id===r.parent&&p.index+1===r.paragraph);
+  if(!p||!allowed(p.section)||p.start!==r.start||p.end!==r.end||p.text!==r.text||sha(p.text)!==r.checksum)return [];
+  return [{id:"patristic:"+r.id,kind:"SOURCE_FRAGMENT" as const,text:p.text,truncated:false,source:p.section.work,url:p.section.url,locator:p.section.locator+"; абзац "+(p.index+1),attribution:p.section.author,sourceAuthority:"PATRISTIC" as const,edition:p.section.edition,language:"ru",checksum:sha(p.text),licenseUrl:"https://creativecommons.org/publicdomain/mark/1.0/",rightsEvidence:grantById.get(p.section.id)!.evidenceUrl,modelEligible:true}];
+ });
+}

@@ -1,3 +1,4 @@
+import {searchPatristicTexts,patristicDraftEvidence} from "../../../lib/patristic-texts";
 import {patristicCatalogueLinks} from "../../../lib/patristic-catalogue";
 import {configuredQuestionShortlist} from "../../../lib/question-encoder-provider";
 import {safeKnownAnswer,verifyKnownQuestion} from "../../../lib/known-question-verifier";
@@ -28,7 +29,7 @@ export async function POST(request:Request){
    const known=safeKnownAnswer(body.query as string,context);
    if(known?.status==="KNOWN_EDITORIAL_DRAFT"){
     await takeBudget("answer",5);
-    return Response.json({pack:{knownAnswer:known,patristicCatalogue:patristicCatalogueLinks(known.references),evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
+    return Response.json({pack:{knownAnswer:known,patristicTexts:searchPatristicTexts(known.question,known.references,3),patristicCatalogue:patristicCatalogueLinks(known.references),evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
    }
   }
   const model=configuredModel();
@@ -55,6 +56,9 @@ export async function POST(request:Request){
   const planned=semanticPlan?.status==="MODEL"?{...options,searchExpansion:semanticPlan.expansion}:options;
   const pack=await contextualResearch(body.query as string,context,depth,provider,undefined,undefined,planned);
   if(!pack)throw new IntakeError(400,"query_invalid");
-  return Response.json({pack,semanticPlanning:semanticPlan?{status:semanticPlan.status,themes:semanticPlan.themes}: {status:"CALLER_HINTS"},answer:await synthesize(body.query as string,pack.evidence,model,[],researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
+  const pilot=process.env.SYMPHONY_PATRISTIC_DRAFT_ENABLED==="true"&&"patristicTexts" in pack&&pack.patristicTexts?patristicDraftEvidence(pack.patristicTexts).slice(0,2):[];
+  const combined=[...pack.evidence,...pilot];
+  const required=pilot.length?[pilot.map(e=>e.id)]:[];
+  return Response.json({pack:{...pack,evidence:combined},semanticPlanning:semanticPlan?{status:semanticPlan.status,themes:semanticPlan.themes}: {status:"CALLER_HINTS"},answer:await synthesize(body.query as string,combined,model,required,researchDepths[depth].bytes,dialogueGoal(body.query as string,context))},{headers});
  }catch(error){return intakeFailure(error)}
 }
