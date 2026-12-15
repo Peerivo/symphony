@@ -187,3 +187,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Expanded core author direct catalogue
 [ADR-0018](docs/ADR-0018-CORE-DIRECT-CATALOGUE.md): first 500 records each for Chrysostom, Theophylact, Theodoret; 1500 metadata records, 2398 links, 2387 distinct local canonical addresses. Feofan and original full texts preserved.
+
+### Public read-only search preview
+https://symphony.peerivo.net/ — simple search without an account. [ADR-0019](docs/ADR-0019-PUBLIC-SEARCH-PREVIEW.md). Direct verses and historical reflections, link-only commentary catalogue, clearly marked editorial drafts. No external AI or saved history.

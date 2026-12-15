@@ -1,0 +1,6 @@
+import snapshot from "../fixtures/sources/azbyka-mcp-pilot-20261215.json";
+import {AZBYKA_BOOK_ALIASES} from "./external-commentary";
+const titles=new Map(snapshot.books.filter(b=>b.canonical).map(b=>[b.slug,b.title]));
+export function bookTitle(book:string){return titles.get(AZBYKA_BOOK_ALIASES[book])??book}
+const short:Record<string,string>={Gen:"Быт.",Exod:"Исх.",Lev:"Лев.",Num:"Чис.",Deut:"Втор.",Josh:"Нав.",Judg:"Суд.",Ruth:"Руф.", "1Sam":"1 Цар.","2Sam":"2 Цар.","1Kgs":"3 Цар.","2Kgs":"4 Цар.","1Chr":"1 Пар.","2Chr":"2 Пар.",Ezra:"Езд.",Neh:"Неем.",Esth:"Есф.",Job:"Иов",Ps:"Пс.",Prov:"Притч.",Eccl:"Еккл.",Song:"Песн.",Isa:"Ис.",Jer:"Иер.",Lam:"Плач",Ezek:"Иез.",Dan:"Дан.",Hos:"Ос.",Joel:"Иоил.",Amos:"Ам.",Obad:"Авд.",Jonah:"Ион.",Mic:"Мих.",Nah:"Наум",Hab:"Авв.",Zeph:"Соф.",Hag:"Агг.",Zech:"Зах.",Mal:"Мал.",Matt:"Мф.",Mark:"Мк.",Luke:"Лк.",John:"Ин.",Acts:"Деян.",Rom:"Рим.","1Cor":"1 Кор.","2Cor":"2 Кор.",Gal:"Гал.",Eph:"Еф.",Phil:"Флп.",Col:"Кол.","1Thess":"1 Фес.","2Thess":"2 Фес.","1Tim":"1 Тим.","2Tim":"2 Тим.",Titus:"Тит.",Phlm:"Флм.",Heb:"Евр.",Jas:"Иак.","1Pet":"1 Пет.","2Pet":"2 Пет.","1John":"1 Ин.","2John":"2 Ин.","3John":"3 Ин.",Jude:"Иуд.",Rev:"Откр."};
+export function verseLabel(osis:string){const [book,ch,v]=osis.split(".");return short[book]&&ch&&v?short[book]+" "+ch+":"+v:osis}

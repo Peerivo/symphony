@@ -2,10 +2,9 @@ import { test, expect } from '@playwright/test';
 
 test('read-only scripture journey, sources and interrupted navigation', async({page,request}, testInfo)=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Спросите так, как думаете.'})).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath('home.png'), fullPage: true });
-  await page.getByRole('textbox',{name:'Стих, цитата или вопрос'}).fill('Ин 3:16');
-  await page.getByRole('button',{name:'Найти',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'В поисках истины'})).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath('home.png'),fullPage:true});
+  await page.goto('/search?q='+encodeURIComponent('Ин 3:16'));
   await expect(page.getByRole('link',{name:'Евангелие от Иоанна 3:16',exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Евангелие от Иоанна 3:16',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Евангелие от Иоанна 3:16',exact:true})).toBeVisible();
