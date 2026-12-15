@@ -1,3 +1,4 @@
+import {contrastQuestions} from "../lib/question-contrast";
 import {searchKnownQuestionIndex} from "../lib/known-question-index";
 import {eligibleKnownQuestion,safeKnownAnswer} from "../lib/known-question-verifier";
 import {validateSynthesis} from "../lib/answer";
@@ -20,7 +21,9 @@ async function main(){
  let questionCandidates;
  if(questionEmbedding!==undefined&&!input.topicId&&local?.status!=="KNOWN_EDITORIAL_DRAFT"&&eligibleKnownQuestion(input.query,context)){
   if(!process.env.SYMPHONY_QUESTION_VECTOR_DIR)throw Error("question_index_not_configured");
-  questionCandidates=searchKnownQuestionIndex(process.env.SYMPHONY_QUESTION_VECTOR_DIR,questionEmbedding);
+  const ranked=searchKnownQuestionIndex(process.env.SYMPHONY_QUESTION_VECTOR_DIR,questionEmbedding,process.env.SYMPHONY_QUESTION_DELTA_DIR);
+  const contrast=contrastQuestions(input.query,ranked.candidates);
+  questionCandidates={...ranked,candidates:contrast.candidates,contrast:{mode:contrast.mode,cueIds:contrast.cueIds}};
  }
  const result=await scriptureSkill(input,rank);
  if(answer!==undefined){

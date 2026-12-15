@@ -163,3 +163,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Question verification and index exchange
 [ADR-0010](docs/ADR-0010-KNOWN-QUESTION-VERIFICATION.md). [One-time E5 question index export in Colab](https://colab.research.google.com/github/Peerivo/symphony/blob/main/experiments/symphony-e5-question-index.ipynb). Import with node --import tsx scripts/import-known-question-bundle.ts FILE NEW_DIR. Model/rule suggestions require confirmation.
+
+### Real E5 question index and incremental expansion
+[ADR-0011](docs/ADR-0011-REAL-QUESTION-INDEX.md). Validated base bundle archived; import with scripts/import-known-question-bundle.ts, use SYMPHONY_QUESTION_VECTOR_DIR. Additional 60 formulations: python3 scripts/export_known_question_index.py --delta --out NEW_DIR; use SYMPHONY_QUESTION_DELTA_DIR. Optional HTTPS encoder adapter requires SYMPHONY_QUESTION_ENCODER_ENABLED=true, SYMPHONY_QUESTION_ENCODER_ENDPOINT, SYMPHONY_QUESTION_ENCODER_ALLOWED_ORIGIN, operator index dir, and consent-gated verifier. No live service enabled.

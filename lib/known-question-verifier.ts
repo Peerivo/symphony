@@ -1,4 +1,4 @@
-import {knownAnswer,knownQuestionCatalog} from "./known-answers";
+import {knownAnswer,expandedKnownQuestionCatalog} from "./known-answers";
 import {compileResearchContext,type ResearchContext} from "./research-context";
 import {parseReference} from "./search-query";
 export type QuestionChoice={id:string;question:string};
@@ -14,7 +14,8 @@ export async function verifyKnownQuestion(question:string,context:ResearchContex
  const local=safeKnownAnswer(question,context);
  if(local?.status==="KNOWN_EDITORIAL_DRAFT")return {status:"EXACT" as const,answer:local};
  if(!model||!eligibleKnownQuestion(question,context))return {status:"SKIPPED" as const,answer:local};
- const candidates=knownQuestionCatalog().filter(c=>shortlist===undefined||shortlist.includes(c.id));
+ const catalogue=expandedKnownQuestionCatalog();
+ const candidates=shortlist===undefined?catalogue:[...new Set(shortlist)].flatMap(id=>catalogue.filter(c=>c.id===id));
  if(!candidates.length||candidates.length>100)return {status:"ABSTAINED" as const,answer:local};
  let timer:ReturnType<typeof setTimeout>|undefined;
  try{

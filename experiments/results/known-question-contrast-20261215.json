@@ -1,0 +1,811 @@
+{
+  "method": "Development diagnostic; contrast rules written after seeing failures. Not independent. Shortlist only; no automatic answers.",
+  "count": 50,
+  "positive": 30,
+  "hit1Before": 27,
+  "hit1After": 30,
+  "hit3": 30,
+  "changed": 3,
+  "rows": [
+    {
+      "id": "q01",
+      "query": "Если Сын меньше Отца, как они могут быть равны по природе?",
+      "expected": "AP02",
+      "before": [
+        "AP02",
+        "AP23",
+        "AP22"
+      ],
+      "after": [
+        "AP02",
+        "AP23",
+        "AP22"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q02",
+      "query": "Разве первенец среди всего созданного сам не относится к созданному?",
+      "expected": "AP03",
+      "before": [
+        "AP03",
+        "AP02",
+        "AP09"
+      ],
+      "after": [
+        "AP03",
+        "AP02",
+        "AP09"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q03",
+      "query": "Неужели Спаситель до рождения был Михаилом?",
+      "expected": "AP04",
+      "before": [
+        "AP04",
+        "AP21",
+        "AP22"
+      ],
+      "after": [
+        "AP04",
+        "AP21",
+        "AP22"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q04",
+      "query": "У Духа Божия есть собственная воля или это просто энергия?",
+      "expected": "AP05",
+      "before": [
+        "AP05",
+        "P05",
+        "AP15"
+      ],
+      "after": [
+        "AP05",
+        "P05",
+        "AP15"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q05",
+      "query": "Наказание за грех означает небытие или вечное страдание?",
+      "expected": "AP07",
+      "before": [
+        "AP07",
+        "AP18",
+        "AP06"
+      ],
+      "after": [
+        "AP07",
+        "AP18",
+        "AP06"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q06",
+      "query": "Разве запрет делать изображения не относится и к церковным образам?",
+      "expected": "AP09",
+      "before": [
+        "AP09",
+        "AP20",
+        "AP12"
+      ],
+      "after": [
+        "AP09",
+        "AP20",
+        "AP12"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q07",
+      "query": "Была ли у орудия казни Спасителя перекладина?",
+      "expected": "AP10",
+      "before": [
+        "AP10",
+        "AP26",
+        "AP11"
+      ],
+      "after": [
+        "AP10",
+        "AP26",
+        "AP11"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q08",
+      "query": "Обязан ли верующий отдыхать именно в седьмой день недели?",
+      "expected": "AP12",
+      "before": [
+        "AP12",
+        "AP26",
+        "AP11"
+      ],
+      "after": [
+        "AP12",
+        "AP26",
+        "AP11"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q09",
+      "query": "Если апостолы оставили книги, зачем ещё устная передача учения?",
+      "expected": "AP13",
+      "before": [
+        "AP13",
+        "AP25",
+        "AP24"
+      ],
+      "after": [
+        "AP13",
+        "AP25",
+        "AP24"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q10",
+      "query": "Можно ли обрести спасение, ничего доброго не совершая, но веруя?",
+      "expected": "AP14",
+      "before": [
+        "AP14",
+        "AP26",
+        "AP17"
+      ],
+      "after": [
+        "AP14",
+        "AP26",
+        "AP17"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q11",
+      "query": "Хлеб и вино на литургии остаются просто памятными знаками?",
+      "expected": "AP15",
+      "before": [
+        "AP16",
+        "AP15",
+        "AP09"
+      ],
+      "after": [
+        "AP15",
+        "AP16",
+        "AP09"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q12",
+      "query": "Меняет ли омовение в купели человека или лишь показывает уже принятую веру?",
+      "expected": "AP16",
+      "before": [
+        "AP16",
+        "AP26",
+        "AP13"
+      ],
+      "after": [
+        "AP16",
+        "AP26",
+        "AP13"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q13",
+      "query": "Можно ли принять крещение за того, кто уже скончался?",
+      "expected": "AP17",
+      "before": [
+        "AP17",
+        "AP16",
+        "AP18"
+      ],
+      "after": [
+        "AP17",
+        "AP16",
+        "AP18"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q14",
+      "query": "До всеобщего воскресения покойные пребывают без сознания?",
+      "expected": "AP18",
+      "before": [
+        "AP18",
+        "AP06",
+        "AP17"
+      ],
+      "after": [
+        "AP18",
+        "AP06",
+        "AP17"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q15",
+      "query": "Не отнимает ли просьба к угодникам Божиим о молитве роль Христа?",
+      "expected": "AP19",
+      "before": [
+        "AP19",
+        "AP20",
+        "AP09"
+      ],
+      "after": [
+        "AP19",
+        "AP20",
+        "AP09"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q16",
+      "query": "Почему христиане прикладываются к останкам праведников?",
+      "expected": "AP20",
+      "before": [
+        "AP20",
+        "AP27",
+        "AP24"
+      ],
+      "after": [
+        "AP20",
+        "AP27",
+        "AP24"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q17",
+      "query": "Сохранила ли Матерь Господа девство и после родов?",
+      "expected": "AP21",
+      "before": [
+        "AP21",
+        "AP22",
+        "AP02"
+      ],
+      "after": [
+        "AP21",
+        "AP22",
+        "AP02"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q18",
+      "query": "Имел ли Спаситель родных братьев от той же матери?",
+      "expected": "AP22",
+      "before": [
+        "AP22",
+        "AP02",
+        "AP04"
+      ],
+      "after": [
+        "AP22",
+        "AP02",
+        "AP04"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q19",
+      "query": "Зачем прослеживать цепь рукоположений до учеников Христа?",
+      "expected": "AP25",
+      "before": [
+        "AP20",
+        "AP19",
+        "AP25"
+      ],
+      "after": [
+        "AP25",
+        "AP20",
+        "AP19"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q20",
+      "query": "Есть ли смысл просить Господа о тех, кого уже нет среди живых?",
+      "expected": "AP27",
+      "before": [
+        "AP27",
+        "AP17",
+        "AP18"
+      ],
+      "after": [
+        "AP27",
+        "AP17",
+        "AP18"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q21",
+      "query": "Как удержаться от желания отплатить злом за зло?",
+      "expected": "P01",
+      "before": [
+        "P01",
+        "P06",
+        "P08"
+      ],
+      "after": [
+        "P01",
+        "P06",
+        "P08"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q22",
+      "query": "Как отпустить обиду на того, кто предал моё доверие?",
+      "expected": "P02",
+      "before": [
+        "P02",
+        "P01",
+        "P04"
+      ],
+      "after": [
+        "P02",
+        "P01",
+        "P04"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q23",
+      "query": "Не нахожу покоя из-за того, что может случиться завтра.",
+      "expected": "P03",
+      "before": [
+        "P03",
+        "AP18",
+        "P10"
+      ],
+      "after": [
+        "P03",
+        "AP18",
+        "P10"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q24",
+      "query": "Постоянно замечаю чужие недостатки и выношу людям приговор.",
+      "expected": "P04",
+      "before": [
+        "AP07",
+        "P04",
+        "P08"
+      ],
+      "after": [
+        "P04",
+        "AP07",
+        "P08"
+      ],
+      "mode": "CONTRAST_HINT"
+    },
+    {
+      "id": "q25",
+      "query": "Какой смысл говорить Господу о своих нуждах, если Ему они известны?",
+      "expected": "P05",
+      "before": [
+        "P05",
+        "AP19",
+        "AP24"
+      ],
+      "after": [
+        "P05",
+        "AP19",
+        "AP24"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q26",
+      "query": "В голове возникают мысли, которых я не хочу.",
+      "expected": "P06",
+      "before": [
+        "P06",
+        "P01",
+        "P08"
+      ],
+      "after": [
+        "P06",
+        "P01",
+        "P08"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q27",
+      "query": "Всё время хочется заслужить уважение окружающих.",
+      "expected": "P07",
+      "before": [
+        "P07",
+        "AP12",
+        "AP09"
+      ],
+      "after": [
+        "P07",
+        "AP12",
+        "AP09"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q28",
+      "query": "В разгар конфликта не могу остановить вспышку раздражения.",
+      "expected": "P08",
+      "before": [
+        "P08",
+        "P10",
+        "P01"
+      ],
+      "after": [
+        "P08",
+        "P10",
+        "P01"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q29",
+      "query": "У меня появилась неуверенность в истинности христианства.",
+      "expected": "P09",
+      "before": [
+        "P09",
+        "AP10",
+        "AP25"
+      ],
+      "after": [
+        "P09",
+        "AP10",
+        "AP25"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q30",
+      "query": "После размолвки хочу восстановить мир, но не знаю с чего начать.",
+      "expected": "P10",
+      "before": [
+        "P10",
+        "P01",
+        "AP14"
+      ],
+      "after": [
+        "P10",
+        "P01",
+        "AP14"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q31",
+      "query": "Когда установлен праздник Троицы?",
+      "expected": null,
+      "before": [
+        "AP12",
+        "AP11",
+        "AP20"
+      ],
+      "after": [
+        "AP12",
+        "AP11",
+        "AP20"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q32",
+      "query": "Почему Бог допустил гибель ребёнка?",
+      "expected": null,
+      "before": [
+        "AP02",
+        "AP24",
+        "AP23"
+      ],
+      "after": [
+        "AP02",
+        "AP24",
+        "AP23"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q33",
+      "query": "Можно ли крестить младенца?",
+      "expected": null,
+      "before": [
+        "AP17",
+        "AP16",
+        "AP10"
+      ],
+      "after": [
+        "AP17",
+        "AP16",
+        "AP10"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q34",
+      "query": "Как подготовиться к причащению?",
+      "expected": null,
+      "before": [
+        "AP24",
+        "P10",
+        "P09"
+      ],
+      "after": [
+        "AP24",
+        "P10",
+        "P09"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q35",
+      "query": "Какие иконы изображают воскресение Христа?",
+      "expected": null,
+      "before": [
+        "AP11",
+        "AP10",
+        "AP04"
+      ],
+      "after": [
+        "AP11",
+        "AP10",
+        "AP04"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q36",
+      "query": "Как отличить покаяние от чувства вины?",
+      "expected": null,
+      "before": [
+        "P02",
+        "P04",
+        "P01"
+      ],
+      "after": [
+        "P02",
+        "P04",
+        "P01"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q37",
+      "query": "Надо ли прощать и одновременно восстанавливать доверие после насилия?",
+      "expected": null,
+      "before": [
+        "P10",
+        "AP26",
+        "AP24"
+      ],
+      "after": [
+        "P10",
+        "AP26",
+        "AP24"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q38",
+      "query": "Чем молитва за умершего отличается от крещения за умершего?",
+      "expected": null,
+      "before": [
+        "AP17",
+        "AP27",
+        "AP18"
+      ],
+      "after": [
+        "AP17",
+        "AP27",
+        "AP18"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q39",
+      "query": "Как выбрать священника для исповеди?",
+      "expected": null,
+      "before": [
+        "AP24",
+        "AP19",
+        "AP23"
+      ],
+      "after": [
+        "AP24",
+        "AP19",
+        "AP23"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q40",
+      "query": "Сколько книг в Ветхом Завете?",
+      "expected": null,
+      "before": [
+        "AP13",
+        "AP01",
+        "AP05"
+      ],
+      "after": [
+        "AP13",
+        "AP01",
+        "AP05"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q41",
+      "query": "Как молиться за живого больного?",
+      "expected": null,
+      "before": [
+        "AP27",
+        "AP17",
+        "AP19"
+      ],
+      "after": [
+        "AP27",
+        "AP17",
+        "AP19"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q42",
+      "query": "Почему человек боится смерти?",
+      "expected": null,
+      "before": [
+        "AP18",
+        "AP06",
+        "AP27"
+      ],
+      "after": [
+        "AP18",
+        "AP06",
+        "AP27"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q43",
+      "query": "Расскажи о воскресении Лазаря.",
+      "expected": null,
+      "before": [
+        "AP18",
+        "AP24",
+        "AP10"
+      ],
+      "after": [
+        "AP18",
+        "AP24",
+        "AP10"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q44",
+      "query": "Что такое Священное Предание в католицизме?",
+      "expected": null,
+      "before": [
+        "AP13",
+        "AP24",
+        "AP16"
+      ],
+      "after": [
+        "AP13",
+        "AP24",
+        "AP16"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q45",
+      "query": "Как объяснить ребенку смерть близкого?",
+      "expected": null,
+      "before": [
+        "AP06",
+        "AP02",
+        "AP17"
+      ],
+      "after": [
+        "AP06",
+        "AP02",
+        "AP17"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q46",
+      "query": "Мф. 1:25",
+      "expected": null,
+      "before": [
+        "AP21",
+        "AP01",
+        "AP04"
+      ],
+      "after": [
+        "AP21",
+        "AP01",
+        "AP04"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q47",
+      "query": "Коран 4:171",
+      "expected": null,
+      "before": [
+        "AP08",
+        "AP21",
+        "P05"
+      ],
+      "after": [
+        "AP08",
+        "AP21",
+        "P05"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q48",
+      "query": "Как приготовить хлеб?",
+      "expected": null,
+      "before": [
+        "AP28",
+        "AP09",
+        "AP05"
+      ],
+      "after": [
+        "AP28",
+        "AP09",
+        "AP05"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q49",
+      "query": "Как вернуть деньги после мошенничества?",
+      "expected": null,
+      "before": [
+        "P01",
+        "P10",
+        "P02"
+      ],
+      "after": [
+        "P01",
+        "P10",
+        "P02"
+      ],
+      "mode": "UNCHANGED"
+    },
+    {
+      "id": "q50",
+      "query": "Что означает слово благодать?",
+      "expected": null,
+      "before": [
+        "AP26",
+        "AP05",
+        "AP21"
+      ],
+      "after": [
+        "AP26",
+        "AP05",
+        "AP21"
+      ],
+      "mode": "UNCHANGED"
+    }
+  ]
+}
