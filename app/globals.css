@@ -37,3 +37,59 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 
 .research-page select { max-width:100%;padding:8px;font:inherit; }
 .research-page details, .research-page li { overflow-wrap:anywhere; }
+
+/* Public reading and discovery experience. */
+.public-symphony{--ink:#24352e;--muted:#6d766c;--gold:#ab8753;--line:#deded0;--paper:#fffefa;max-width:1120px;padding:24px 40px 32px;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.public-symphony a{color:inherit;text-underline-offset:4px}
+.public-symphony .ps-header{border-bottom:1px solid var(--line);padding-bottom:18px;gap:16px}
+.ps-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.ps-brand svg{width:44px;height:44px;color:#877049;flex:none}
+.ps-brand span{font:600 26px/1.1 Georgia,serif!important;color:var(--ink)!important;display:block!important}
+.ps-brand small{display:block;font:600 9px/2 system-ui;letter-spacing:.18em;color:#7a7969}
+.ps-header nav{display:flex;gap:24px;margin:0;font:500 14px system-ui}
+.ps-header nav a{text-decoration:none}
+.ps-hero{text-align:center;padding:70px 0 36px;max-width:860px;margin:auto}
+.ps-ornament{color:var(--gold);font-size:30px;margin-bottom:16px}
+.public-symphony .ps-kicker{font:600 11px/1.5 system-ui;letter-spacing:.19em;color:#85704d;margin:0 0 12px}
+.public-symphony .ps-hero h1{font-size:clamp(44px,6.8vw,76px);letter-spacing:-.045em;line-height:1.04;font-weight:400;margin:12px 0 20px}
+.public-symphony .ps-lead{font-size:clamp(18px,2.4vw,23px);line-height:1.5;color:var(--muted);margin:0 0 32px}
+.public-symphony .ps-search{background:var(--paper);box-shadow:0 9px 35px #393b2520;border:1px solid #d5d6c6;display:flex;flex-direction:row;align-items:center;gap:6px;border-radius:14px;padding:8px;margin:0 auto 12px;max-width:760px}
+.ps-search input{border:0;background:transparent;padding:16px 14px;min-height:56px;box-shadow:none;font:18px/1.4 system-ui;flex:1}
+.public-symphony .ps-search button{display:flex;align-items:center;gap:18px;background:#34483b;color:#fffefa;font:600 15px system-ui;min-height:56px;padding:0 22px;border-radius:9px;white-space:nowrap}
+.ps-search button span{font-size:20px}
+.public-symphony .ps-hint{font:13px/1.5 system-ui;color:var(--muted);margin:0 0 26px}
+.ps-examples{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.public-symphony .ps-examples button{font:500 13px/1.4 system-ui;color:var(--ink);border:1px solid var(--line);background:#ffffff4d;min-height:42px;padding:10px 14px;border-radius:30px}
+.ps-examples button:hover,.ps-tabs button:hover{background:#e8e9de}
+.ps-message{font:14px/1.5 system-ui;color:var(--muted);min-height:25px;margin-top:12px}
+.ps-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin:6px auto 42px;max-width:880px;gap:30px}
+.ps-intro>div{padding:10px 12px}
+.ps-intro span{font:12px system-ui;color:var(--gold);letter-spacing:.1em}
+.public-symphony .ps-intro h2{font-size:25px;font-weight:400;margin:10px 0}
+.public-symphony .ps-intro p{font:14px/1.6 system-ui;color:var(--muted);margin:0}
+.ps-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;font:12px/1.5 system-ui;color:var(--muted);padding:20px 0}
+.ps-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ps-results{max-width:860px;margin:0 auto 30px;scroll-margin-top:24px}
+.ps-result-head h2{font-size:clamp(28px,5vw,42px);font-weight:400;margin:8px 0}
+.public-symphony .ps-result-head p:not(.ps-kicker){font:15px/1.6 system-ui;color:var(--muted)}
+.ps-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin:12px 0;overflow-wrap:anywhere}
+.ps-panel h3,.ps-panel h4{font-size:24px;font-weight:400;margin:9px 0 12px}
+.public-symphony .ps-panel p{font-size:19px;color:var(--ink);line-height:1.65;margin:10px 0}
+.ps-panel .ps-label{font:600 11px/1.5 system-ui;color:#77603d;letter-spacing:.04em}
+.ps-panel.ps-answer{border-left:4px solid var(--gold)}
+.ps-panel .ps-context{font:13px/1.5 system-ui!important;color:var(--muted)!important}
+.ps-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.public-symphony .ps-tabs button{font:600 14px system-ui;min-height:44px;background:transparent;color:var(--muted);padding:10px 15px;border-radius:8px}
+.public-symphony .ps-tabs button[aria-pressed=true]{background:#34483b;color:white}
+.ps-tabs span{margin-left:7px;opacity:.8;font-size:12px}
+.ps-result-section>h3{font-size:27px;font-weight:400;margin:24px 0 12px}
+.ps-ref{font:600 15px system-ui;color:#75613f!important;text-decoration:none}
+.public-symphony .ps-verse blockquote{margin:14px 0 16px;padding-left:17px;border-left:2px solid #c9b181;font-size:22px;line-height:1.65;color:var(--ink)}
+.ps-source{font:13px/1.6 system-ui!important;color:var(--muted)!important}
+.public-symphony .ps-inline,.public-symphony .ps-choice{background:#eef0e7;color:var(--ink);font:500 14px/1.5 system-ui;padding:10px 13px;min-height:44px;margin:12px 0 0;text-align:left;white-space:normal}
+.ps-choice{display:block;width:100%}
+.ps-link-row{border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:15px 0;font:14px/1.6 system-ui}
+.ps-link-row div{min-width:0}.ps-link-row div a{display:block;color:#736142;text-decoration:none}.ps-link-row>a{white-space:nowrap;font-size:12px}
+.ps-subhead{font-size:20px;font-weight:400;margin:24px 0 10px}
+@media(max-width:650px){.public-symphony{padding:18px 18px 24px}.ps-brand svg{width:34px;height:34px}.ps-brand span{font-size:22px!important}.ps-brand small{font-size:8px}.ps-header nav{gap:12px;font-size:12px}.ps-hero{padding:48px 0 22px}.ps-ornament{font-size:25px}.ps-desktop{display:none}.ps-search input{font-size:16px;padding:10px 8px;min-height:48px}.public-symphony .ps-search button{min-height:48px;padding:0 12px;gap:5px;font-size:14px}.ps-intro{grid-template-columns:1fr;gap:0;padding:16px 0}.ps-intro>div{padding:12px 0;border-bottom:1px solid var(--line)}.ps-intro>div:last-child{border:0}.ps-panel{padding:19px 16px}.public-symphony .ps-panel p{font-size:17px}.public-symphony .ps-verse blockquote{font-size:19px}.ps-tabs{gap:4px}.public-symphony .ps-tabs button{padding:8px 10px;font-size:12px}.ps-link-row{gap:10px}}

@@ -1,0 +1,22 @@
+import {verseLabel} from "./scripture-labels";
+import {safeKnownAnswer} from "./known-question-verifier";
+import {retrieveScripture} from "./concept-retrieval";
+import {indexedEvidence,indexedVerse} from "./scripture-index";
+import {patristicResearch} from "./patristic-texts";
+import {patristicCatalogueLinks} from "./patristic-catalogue";
+import {parseReference,prepareSearchQuery} from "./search-query";
+import {parseComparativeReference} from "./interreligious";
+const context={purpose:"auto" as const,previousReferences:[]};
+export function publicSearch(query:string){
+ const q=query.trim();
+ if(!q||q.length>300||!prepareSearchQuery(q)||parseComparativeReference(q))return null;
+ const known=safeKnownAnswer(q,context);
+ const exact=parseReference(q);
+ const ranked=exact?Array.from({length:Math.min(24,exact.endVerse-exact.verse+1)},(_,i)=>exact.book+"."+exact.chapter+"."+(exact.verse+i)).filter(r=>!!indexedVerse(r)):known?.status==="KNOWN_EDITORIAL_DRAFT"?[...new Set(known.references)]:retrieveScripture(q,context,[],12).references;
+ const refs=ranked.slice(0,12);
+ const scripture=refs.flatMap(r=>{const e=indexedEvidence(r);return e?[{...e,label:verseLabel(r)}]:[]});
+ const patristic=patristicResearch(q,refs,4);
+ const direct=patristic.directFeofan;
+ const catalogue=patristicCatalogueLinks(refs,18).map(c=>({...c,label:verseLabel(c.reference)}));
+ return {query:q,mode:exact?"REFERENCE" as const:"TOPIC" as const,scripture,directFeofan:direct.sections,moreDirect:Math.max(0,direct.totalSections-direct.sections.length),patristicTexts:patristic.patristicTexts,catalogue,answer:known?.status==="KNOWN_EDITORIAL_DRAFT"?{question:known.question,text:known.response,status:"EDITORIAL_DRAFT" as const}:null,choices:known?.status==="AMBIGUOUS"?known.choices:[],status:scripture.length||direct.sections.length||patristic.patristicTexts.length||catalogue.length?"FOUND" as const:"NO_MATCH" as const};
+}
