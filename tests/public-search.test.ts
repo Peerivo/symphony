@@ -71,3 +71,22 @@ test("GigaChat incomplete output is rejected without using its reasoning",async(
  const f:typeof fetch=async()=>Response.json({choices:[{finish_reason:"length",message:{role:"assistant",content:'{"queries":[],"references":[],"themes":[]}'}}]});
  await assert.rejects(configuredPublicPlanner(env,f)!({question:"Тест",purpose:"auto",themes:[]}),/model_incomplete_output/);
 });
+
+test("related question is a candidate, not an automatic answer",()=>{
+ const r=publicSearch("Как молиться за умерших родственников?")!;
+ assert.equal(r.relatedQuestion?.id,"AP27");
+ assert.equal(r.answer,null);
+ assert.equal(r.retrievalStatus,"CANDIDATES");
+ assert.ok(r.scripture.some(e=>e.osis==="Luke.20.38"));
+ const selected=publicSearch(r.relatedQuestion!.question)!;
+ assert.equal(selected.answer?.status,"EDITORIAL_DRAFT");
+});
+test("remembered wording inside question retrieves a real quotation",()=>{
+ const r=publicSearch("Что означает соль земли?")!;
+ assert.equal(r.retrievalStatus,"EXACT_QUOTE");
+ assert.ok(r.scripture.some(e=>e.osis==="Matt.5.13"));
+ assert.equal(r.answer,null);
+ assert.equal(r.relatedQuestion,null);
+ assert.equal(publicSearch("Притч. 3:7")?.retrievalStatus,"EXACT_REFERENCE");
+ assert.equal(publicSearch("Как простить обидчика")?.retrievalStatus,"KNOWN_QUESTION");
+});

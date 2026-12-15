@@ -143,3 +143,7 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .public-symphony .ps-read-more{padding:5px 0;border:0;background:transparent;color:#365542;font:600 13px/1.5 system-ui;min-height:32px;text-align:left}
 .ps-read-more:hover{text-decoration:underline}
 .ps-reading .ps-source{font-size:12px!important}
+
+.ps-feedback{flex-basis:100%;text-align:center;line-height:1.6}.ps-feedback a{font-weight:600;overflow-wrap:anywhere}
+
+.ps-candidate-notice{margin:12px 0 6px;color:var(--muted);font:13px/1.5 system-ui}
