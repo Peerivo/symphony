@@ -1,5 +1,6 @@
 "use client";
-import {useState,useRef,useEffect} from "react";
+import {useState,useRef,useEffect,useId} from "react";
+import {readingPreview} from "../lib/reading-preview";
 import type {publicSearch,compactPublicAnswer} from "../lib/public-search";
 type Result=NonNullable<ReturnType<typeof publicSearch>>&{aiAnswer?:Awaited<ReturnType<typeof compactPublicAnswer>>;aiStatus?:string};
 const examples=["Как простить обидчика","Зачем молиться если Бог всё знает?","Притч. 3:7","Пс. 1:1"];
@@ -52,11 +53,29 @@ function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(
  <div className="ps-tabs" role="group" aria-label="Виды материалов">{[{id:"all",label:"Все материалы"},{id:"bible",label:"Писание",count:r.scripture.length},{id:"fathers",label:"Святые отцы",count:n}].map(t=><button key={t.id} type="button" aria-pressed={tab===t.id} onClick={()=>setTab(t.id)}>{t.label}{t.count!==undefined&&<span>{t.count}</span>}</button>)}</div>
  {tab!=="fathers"&&<section className="ps-result-section"><h3>Священное Писание</h3>{!r.scripture.length&&<p>Места Писания пока не найдены.</p>}{r.scripture.slice(0,3).map(e=><article className="ps-panel ps-verse" key={e.id}><a className="ps-ref" href={e.osis?"/scripture/"+e.osis.split(".").slice(0,2).join("/")+"#v"+e.osis.split(".")[2]:e.url}>{e.label}</a><blockquote>{e.text}</blockquote><div className="ps-verse-tools"><span>Синодальный перевод · <a href={e.url} rel="noreferrer">Источник ↗</a></span>{e.osis&&<button className="ps-inline" onClick={()=>{if(r.mode==="REFERENCE")setTab("fathers");else void search(e.osis!)}}>Толкования к стиху →</button>}</div></article>)}{r.scripture.length>3&&<details className="ps-more"><summary>Ещё {r.scripture.length-3} мест Писания</summary>{r.scripture.slice(3).map(e=><article className="ps-panel ps-verse" key={e.id}><a className="ps-ref" href={e.osis?"/scripture/"+e.osis.split(".").slice(0,2).join("/")+"#v"+e.osis.split(".")[2]:e.url}>{e.label}</a><blockquote>{e.text}</blockquote><div className="ps-verse-tools"><span>Синодальный перевод · <a href={e.url} rel="noreferrer">Источник ↗</a></span>{e.osis&&<button className="ps-inline" onClick={()=>{if(r.mode==="REFERENCE")setTab("fathers");else void search(e.osis!)}}>Толкования к стиху →</button>}</div></article>)}</details>}</section>}
  {tab!=="bible"&&<section className="ps-result-section"><h3>Толкования и святоотеческие тексты</h3>
- {!!r.directFeofan.length&&r.directFeofan.map(c=><article className="ps-panel" key={c.id}><span className="ps-label">{c.relation==="CITES"?"Прямая цитата Писания":"Чтение дня"}</span><h4>{c.author}</h4><p className="ps-context">{c.work} · {c.locator}</p><details className="ps-more"><summary>Полный текст размышления</summary>{c.text.split("\n\n").map((p,i)=><p key={i}>{p}</p>)}</details><a className="ps-source" href={c.url} rel="noreferrer">Читать оригинал ↗</a></article>)}
+ {r.directFeofan.map(c=><ReadingCard key={c.id} {...c} fullReflection/>)}
  {!!r.moreDirect&&<p>Ещё связанных размышлений: {r.moreDirect}. Уточните конкретный стих.</p>}
  {!!r.catalogue.length&&<div className="ps-panel"><h4>Другие толкования по стихам</h4><p className="ps-context">Прямые связи из каталога «Азбуки веры». Полные тексты доступны у источника.</p>{r.catalogue.slice(0,4).map(c=><div className="ps-link-row" key={c.recordId}><div><b>{c.author}</b><a href={c.url} rel="noreferrer">{c.title} ↗</a></div><a href={c.verseUrl} rel="noreferrer">{c.label}</a></div>)}{r.catalogue.length>4&&<details className="ps-more"><summary>Ещё {r.catalogue.length-4} ссылок на толкования</summary>{r.catalogue.slice(4).map(c=><div className="ps-link-row" key={c.recordId}><div><b>{c.author}</b><a href={c.url} rel="noreferrer">{c.title} ↗</a></div><a href={c.verseUrl} rel="noreferrer">{c.label}</a></div>)}</details>}</div>}
- {!!r.patristicTexts.length&&<><h4 className="ps-subhead">Дополнительные материалы по теме</h4>{r.patristicTexts.map(c=><article className="ps-panel" key={c.id}><span className="ps-label">Материал для исследования</span><h4>{c.author}</h4><details className="ps-more"><summary>Читать фрагмент</summary><p>{c.text}</p></details><a className="ps-source" href={c.url} rel="noreferrer">{c.locator} ↗</a></article>)}</>}
+ {!!r.patristicTexts.length&&<><h4 className="ps-subhead">Дополнительные материалы по теме</h4>{r.patristicTexts.map(c=><ReadingCard key={c.id} {...c}/>)}</>}
  {!n&&<p>В подключённой библиотеке пока нет подходящих толкований.</p>}
  </section>}
  </>
+}
+
+function ReadingCard({author,work,locator,url,text,linkedLabels,relation,fullReflection=false}:{author:string;work:string;locator:string;url:string;text:string;linkedLabels:string[];relation:string;fullReflection?:boolean}){
+ const [expanded,setExpanded]=useState(false);
+ const id=useId();
+ const preview=readingPreview(text);
+ const shown=expanded?text:preview.text;
+ const paragraphs=shown.split("\n\n");
+ return <article className="ps-panel ps-reading">
+  <h4>{author}</h4>
+  <p className="ps-context">{work} · {locator}</p>
+  {!!linkedLabels.length&&<p className="ps-context ps-related">{relation==="READING_CONTEXT"?"К чтению":"Связано со стихами"}: {linkedLabels.join(", ")}</p>}
+  <div id={id} className="ps-reading-body">{paragraphs.map((p,i)=><p key={i}>{p}{!expanded&&preview.hasMore&&i===paragraphs.length-1?"…":""}</p>)}</div>
+  <div className="ps-reading-tools">
+   {preview.hasMore&&<button type="button" className="ps-read-more" aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(v=>!v)}>{expanded?"Свернуть":"Продолжить чтение"} <span aria-hidden="true">{expanded?"↑":"↓"}</span></button>}
+   <a className="ps-source" href={url} rel="noreferrer">{fullReflection?"Оригинал произведения":"Читать в источнике"} ↗</a>
+  </div>
+ </article>
 }
