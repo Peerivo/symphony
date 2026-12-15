@@ -22,7 +22,7 @@ test("approved endpoint obtains bounded candidate list including pending cards",
  }) as typeof fetch;
  const search=(dir:string,raw:unknown,delta?:string)=>{
   assert.equal(dir,"/operator/index");assert.deepEqual(raw,{vector:"mock"});assert.equal(delta,undefined);
-  return {mode:"CANDIDATES_ONLY" as const,modelId:questionEncoder.modelId,catalogSha256:questionCatalogHash(),indexedFormulations:114,pendingFormulations:60,candidates:[{id:"AP16",question:"Крещение",score:.82},{id:"AP15",question:"Причастие",score:.81},{id:"AP09",question:"Иконы",score:.80}]};
+  return {mode:"CANDIDATES_ONLY" as const,modelId:questionEncoder.modelId,catalogSha256:questionCatalogHash(),indexedFormulations:114,pendingFormulations:60,protectedCandidates:[{id:"AP16",question:"Крещение",score:.82},{id:"AP15",question:"Причастие",score:.81},{id:"AP09",question:"Иконы",score:.80}],candidates:[{id:"AP16",question:"Крещение",score:.82},{id:"AP15",question:"Причастие",score:.81},{id:"AP09",question:"Иконы",score:.80}]};
  };
  const ids=await configuredQuestionShortlist(env,fetcher,search)! ("Хлеб и вино на литургии остаются просто памятными знаками?",context);
  assert.equal(ids?.[0],"AP15");assert.ok(ids?.includes("P30"));assert.equal(ids?.length,23);
