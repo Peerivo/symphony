@@ -1,3 +1,4 @@
+import {expandedCoreCatalogueLinks} from "./core-patristic-catalogue";
 import {feofanCatalogueLinks} from "./feofan-catalogue";
 import snapshot from "../fixtures/sources/azbyka-mcp-pilot-20261215.json";
 import {externalCommentaryForVerse} from "./external-commentary";
@@ -21,21 +22,15 @@ export function validatePatristicCatalogue(){
  for(const l of snapshot.links){if(!records.has(String(l.interpretationTranslation)))throw Error("missing_record");address(l)}
  return catalogueStats();
 }
-const links=new Map<string,Row[]>();
-for(const l of snapshot.links){const a=address(l),r=records.get(String(l.interpretationTranslation));if(r)links.set(a,[...links.get(a)??[],r])}
 export function patristicCatalogueLinks(refs:readonly string[],limit=18){
- const result=[],seen=new Set<number>();
- for(const osis of refs.slice(0,24)){
-  const ref=externalCommentaryForVerse(osis);if(!ref)continue;
-  const raw=new URL(ref.url).search.slice(1).replace(/=$/,"");
-  for(const r of links.get(raw)??[]){
-   if(seen.has(r.id))continue;
-   const author=authors.get(String(r.interpretation)),source=sources.get(String(r.source)),url=safe(r.quoteUrl)||safe(source?.url);
-   if(!author||author.hidden||!source||!url||!relations.has(r.interpretation+":"+r.source)||!sourcePath(url,r.interpretation))continue;
-   seen.add(r.id);
-   result.push({recordId:r.id,authorId:author.id,author:author.title.trim(),sourceId:source.id,title:source.title,url,reference:osis,upstreamAddress:raw,alignment:"ADDRESS_ONLY" as const,mode:"LINK_ONLY" as const,rights:"REVIEW_REQUIRED" as const,editorialStatus:"DRAFT" as const});
-   if(result.length>=limit)return result;
+ if(limit<=0)return [];
+ const seen=new Set<number>(),out=[];
+ for(const ref of [...new Set(refs)].slice(0,24)){
+  for(const row of [...expandedCoreCatalogueLinks([ref],limit),...feofanCatalogueLinks([ref],limit)]){
+   if(seen.has(row.recordId))continue;
+   seen.add(row.recordId);out.push(row);
+   if(out.length>=limit)return out;
   }
  }
- return [...result,...feofanCatalogueLinks(refs,limit-result.length)].slice(0,limit);
+ return out;
 }
