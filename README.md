@@ -181,3 +181,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Feofan direct commentary catalogue
 [ADR-0016](docs/ADR-0016-FEOFAN-CATALOGUE.md): 2155 Russian commentary metadata records, 2387 direct links, 2368 canonical verse addresses. Link-only sources remain separate from local historical full texts.
+
+### Verified patristic E5 replay
+[ADR-0017](docs/ADR-0017-PATRISTIC-DENSE-REPLAY.md). Actual 750 fragment vectors and 60 delta question vectors validated locally; optional CLI patristicEmbedding and SYMPHONY_PATRISTIC_VECTOR_DIR after approved bundle import. Direct verse lookup is primary. Server artifact installation pending.

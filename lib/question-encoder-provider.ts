@@ -19,7 +19,7 @@ export function configuredQuestionShortlist(env:Record<string,string|undefined>=
    const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
    try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>50000){await reader.cancel();return undefined}chunks.push(value)}}finally{reader.releaseLock()}
    const ranked=search(dir,JSON.parse(Buffer.concat(chunks).toString("utf8")),delta);
-   const contrast=contrastQuestions(q,ranked.candidates);
+   const contrast=contrastQuestions(q,ranked.protectedCandidates??ranked.candidates);
    const localIds=local?.status==="AMBIGUOUS"?local.choices.map(c=>c.id):[];
    // Until incremental vectors exist, keep unindexed cards visible to the verifier.
    const pending=ranked.pendingFormulations?pendingQuestionFormulations().map(([id])=>id):[];

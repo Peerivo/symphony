@@ -29,15 +29,21 @@ function rankSegment(manifest:unknown,bytes:Buffer,embedding:unknown,forms:reado
  }
  return best;
 }
-function result(best:Map<string,number>,limit:number,delta:boolean){
+type Candidate={id:string;question:string;score:number};
+function top(best:Map<string,number>,limit:number):Candidate[]{
  const names=new Map(expandedKnownQuestionCatalog().map(c=>[c.id,c.question]));
- return {mode:"CANDIDATES_ONLY" as const,modelId:questionEncoder.modelId,catalogSha256:questionCatalogHash(),indexedFormulations:knownQuestionFormulations().length+(delta?pendingQuestionFormulations().length:0),pendingFormulations:delta?0:pendingQuestionFormulations().length,candidates:[...best].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,Math.min(5,Math.max(1,Math.floor(limit)||3))).map(([id,score])=>({id,question:names.get(id)!,score}))};
+ return [...best].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,limit).map(([id,score])=>({id,question:names.get(id)!,score}));
 }
-
 export function rankKnownQuestionVectors(manifest:unknown,bytes:Buffer,embedding:unknown,limit=3,delta?:{manifest:unknown;bytes:Buffer}){
- const best=rankSegment(manifest,bytes,embedding,knownQuestionFormulations());
- if(delta)for(const [id,score] of rankSegment(delta.manifest,delta.bytes,embedding,pendingQuestionFormulations()))best.set(id,Math.max(best.get(id)??-2,score));
- return result(best,limit,!!delta);
+ const base=rankSegment(manifest,bytes,embedding,knownQuestionFormulations());
+ const added=delta?rankSegment(delta.manifest,delta.bytes,embedding,pendingQuestionFormulations()):undefined;
+ const best=new Map(base);
+ if(added)for(const [id,score] of added)best.set(id,Math.max(best.get(id)??-2,score));
+ const n=Math.min(5,Math.max(1,Math.floor(limit)||3));
+ const candidates=top(best,n);
+ // Preserve both segments' shortlist for verification; global top-N is still reported separately.
+ const protectedCandidates=added?top(new Map([...top(base,n),...top(added,n)].map(c=>[c.id,c.score])),2*n):candidates;
+ return {mode:"CANDIDATES_ONLY" as const,modelId:questionEncoder.modelId,catalogSha256:questionCatalogHash(),indexedFormulations:knownQuestionFormulations().length+(added?pendingQuestionFormulations().length:0),pendingFormulations:added?0:pendingQuestionFormulations().length,candidates,protectedCandidates};
 }
 function readSegment(dir:string,count:number){
  const manifest=join(dir,"manifest.json"),vectors=join(dir,"vectors.f32");

@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED_LOCALLY",
+  "archiveSha256": "1f38e03a0375c2da259ea2028d3300ccc769bf447c4c5b870692cf8930b827b3",
+  "modelId": "intfloat/multilingual-e5-base",
+  "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "dimensions": 768,
+  "sections": 385,
+  "fragments": 750,
+  "rowsSha256": "875929ec7d914326197627ab24527bb6ec8d4167a76413d2e8fe35b275c81077",
+  "parentsSha256": "d914f619a160ac42c70a85008c1f5f35f8bd63adec1e9b80c7b5c719473693ec",
+  "vectorsSha256": "4d980a8a96cee8395cc1c4cc683d4ecb253161d7c42fc08262b40d66fd85ab0f",
+  "deltaCount": 60,
+  "deltaCatalogSha256": "9b3561d8dbd31946a0915271a79d83ff63974b6922a0affef8aebba75412873a",
+  "deltaVectorsSha256": "9c8b5a0951ccb77bc664a4ea7c174f02edf7902884c505c5e4bfd7ae19c3ac67",
+  "queryVectorsSha256": "4b9923d9446677cc084984c2b8565aca6f9d8a20527532d8250bcceb2aee2653",
+  "developmentEvaluation": {
+    "positive": 11,
+    "lexicalTop1": 2,
+    "lexicalTop5": 2,
+    "denseTop1": 5,
+    "denseTop5": 6,
+    "denseExpectedRanks": [
+      1,
+      1,
+      43,
+      49,
+      16,
+      41,
+      2,
+      1,
+      1,
+      74,
+      1
+    ],
+    "unrelatedQueriesWithDenseCandidates": 3
+  },
+  "questionDeltaReplay": {
+    "positive": 30,
+    "baseTop1": 27,
+    "baseTop3": 30,
+    "combinedTop1": 27,
+    "combinedTop3": 28,
+    "protectedTop6": 30
+  },
+  "limitations": "Actual supplied vectors replayed locally, source and fixture hashes checked against GitHub worktree; not independent, no automatic acceptance, remote bundle installation not yet performed.",
+  "hybridDiagnostic": {
+    "method": "RRF k=60, equal weights, top5 each",
+    "hit1": 2,
+    "hit5": 6,
+    "unionUpTo10": 6
+  }
+}

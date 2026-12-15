@@ -43,7 +43,7 @@ test("append a separately validated delta without recomputing base vectors",()=>
  for(let i=0;i<forms.length;i++)delta.writeFloatLE(1,(i*dim+(forms[i][0]==="P15"?0:2))*4);
  const m={...questionEncoder,version:1,catalogSha256:pendingQuestionCatalogHash(),count:forms.length,vectorsSha256:createHash("sha256").update(delta).digest("hex")};
  const r=rankKnownQuestionVectors(manifest,bytes,query,3,{manifest:m,bytes:delta});
- assert.equal(r.indexedFormulations,174);assert.equal(r.pendingFormulations,0);
+ assert.equal(r.indexedFormulations,174);assert.equal(r.protectedCandidates.length,6);assert.ok(r.protectedCandidates.some(c=>c.id==="AP17"));assert.ok(r.protectedCandidates.some(c=>c.id==="P15"));assert.equal(r.pendingFormulations,0);
  assert.ok(r.candidates.some(c=>c.id==="P15"));assert.ok(r.candidates.some(c=>c.id==="AP17"));
  assert.throws(()=>rankKnownQuestionVectors(manifest,bytes,query,3,{manifest:{...m,catalogSha256:questionCatalogHash()},bytes:delta}));
 });
