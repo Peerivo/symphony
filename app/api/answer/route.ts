@@ -1,4 +1,4 @@
-import {knownAnswer} from "../../../lib/known-answers";
+import {safeKnownAnswer,verifyKnownQuestion} from "../../../lib/known-question-verifier";
 import {readResearchOptions} from "../../../lib/research-options";
 import {dialogueGoal} from "../../../lib/dialogue-plan";
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
@@ -8,7 +8,7 @@ import {contextualResearch} from "../../../lib/contextual-research";
 import {readResearchContext} from "../../../lib/research-context";
 import {researchTopic,getResearchTopic} from "../../../lib/topic-research";
 import {planSemanticSearch} from "../../../lib/semantic-planner";
-import {configuredModel,configuredPlanner} from "../../../lib/model-provider";
+import {configuredModel,configuredPlanner,configuredQuestionVerifier} from "../../../lib/model-provider";
 import {synthesize} from "../../../lib/answer";
 
 export async function POST(request:Request){
@@ -23,7 +23,7 @@ export async function POST(request:Request){
   const isTopic=typeof body.topicId==="string";
   if(isTopic?!getResearchTopic(body.topicId as string):typeof body.query!=="string"||body.query.length>300)throw new IntakeError(400,"query_invalid");
   if(!isTopic&&body.searchExpansion===undefined&&body.consensusRounds===undefined){
-   const known=knownAnswer(body.query as string,context);
+   const known=safeKnownAnswer(body.query as string,context);
    if(known?.status==="KNOWN_EDITORIAL_DRAFT"){
     await takeBudget("answer",5);
     return Response.json({pack:{knownAnswer:known,evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
@@ -41,6 +41,10 @@ export async function POST(request:Request){
    const pack=await withAzbyka(base,base.topic.question,depth,provider,base.coverage.filter(c=>c.source.kind==="BIBLE_REFERENCE").map(c=>c.source.label));
    const groups=pack.topic.comparative?["ISLAM","ORTHODOX_CHRISTIANITY"].map(tradition=>pack.coverage.filter(c=>c.source.tradition===tradition).flatMap(c=>c.evidenceIds)):[];
    return Response.json({pack,answer:await synthesize(pack.topic.question,pack.evidence,model,groups,researchDepths[depth].bytes)},{headers});
+  }
+  if(body.searchExpansion===undefined&&body.consensusRounds===undefined){
+   const verification=await verifyKnownQuestion(body.query as string,context,configuredQuestionVerifier());
+   if(verification.status==="PROPOSED")return Response.json({pack:{knownAnswer:verification.answer,evidence:[],evidenceStatus:"INSUFFICIENT_EVIDENCE",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_QUESTION_PROPOSED"},answer:{status:"KNOWN_QUESTION_PROPOSED",statements:[]}},{headers});
   }
   // User already consented to model processing on this route. Never send queries from research-only API.
   const semanticPlan=body.searchExpansion===undefined?await planSemanticSearch(body.query as string,context,configuredPlanner()):null;

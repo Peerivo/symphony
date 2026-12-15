@@ -160,3 +160,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Selected encoder
 [E5-base decision (ADR-0009)](docs/ADR-0009-SELECT-E5-BASE.md). Archived complete combined benchmark. Question index candidates only: python3 scripts/export_known_question_index.py --out QUESTION_INDEX; node --import tsx scripts/search-known-question-index.ts QUESTION_INDEX < embedding.json. No runtime model deployed.
+
+### Question verification and index exchange
+[ADR-0010](docs/ADR-0010-KNOWN-QUESTION-VERIFICATION.md). [One-time E5 question index export in Colab](https://colab.research.google.com/github/Peerivo/symphony/blob/main/experiments/symphony-e5-question-index.ipynb). Import with node --import tsx scripts/import-known-question-bundle.ts FILE NEW_DIR. Model/rule suggestions require confirmation.

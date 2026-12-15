@@ -1,3 +1,5 @@
+import {readFileSync,statSync} from "node:fs";
+import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {knownQuestionCatalog,knownQuestionFormulations} from "./known-answers";
 export const questionEncoder={modelId:"intfloat/multilingual-e5-base",revision:"d128750597153bb5987e10b1c3493a34e5a4502a",dimensions:768,passagePrefix:"passage: ",queryPrefix:"query: ",maxSeqLength:512,normalization:"l2",dtype:"float32"} as const;
@@ -26,4 +28,10 @@ export function rankKnownQuestionVectors(manifest:unknown,bytes:Buffer,embedding
  }
  const names=new Map(knownQuestionCatalog().map(c=>[c.id,c.question]));
  return {mode:"CANDIDATES_ONLY" as const,modelId:questionEncoder.modelId,catalogSha256:questionCatalogHash(),candidates:[...best].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,Math.min(5,Math.max(1,Math.floor(limit)||3))).map(([id,score])=>({id,question:names.get(id)!,score}))};
+}
+
+export function searchKnownQuestionIndex(dir:string,embedding:unknown){
+ const manifest=join(dir,"manifest.json"),vectors=join(dir,"vectors.f32");
+ if(statSync(manifest).size>16384||statSync(vectors).size!==knownQuestionFormulations().length*questionEncoder.dimensions*4)throw Error("question_index_size");
+ return rankKnownQuestionVectors(JSON.parse(readFileSync(manifest,"utf8")),readFileSync(vectors),embedding);
 }

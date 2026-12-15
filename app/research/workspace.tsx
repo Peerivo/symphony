@@ -7,17 +7,17 @@ import type {Evidence} from "../../lib/research";
 type Known=NonNullable<ReturnType<typeof import("../../lib/known-answers").knownAnswer>>;
 type Pack={knownAnswer?:Known;indexStatus?:string;context?:{purpose:string;purposeSource:string;topics:{id:string;label:string}[];concepts?:{id:string;label:string;phrase:string}[];references:string[];usedHistory:boolean;needsClarification:boolean};azbyka?:{depth:ResearchDepth;sourceBudgetBytes:number;references:string[];pages:PageReceipt[];unfetched:string[];selectedFragments:number};evidence:Evidence[];evidenceStatus:string;coverage?:{source:{id:string;label:string;url:string};status:string;missing:string[]}[]};
 type Answer={status:string;statements:{text:string;citations:{evidenceId:string;quote:string}[]}[]};
-const labels:Record<string,string>={KNOWN_EDITORIAL_DRAFT:"Сохранённый редакционный черновик",METADATA:"Авторы и ссылки получены",TEXT_PERMITTED:"Разрешённые фрагменты получены",ROBOTS_DENIED:"Автоматический доступ запрещён",RATE_LIMITED:"Лимит источника",LAYOUT_UNRECOGNIZED:"Структура страницы изменилась",UNAVAILABLE:"Источник недоступен",TEXT_AVAILABLE:"Текст доступен",PARTIAL_TEXT:"Текст доступен частично",LINK_ONLY:"Только ссылка",NOT_AVAILABLE:"Текст ещё не импортирован",PROVIDER_UNAVAILABLE:"Источник недоступен",DRAFT_AI:"Черновик ИИ — не проверен редакцией",INSUFFICIENT_EVIDENCE:"Недостаточно текстовых доказательств",CITATION_VALIDATION_FAILED:"Ответ отклонён: цитаты не прошли проверку",MODEL_UNAVAILABLE:"Модель недоступна",ai_disabled:"ИИ пока не подключён",rate_limited:"Лимит запросов, повторите позже"};
+const labels:Record<string,string>={KNOWN_QUESTION_PROPOSED:"Проверьте, правильно ли понят вопрос",KNOWN_EDITORIAL_DRAFT:"Сохранённый редакционный черновик",METADATA:"Авторы и ссылки получены",TEXT_PERMITTED:"Разрешённые фрагменты получены",ROBOTS_DENIED:"Автоматический доступ запрещён",RATE_LIMITED:"Лимит источника",LAYOUT_UNRECOGNIZED:"Структура страницы изменилась",UNAVAILABLE:"Источник недоступен",TEXT_AVAILABLE:"Текст доступен",PARTIAL_TEXT:"Текст доступен частично",LINK_ONLY:"Только ссылка",NOT_AVAILABLE:"Текст ещё не импортирован",PROVIDER_UNAVAILABLE:"Источник недоступен",DRAFT_AI:"Черновик ИИ — не проверен редакцией",INSUFFICIENT_EVIDENCE:"Недостаточно текстовых доказательств",CITATION_VALIDATION_FAILED:"Ответ отклонён: цитаты не прошли проверку",MODEL_UNAVAILABLE:"Модель недоступна",ai_disabled:"ИИ пока не подключён",rate_limited:"Лимит запросов, повторите позже"};
 export default function Workspace({topicId,title,initialQuery}:{topicId?:string;title?:string;initialQuery:string}){
  const [purpose,setPurpose]=useState<ResearchPurpose>("auto");
  const [remember,setRemember]=useState(false),[previousReferences,setPreviousReferences]=useState<string[]>([]);
  const [depth,setDepth]=useState<ResearchDepth>("compact");
  const [query,setQuery]=useState(initialQuery),[pack,setPack]=useState<Pack|null>(null),[answer,setAnswer]=useState<Answer|null>(null),[consent,setConsent]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(false);
- async function submit(ai:boolean){
-  if(busy||(!topicId&&!query.trim())||(ai&&!consent))return;
+ async function submit(ai:boolean,selectedQuery?:string){
+  if(busy||(!topicId&&!(selectedQuery??query).trim())||(ai&&!consent))return;
   setBusy(true);setError("");setAnswer(null);setPack(null);
   try{
-   const body=topicId?{topicId,depth}:{query:query.trim(),depth,context:{purpose,previousReferences:remember?previousReferences:[]}};
+   const body=topicId?{topicId,depth}:{query:(selectedQuery??query).trim(),depth,context:{purpose:selectedQuery?"auto":purpose,previousReferences:selectedQuery?[]:remember?previousReferences:[]}};
    const res=await fetch(ai?"/api/answer":"/api/research",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(ai?{...body,consent:true}:body),cache:"no-store"});
    const data=await res.json();
    if(!res.ok){setError(labels[data.error]||"Не удалось получить материалы");return;}
@@ -46,7 +46,7 @@ export default function Workspace({topicId,title,initialQuery}:{topicId?:string;
   {answer&&answer.status!=="KNOWN_EDITORIAL_DRAFT"&&<section><h2>{labels[answer.status]||answer.status}</h2><p>Проверка точного совпадения цитат не гарантирует правильность вывода. Это не официальное вероучительное заключение.</p>{answer.statements.map((s,i)=><article className="evidence" key={i}><p>{s.text}</p>{s.citations.map((c,j)=><p key={j}><a href={"#evidence-"+encodeURIComponent(c.evidenceId)}>Источник {c.evidenceId}</a>: {c.quote}</p>)}</article>)}</section>}
   {pack&&<section>
    {pack.knownAnswer?.status==="KNOWN_EDITORIAL_DRAFT"&&<article className="evidence"><h2>Сохранённый ответ</h2><p>Редакционный черновик — не утверждён богословской редакцией.</p><h3>{pack.knownAnswer.question}</h3><p>{pack.knownAnswer.response}</p>{pack.knownAnswer.source&&<p><a href={pack.knownAnswer.source.url} rel="noreferrer">{pack.knownAnswer.source.locator}</a></p>}</article>}
-   {pack.knownAnswer?.status==="AMBIGUOUS"&&<section><h2>Уточните вопрос</h2>{pack.knownAnswer.choices.map(c=><p key={c.id}><button type="button" onClick={()=>setQuery(c.question)}>{c.question}</button></p>)}</section>}
+   {pack.knownAnswer?.status==="AMBIGUOUS"&&<section><h2>Подходящий вопрос — подтвердите смысл</h2><p>Выберите формулировку, только если она соответствует вашему вопросу.</p>{pack.knownAnswer.choices.map(c=><p key={c.id}><button type="button" disabled={busy} onClick={()=>{setQuery(c.question);void submit(false,c.question)}}>{c.question}</button></p>)}</section>}
    {pack.context&&<div><h2>Понимание запроса</h2>
     <p>{({reference:"Поиск места",exegesis:"Толкование",comparison:"Сопоставление",practical:"Практическое применение"} as Record<string,string>)[pack.context.purpose]??pack.context.purpose} · {pack.context.purposeSource==="USER_SELECTED"?"выбрано вами":"предварительная гипотеза по вопросу"}</p>
     {!!pack.context.topics.length&&<p>Темы: {pack.context.topics.map(t=>t.label).join(" · ")}</p>}
