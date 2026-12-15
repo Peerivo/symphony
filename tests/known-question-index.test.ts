@@ -1,3 +1,5 @@
+import {pendingQuestionFormulations} from "../lib/known-answers";
+import {pendingQuestionCatalogHash} from "../lib/known-question-index";
 import {validateQuestionBundle} from "../scripts/import-known-question-bundle";
 import fixture from "../fixtures/evaluation/known-question-challenge-v2.json";
 import test from "node:test";
@@ -34,4 +36,14 @@ test("bundle import validates query checksum and runs 50 pinned queries",()=>{
  assert.equal(result.report.mode,"CANDIDATES_ONLY");assert.ok(result.report.rows.every(r=>r.candidates[0]==="AP17"));
  assert.throws(()=>validateQuestionBundle({...bundle,challenge:{...bundle.challenge,vectorsSha256:"wrong"}}));
  assert.throws(()=>validateQuestionBundle({...bundle,challenge:{...bundle.challenge,queries:["wrong"]}}));
+});
+
+test("append a separately validated delta without recomputing base vectors",()=>{
+ const forms=pendingQuestionFormulations(),delta=Buffer.alloc(forms.length*dim*4);
+ for(let i=0;i<forms.length;i++)delta.writeFloatLE(1,(i*dim+(forms[i][0]==="P15"?0:2))*4);
+ const m={...questionEncoder,version:1,catalogSha256:pendingQuestionCatalogHash(),count:forms.length,vectorsSha256:createHash("sha256").update(delta).digest("hex")};
+ const r=rankKnownQuestionVectors(manifest,bytes,query,3,{manifest:m,bytes:delta});
+ assert.equal(r.indexedFormulations,174);assert.equal(r.pendingFormulations,0);
+ assert.ok(r.candidates.some(c=>c.id==="P15"));assert.ok(r.candidates.some(c=>c.id==="AP17"));
+ assert.throws(()=>rankKnownQuestionVectors(manifest,bytes,query,3,{manifest:{...m,catalogSha256:questionCatalogHash()},bytes:delta}));
 });

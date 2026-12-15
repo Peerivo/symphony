@@ -1,3 +1,4 @@
+import {configuredQuestionShortlist} from "../../../lib/question-encoder-provider";
 import {safeKnownAnswer,verifyKnownQuestion} from "../../../lib/known-question-verifier";
 import {readResearchOptions} from "../../../lib/research-options";
 import {dialogueGoal} from "../../../lib/dialogue-plan";
@@ -43,7 +44,9 @@ export async function POST(request:Request){
    return Response.json({pack,answer:await synthesize(pack.topic.question,pack.evidence,model,groups,researchDepths[depth].bytes)},{headers});
   }
   if(body.searchExpansion===undefined&&body.consensusRounds===undefined){
-   const verification=await verifyKnownQuestion(body.query as string,context,configuredQuestionVerifier());
+   const verifier=configuredQuestionVerifier();
+   const shortlist=verifier?await configuredQuestionShortlist()?.(body.query as string,context):undefined;
+   const verification=await verifyKnownQuestion(body.query as string,context,verifier,shortlist);
    if(verification.status==="PROPOSED")return Response.json({pack:{knownAnswer:verification.answer,evidence:[],evidenceStatus:"INSUFFICIENT_EVIDENCE",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_QUESTION_PROPOSED"},answer:{status:"KNOWN_QUESTION_PROPOSED",statements:[]}},{headers});
   }
   // User already consented to model processing on this route. Never send queries from research-only API.

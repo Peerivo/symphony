@@ -4,8 +4,11 @@ from pathlib import Path
 from embedding_benchmark import encode
 ENCODER=dict(modelId="intfloat/multilingual-e5-base",revision="d128750597153bb5987e10b1c3493a34e5a4502a",dimensions=768,passagePrefix="passage: ",queryPrefix="query: ",maxSeqLength=512,normalization="l2",dtype="float32")
 def sha(b):return hashlib.sha256(b).hexdigest()
-def catalogue(root):
+def catalogue(root,delta=False):
     base=root/"fixtures/apologetics"
+    if delta:
+        p=json.loads((base/"practical-answers-extension-v1.json").read_text())
+        return [[c["id"],q] for c in p["cases"] for q in [c["question"],*c["aliases"]]]
     a=json.loads((base/"disputed-passages-v1.json").read_text())
     p=json.loads((base/"practical-answers-v1.json").read_text())
     aliases=json.loads((base/"question-aliases-v1.json").read_text())
@@ -24,8 +27,9 @@ def main():
     p.add_argument("--device",choices=["cpu","cuda"],default="cpu")
     p.add_argument("--query",action="store_true",help="Read one query from stdin; emit JSON embedding")
     p.add_argument("--catalogue-only",action="store_true")
+    p.add_argument("--delta",action="store_true",help="Encode only additional cards, preserve original base index")
     a=p.parse_args()
-    docs=catalogue(a.root)
+    docs=catalogue(a.root,a.delta)
     if a.catalogue_only:
         print(json.dumps({"count":len(docs),"catalogSha256":digest(docs)}));return
     if a.query:

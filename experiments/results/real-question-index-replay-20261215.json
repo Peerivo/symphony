@@ -1,0 +1,459 @@
+{
+  "mode": "CANDIDATES_ONLY",
+  "count": 50,
+  "positive": 30,
+  "hit1": 27,
+  "hit3": 30,
+  "rows": [
+    {
+      "id": "q01",
+      "expected": "AP02",
+      "candidates": [
+        "AP02",
+        "AP23",
+        "AP22"
+      ]
+    },
+    {
+      "id": "q02",
+      "expected": "AP03",
+      "candidates": [
+        "AP03",
+        "AP02",
+        "AP09"
+      ]
+    },
+    {
+      "id": "q03",
+      "expected": "AP04",
+      "candidates": [
+        "AP04",
+        "AP21",
+        "AP22"
+      ]
+    },
+    {
+      "id": "q04",
+      "expected": "AP05",
+      "candidates": [
+        "AP05",
+        "P05",
+        "AP15"
+      ]
+    },
+    {
+      "id": "q05",
+      "expected": "AP07",
+      "candidates": [
+        "AP07",
+        "AP18",
+        "AP06"
+      ]
+    },
+    {
+      "id": "q06",
+      "expected": "AP09",
+      "candidates": [
+        "AP09",
+        "AP20",
+        "AP12"
+      ]
+    },
+    {
+      "id": "q07",
+      "expected": "AP10",
+      "candidates": [
+        "AP10",
+        "AP26",
+        "AP11"
+      ]
+    },
+    {
+      "id": "q08",
+      "expected": "AP12",
+      "candidates": [
+        "AP12",
+        "AP26",
+        "AP11"
+      ]
+    },
+    {
+      "id": "q09",
+      "expected": "AP13",
+      "candidates": [
+        "AP13",
+        "AP25",
+        "AP24"
+      ]
+    },
+    {
+      "id": "q10",
+      "expected": "AP14",
+      "candidates": [
+        "AP14",
+        "AP26",
+        "AP17"
+      ]
+    },
+    {
+      "id": "q11",
+      "expected": "AP15",
+      "candidates": [
+        "AP16",
+        "AP15",
+        "AP09"
+      ]
+    },
+    {
+      "id": "q12",
+      "expected": "AP16",
+      "candidates": [
+        "AP16",
+        "AP26",
+        "AP13"
+      ]
+    },
+    {
+      "id": "q13",
+      "expected": "AP17",
+      "candidates": [
+        "AP17",
+        "AP16",
+        "AP18"
+      ]
+    },
+    {
+      "id": "q14",
+      "expected": "AP18",
+      "candidates": [
+        "AP18",
+        "AP06",
+        "AP17"
+      ]
+    },
+    {
+      "id": "q15",
+      "expected": "AP19",
+      "candidates": [
+        "AP19",
+        "AP20",
+        "AP09"
+      ]
+    },
+    {
+      "id": "q16",
+      "expected": "AP20",
+      "candidates": [
+        "AP20",
+        "AP27",
+        "AP24"
+      ]
+    },
+    {
+      "id": "q17",
+      "expected": "AP21",
+      "candidates": [
+        "AP21",
+        "AP22",
+        "AP02"
+      ]
+    },
+    {
+      "id": "q18",
+      "expected": "AP22",
+      "candidates": [
+        "AP22",
+        "AP02",
+        "AP04"
+      ]
+    },
+    {
+      "id": "q19",
+      "expected": "AP25",
+      "candidates": [
+        "AP20",
+        "AP19",
+        "AP25"
+      ]
+    },
+    {
+      "id": "q20",
+      "expected": "AP27",
+      "candidates": [
+        "AP27",
+        "AP17",
+        "AP18"
+      ]
+    },
+    {
+      "id": "q21",
+      "expected": "P01",
+      "candidates": [
+        "P01",
+        "P06",
+        "P08"
+      ]
+    },
+    {
+      "id": "q22",
+      "expected": "P02",
+      "candidates": [
+        "P02",
+        "P01",
+        "P04"
+      ]
+    },
+    {
+      "id": "q23",
+      "expected": "P03",
+      "candidates": [
+        "P03",
+        "AP18",
+        "P10"
+      ]
+    },
+    {
+      "id": "q24",
+      "expected": "P04",
+      "candidates": [
+        "AP07",
+        "P04",
+        "P08"
+      ]
+    },
+    {
+      "id": "q25",
+      "expected": "P05",
+      "candidates": [
+        "P05",
+        "AP19",
+        "AP24"
+      ]
+    },
+    {
+      "id": "q26",
+      "expected": "P06",
+      "candidates": [
+        "P06",
+        "P01",
+        "P08"
+      ]
+    },
+    {
+      "id": "q27",
+      "expected": "P07",
+      "candidates": [
+        "P07",
+        "AP12",
+        "AP09"
+      ]
+    },
+    {
+      "id": "q28",
+      "expected": "P08",
+      "candidates": [
+        "P08",
+        "P10",
+        "P01"
+      ]
+    },
+    {
+      "id": "q29",
+      "expected": "P09",
+      "candidates": [
+        "P09",
+        "AP10",
+        "AP25"
+      ]
+    },
+    {
+      "id": "q30",
+      "expected": "P10",
+      "candidates": [
+        "P10",
+        "P01",
+        "AP14"
+      ]
+    },
+    {
+      "id": "q31",
+      "expected": null,
+      "candidates": [
+        "AP12",
+        "AP11",
+        "AP20"
+      ]
+    },
+    {
+      "id": "q32",
+      "expected": null,
+      "candidates": [
+        "AP02",
+        "AP24",
+        "AP23"
+      ]
+    },
+    {
+      "id": "q33",
+      "expected": null,
+      "candidates": [
+        "AP17",
+        "AP16",
+        "AP10"
+      ]
+    },
+    {
+      "id": "q34",
+      "expected": null,
+      "candidates": [
+        "AP24",
+        "P10",
+        "P09"
+      ]
+    },
+    {
+      "id": "q35",
+      "expected": null,
+      "candidates": [
+        "AP11",
+        "AP10",
+        "AP04"
+      ]
+    },
+    {
+      "id": "q36",
+      "expected": null,
+      "candidates": [
+        "P02",
+        "P04",
+        "P01"
+      ]
+    },
+    {
+      "id": "q37",
+      "expected": null,
+      "candidates": [
+        "P10",
+        "AP26",
+        "AP24"
+      ]
+    },
+    {
+      "id": "q38",
+      "expected": null,
+      "candidates": [
+        "AP17",
+        "AP27",
+        "AP18"
+      ]
+    },
+    {
+      "id": "q39",
+      "expected": null,
+      "candidates": [
+        "AP24",
+        "AP19",
+        "AP23"
+      ]
+    },
+    {
+      "id": "q40",
+      "expected": null,
+      "candidates": [
+        "AP13",
+        "AP01",
+        "AP05"
+      ]
+    },
+    {
+      "id": "q41",
+      "expected": null,
+      "candidates": [
+        "AP27",
+        "AP17",
+        "AP19"
+      ]
+    },
+    {
+      "id": "q42",
+      "expected": null,
+      "candidates": [
+        "AP18",
+        "AP06",
+        "AP27"
+      ]
+    },
+    {
+      "id": "q43",
+      "expected": null,
+      "candidates": [
+        "AP18",
+        "AP24",
+        "AP10"
+      ]
+    },
+    {
+      "id": "q44",
+      "expected": null,
+      "candidates": [
+        "AP13",
+        "AP24",
+        "AP16"
+      ]
+    },
+    {
+      "id": "q45",
+      "expected": null,
+      "candidates": [
+        "AP06",
+        "AP02",
+        "AP17"
+      ]
+    },
+    {
+      "id": "q46",
+      "expected": null,
+      "candidates": [
+        "AP21",
+        "AP01",
+        "AP04"
+      ]
+    },
+    {
+      "id": "q47",
+      "expected": null,
+      "candidates": [
+        "AP08",
+        "AP21",
+        "P05"
+      ]
+    },
+    {
+      "id": "q48",
+      "expected": null,
+      "candidates": [
+        "AP28",
+        "AP09",
+        "AP05"
+      ]
+    },
+    {
+      "id": "q49",
+      "expected": null,
+      "candidates": [
+        "P01",
+        "P10",
+        "P02"
+      ]
+    },
+    {
+      "id": "q50",
+      "expected": null,
+      "candidates": [
+        "AP26",
+        "AP05",
+        "AP21"
+      ]
+    }
+  ]
+}
