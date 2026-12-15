@@ -1,3 +1,4 @@
+import {assertCanonicalCollection} from "./scripture-canon";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
@@ -23,11 +24,14 @@ function getIndex():Index{
  if(createHash("sha256").update(raw).digest("hex")!==synodalEdition.sha256)throw Error("synodal_checksum");
  const data=JSON.parse(raw.toString("utf8"));
  if(data.version!=="synodal"||data.license!=="public-domain"||data.books.length!==66)throw Error("synodal_identity");
+ assertCanonicalCollection(data.books);
  const rows:Verse[]=[],byId=new Map<string,Verse>();
  let chapters=0;
- for(const book of data.books)for(const chapter of book.chapters){
+ for(const book of data.books)for(const [chapterIndex,chapter] of book.chapters.entries()){
+  if(chapter.chapter!==chapterIndex+1||!chapter.verses.length)throw Error("synodal_chapter_sequence");
   chapters++;
-  for(const verse of chapter.verses){
+  for(const [verseIndex,verse] of chapter.verses.entries()){
+   if(verse.number!==verseIndex+1)throw Error("synodal_verse_sequence");
    const osis=book.book+"."+chapter.chapter+"."+verse.number;
    if(byId.has(osis)||!verse.text?.trim())throw Error("synodal_invalid");
    const row={osis,book:book.book,chapter:chapter.chapter,number:verse.number,text:verse.text};

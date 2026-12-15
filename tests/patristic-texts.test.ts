@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import {explicitPatristicReferences,patristicTextStats,searchPatristicTexts,patristicSection,patristicDraftEvidence} from "../lib/patristic-texts";
 import {synthesize} from "../lib/answer";
 test("all historical sermons, paragraph offsets and verified Scripture links preserved",()=>{
- assert.deepEqual(patristicTextStats(),{sections:33,paragraphs:398,characters:301135,paragraphReferenceLinks:725,distinctReferences:549,unresolvedCitationOccurrences:2});
+ assert.deepEqual(patristicTextStats("feofan1863-"),{sections:33,paragraphs:398,characters:301135,paragraphReferenceLinks:725,distinctReferences:549,unresolvedCitationOccurrences:2});
  const r=searchPatristicTexts("Гал. 1:8");
- assert.equal(r.length,2);
- for(const p of r){
+ assert.equal(r.filter(x=>x.parent.startsWith("feofan1863-")).length,2);
+ for(const p of r.filter(x=>x.parent.startsWith("feofan1863-"))){
   const s=patristicSection(p.parent)!;
   assert.equal(s.text.slice(p.start,p.end),p.text);
   assert.deepEqual(p.matchedReferences,["Gal.1.8"]);
