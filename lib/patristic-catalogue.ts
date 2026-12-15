@@ -1,3 +1,4 @@
+import {feofanCatalogueLinks} from "./feofan-catalogue";
 import snapshot from "../fixtures/sources/azbyka-mcp-pilot-20261215.json";
 import {externalCommentaryForVerse} from "./external-commentary";
 type Row=typeof snapshot.records[number];
@@ -36,5 +37,5 @@ export function patristicCatalogueLinks(refs:readonly string[],limit=18){
    if(result.length>=limit)return result;
   }
  }
- return result;
+ return [...result,...feofanCatalogueLinks(refs,limit-result.length)].slice(0,limit);
 }

@@ -1,0 +1,14 @@
+{
+  "records": 2155,
+  "sourceCount": 44,
+  "links": 2387,
+  "distinctUpstreamVerses": 2373,
+  "canonicalAddresses": 2368,
+  "outsideCanon": 3,
+  "missingLocalAddress": 2,
+  "missingLocalAddresses": [
+    "Ps.118:0",
+    "Ps.1:0"
+  ],
+  "unsourcedRecords": 95
+}
