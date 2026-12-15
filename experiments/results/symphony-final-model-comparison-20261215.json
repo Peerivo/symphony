@@ -1,0 +1,3805 @@
+{
+  "version": 1,
+  "scripture": {
+    "version": 1,
+    "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+    "benchmarkSha256": "24a00e48ee8afc96863543b1c8ffc7477ca125910b73eae9fd1aa311cb0cb84c",
+    "baseline": {
+      "development": {
+        "count": 30,
+        "hitAt1": 30,
+        "hitAt5": 30,
+        "hitAt10": 30,
+        "mrrAt10": 1.0
+      },
+      "challenge": {
+        "count": 20,
+        "hitAt1": 8,
+        "hitAt5": 8,
+        "hitAt10": 8,
+        "mrrAt10": 0.4
+      }
+    },
+    "models": {
+      "bge-m3": {
+        "model": "bge-m3",
+        "manifest": {
+          "version": 1,
+          "modelId": "BAAI/bge-m3",
+          "revision": "9a0624b896d81da7492a910ffa53731274b6cf3d:30485de40c9a7655b6b78355",
+          "dimensions": 1024,
+          "sourceSha256": "553df7df63cff838fabac65b480aaf1a07ad59d536c14c140c93e1b29d801bb4",
+          "count": 31169,
+          "vectorsSha256": "6789dbb89c0d74f3c756ea415f28e1bdf36b7205f8f7bee0975cb3482feff7e5"
+        },
+        "settings": {
+          "hfRevision": "9a0624b896d81da7492a910ffa53731274b6cf3d",
+          "passagePrefix": "",
+          "queryPrefix": "",
+          "maxSeqLength": 512,
+          "normalization": "l2",
+          "dtype": "float32",
+          "sentenceTransformers": "5.1.2",
+          "transformers": "4.57.1",
+          "torch": "2.14.1+cu130"
+        },
+        "device": "cuda:0",
+        "seconds": {
+          "load": 24.535168504000012,
+          "corpus": 285.017002271,
+          "queryBatch": 0.21651875399993514,
+          "searchBatch": 0.2610712120000471
+        },
+        "dense": {
+          "development": {
+            "count": 30,
+            "hitAt1": 3,
+            "hitAt5": 4,
+            "hitAt10": 9,
+            "mrrAt10": 0.13124338624338625
+          },
+          "challenge": {
+            "count": 20,
+            "hitAt1": 6,
+            "hitAt5": 8,
+            "hitAt10": 9,
+            "mrrAt10": 0.33380952380952383
+          }
+        },
+        "hybrid": {
+          "development": {
+            "count": 30,
+            "hitAt1": 30,
+            "hitAt5": 30,
+            "hitAt10": 30,
+            "mrrAt10": 1.0
+          },
+          "challenge": {
+            "count": 20,
+            "hitAt1": 8,
+            "hitAt5": 9,
+            "hitAt10": 11,
+            "mrrAt10": 0.4321428571428571
+          }
+        },
+        "rows": [
+          {
+            "id": "concept-queries-v1:0",
+            "dense": [
+              "Rom.12.18",
+              "1Tim.4.15",
+              "1Thess.5.21",
+              "1Cor.16.14",
+              "Luke.6.31",
+              "John.7.4",
+              "1Cor.14.40",
+              "1Tim.2.4",
+              "1Thess.4.12",
+              "1Cor.10.33",
+              "1Cor.7.7",
+              "1Tim.5.20"
+            ],
+            "hybrid": [
+              "Luke.6.26",
+              "Deut.4.29",
+              "1Chr.14.8",
+              "1Sam.27.1",
+              "Rom.12.18",
+              "John.5.44",
+              "1Tim.4.15",
+              "Gal.1.10",
+              "1Thess.5.21",
+              "Matt.6.1",
+              "1Cor.16.14",
+              "Luke.6.31"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:1",
+            "dense": [
+              "Prov.17.18",
+              "Eph.5.21",
+              "Job.36.24",
+              "1Tim.5.20",
+              "Prov.29.5",
+              "2Cor.10.17",
+              "1Cor.9.27",
+              "Acts.18.13",
+              "Acts.24.16",
+              "1Cor.10.12",
+              "Job.28.3",
+              "Job.34.29"
+            ],
+            "hybrid": [
+              "Matt.23.27",
+              "1Cor.16.20",
+              "2Cor.13.12",
+              "Rom.16.16",
+              "Acts.9.13",
+              "Prov.22.29",
+              "Prov.18.12",
+              "Ezek.14.1",
+              "Col.3.9",
+              "Prov.29.5",
+              "Rom.12.17",
+              "Prov.17.18"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:2",
+            "dense": [
+              "Luke.12.57",
+              "Rom.2.21",
+              "Eccl.7.16",
+              "Gal.6.4",
+              "Eph.2.9",
+              "Phil.2.4",
+              "Job.18.3",
+              "John.11.50",
+              "2Cor.10.12",
+              "Prov.12.9",
+              "John.5.44",
+              "2Cor.10.18"
+            ],
+            "hybrid": [
+              "Luke.18.14",
+              "Prov.12.9",
+              "Eccl.1.15",
+              "Num.16.3",
+              "1Sam.1.8",
+              "2Sam.14.14",
+              "2Sam.14.13",
+              "Mal.3.15",
+              "Heb.11.16",
+              "Matt.18.9",
+              "2Chr.25.19",
+              "Luke.12.57"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:3",
+            "dense": [
+              "Rev.22.12",
+              "Matt.20.14",
+              "Song.7.11",
+              "Ps.108.20",
+              "Ps.6.11",
+              "Ps.108.5",
+              "1Cor.9.3",
+              "2Cor.6.13",
+              "Ps.118.42",
+              "Heb.13.19",
+              "Deut.32.41",
+              "Ps.37.21"
+            ],
+            "hybrid": [
+              "Rom.12.19",
+              "1Sam.14.1",
+              "Deut.19.21",
+              "2Kgs.4.38",
+              "Exod.12.4",
+              "Rev.22.12",
+              "Rom.12.21",
+              "Matt.20.14",
+              "Matt.5.44",
+              "Song.7.11",
+              "1Pet.3.9",
+              "Ps.108.20"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:4",
+            "dense": [
+              "Deut.15.1",
+              "Matt.18.33",
+              "2Cor.2.7",
+              "Ps.41.10",
+              "Luke.23.16",
+              "Ps.36.8",
+              "Deut.15.3",
+              "Gen.27.45",
+              "Col.3.13",
+              "Prov.12.25",
+              "Eph.4.22",
+              "Ps.18.13"
+            ],
+            "hybrid": [
+              "Eph.4.32",
+              "Col.3.13",
+              "Deut.15.1",
+              "Matt.18.22",
+              "Matt.18.33",
+              "2Cor.2.7",
+              "Ps.41.10",
+              "Luke.23.16",
+              "Ps.36.8",
+              "Deut.15.3",
+              "Gen.27.45",
+              "Prov.12.25"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:5",
+            "dense": [
+              "Ps.49.17",
+              "Ps.9.34",
+              "Job.15.13",
+              "Josh.7.8",
+              "Titus.3.11",
+              "Rev.3.3",
+              "Ps.76.10",
+              "Prov.13.13",
+              "Job.21.17",
+              "Job.14.10",
+              "Prov.2.17",
+              "Isa.28.18"
+            ],
+            "hybrid": [
+              "Jas.1.19",
+              "Rom.10.11",
+              "John.19.37",
+              "Rom.4.3",
+              "John.19.28",
+              "1Tim.5.18",
+              "Rom.10.8",
+              "Jas.4.5",
+              "John.12.22",
+              "Gal.4.30",
+              "Rom.9.17",
+              "Ezek.47.23"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:6",
+            "dense": [
+              "Exod.20.16",
+              "Deut.5.20",
+              "Job.37.20",
+              "Luke.4.37",
+              "Prov.20.19",
+              "Jer.20.10",
+              "Prov.11.13",
+              "Prov.25.9",
+              "1Tim.3.7",
+              "Col.3.9",
+              "Ps.17.45",
+              "Gen.49.19"
+            ],
+            "hybrid": [
+              "Jas.3.5",
+              "Gen.24.30",
+              "Josh.5.13",
+              "Exod.20.16",
+              "Eph.4.29",
+              "Deut.5.20",
+              "Matt.12.36",
+              "Job.37.20",
+              "Prov.18.21",
+              "Luke.4.37",
+              "Prov.20.19",
+              "Jer.20.10"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:7",
+            "dense": [
+              "Ps.118.158",
+              "Rom.2.21",
+              "Ps.141.4",
+              "Matt.20.15",
+              "Job.23.9",
+              "1Cor.10.29",
+              "Job.9.25",
+              "Ps.53.5",
+              "Rom.7.23",
+              "Job.9.21",
+              "Ps.118.136",
+              "Job.30.20"
+            ],
+            "hybrid": [
+              "Matt.7.3",
+              "Job.4.18",
+              "Ps.118.158",
+              "Matt.7.1",
+              "Rom.2.21",
+              "Rom.2.1",
+              "Ps.141.4",
+              "Matt.20.15",
+              "Job.23.9",
+              "1Cor.10.29",
+              "Job.9.25",
+              "Ps.53.5"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:8",
+            "dense": [
+              "Ps.21.12",
+              "Ps.59.13",
+              "Ps.107.13",
+              "Prov.3.27",
+              "Job.6.13",
+              "Prov.22.22",
+              "Prov.24.11",
+              "Mark.13.36",
+              "Job.26.2",
+              "Job.29.12",
+              "Matt.5.42",
+              "John.1.27"
+            ],
+            "hybrid": [
+              "Matt.25.40",
+              "Ps.21.12",
+              "Luke.10.33",
+              "Ps.59.13",
+              "Prov.19.17",
+              "Ps.107.13",
+              "Jas.2.16",
+              "Prov.3.27",
+              "Job.6.13",
+              "Prov.22.22",
+              "Prov.24.11",
+              "Mark.13.36"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:9",
+            "dense": [
+              "2Cor.9.7",
+              "Rom.4.4",
+              "Luke.21.14",
+              "Job.35.7",
+              "Ps.118.36",
+              "Prov.22.26",
+              "Phlm.1.14",
+              "1Cor.9.17",
+              "Luke.11.41",
+              "1John.3.18",
+              "Job.6.22",
+              "Exod.21.23"
+            ],
+            "hybrid": [
+              "2Cor.9.7",
+              "Deut.15.10",
+              "Acts.20.35",
+              "Rom.4.4",
+              "Luke.21.4",
+              "Luke.21.14",
+              "Prov.11.25",
+              "Job.35.7",
+              "Ps.118.36",
+              "Prov.22.26",
+              "Phlm.1.14",
+              "1Cor.9.17"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:10",
+            "dense": [
+              "Job.31.25",
+              "Prov.19.4",
+              "Prov.27.24",
+              "Prov.13.11",
+              "Jas.1.10",
+              "Eccl.6.11",
+              "Luke.12.21",
+              "Rom.11.12",
+              "1Cor.4.8",
+              "Eccl.5.10",
+              "Eccl.7.7",
+              "Eccl.5.9"
+            ],
+            "hybrid": [
+              "1Tim.6.10",
+              "Job.31.25",
+              "Matt.6.24",
+              "Prov.19.4",
+              "Luke.12.15",
+              "Prov.27.24",
+              "Matt.19.24",
+              "Prov.13.11",
+              "Jas.1.10",
+              "Eccl.6.11",
+              "Luke.12.21",
+              "Rom.11.12"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:11",
+            "dense": [
+              "Ps.37.18",
+              "Ps.43.16",
+              "Job.30.27",
+              "Gal.4.11",
+              "Job.23.15",
+              "Ps.54.6",
+              "Isa.21.4",
+              "Ps.37.7",
+              "Ps.87.18",
+              "Job.20.2",
+              "Job.30.17",
+              "Ps.55.2"
+            ],
+            "hybrid": [
+              "Matt.6.34",
+              "Lev.15.32",
+              "Jas.4.14",
+              "Ps.37.18",
+              "Phil.4.6",
+              "Ps.43.16",
+              "1Pet.5.7",
+              "Job.30.27",
+              "Gal.4.11",
+              "Job.23.15",
+              "Ps.54.6",
+              "Isa.21.4"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:12",
+            "dense": [
+              "Heb.12.12",
+              "1Tim.4.13",
+              "Eccl.10.18",
+              "Job.6.13",
+              "Isa.35.3",
+              "Ezek.7.17",
+              "Ps.118.82",
+              "Job.30.2",
+              "Prov.24.33",
+              "Ps.118.123",
+              "Ps.142.6",
+              "Ps.118.131"
+            ],
+            "hybrid": [
+              "Rom.12.12",
+              "Heb.12.12",
+              "Rom.5.3",
+              "1Tim.4.13",
+              "Jas.1.3",
+              "Eccl.10.18",
+              "Heb.10.36",
+              "Job.6.13",
+              "Isa.35.3",
+              "Ezek.7.17",
+              "Ps.118.82",
+              "Job.30.2"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:13",
+            "dense": [
+              "Prov.27.4",
+              "John.16.1",
+              "Prov.5.2",
+              "Gal.5.7",
+              "2Cor.11.29",
+              "Prov.6.24",
+              "1Thess.5.22",
+              "Ps.18.14",
+              "1Cor.10.12",
+              "Mark.14.38",
+              "Job.13.9",
+              "1Cor.8.9"
+            ],
+            "hybrid": [
+              "1Cor.10.13",
+              "2Kgs.10.4",
+              "Job.41.2",
+              "Ezek.14.3",
+              "Ezek.14.4",
+              "Ezek.14.7",
+              "Prov.27.4",
+              "Jas.1.14",
+              "John.16.1",
+              "Matt.26.41",
+              "Prov.5.2",
+              "Gal.5.7"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:14",
+            "dense": [
+              "Jer.13.23",
+              "Jas.2.24",
+              "Jas.2.4",
+              "2Cor.1.17",
+              "Job.6.13",
+              "Jas.1.8",
+              "Col.3.2",
+              "Eph.4.23",
+              "Job.11.2",
+              "Rom.12.2",
+              "1Cor.15.51",
+              "Gal.4.20"
+            ],
+            "hybrid": [
+              "Rom.12.2",
+              "Luke.1.17",
+              "Eph.4.23",
+              "Jer.13.23",
+              "Phil.4.8",
+              "Jas.2.24",
+              "Jas.2.4",
+              "Luke.6.45",
+              "2Cor.1.17",
+              "Job.6.13",
+              "Jas.1.8",
+              "Col.3.2"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:15",
+            "dense": [
+              "Job.13.7",
+              "Job.34.6",
+              "Job.6.28",
+              "Prov.24.28",
+              "Job.24.25",
+              "Ps.11.3",
+              "Job.40.3",
+              "Gal.4.16",
+              "Job.13.24",
+              "Prov.14.25",
+              "Prov.28.21",
+              "2Cor.11.7"
+            ],
+            "hybrid": [
+              "Eph.4.25",
+              "Job.13.7",
+              "Col.3.9",
+              "Job.34.6",
+              "Prov.12.22",
+              "Job.6.28",
+              "Prov.24.28",
+              "Job.24.25",
+              "Ps.11.3",
+              "Job.40.3",
+              "Gal.4.16",
+              "Job.13.24"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:16",
+            "dense": [
+              "Prov.17.14",
+              "Amos.3.3",
+              "Prov.25.8",
+              "Isa.27.5",
+              "Rom.14.19",
+              "Deut.25.1",
+              "Luke.10.5",
+              "Matt.5.24",
+              "Prov.15.18",
+              "Prov.16.19",
+              "1Cor.6.7",
+              "Luke.14.18"
+            ],
+            "hybrid": [
+              "Matt.5.23",
+              "Dan.8.3",
+              "Matt.5.24",
+              "Prov.17.14",
+              "Amos.3.3",
+              "Rom.12.18",
+              "Prov.25.8",
+              "Matt.5.9",
+              "Isa.27.5",
+              "Rom.14.19",
+              "Deut.25.1",
+              "Luke.10.5"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:17",
+            "dense": [
+              "1Thess.4.12",
+              "Phlm.1.14",
+              "1Pet.4.9",
+              "Eccl.3.9",
+              "Phil.2.14",
+              "Gal.6.4",
+              "Col.4.5",
+              "1Cor.14.17",
+              "Prov.3.30",
+              "Rom.2.21",
+              "1Cor.10.24",
+              "Exod.5.9"
+            ],
+            "hybrid": [
+              "Col.3.23",
+              "Mark.5.3",
+              "Exod.34.3",
+              "Gal.3.15",
+              "Deut.34.6",
+              "1Thess.4.12",
+              "2Thess.3.10",
+              "Phlm.1.14",
+              "Prov.6.6",
+              "1Pet.4.9",
+              "Eccl.3.9",
+              "Phil.2.14"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:18",
+            "dense": [
+              "Jas.1.27",
+              "Gen.44.20",
+              "Prov.23.22",
+              "Heb.12.9",
+              "Titus.2.2",
+              "Matt.19.19",
+              "Job.6.13",
+              "Gen.43.27",
+              "Phil.2.4",
+              "Matt.10.37",
+              "1Tim.5.4",
+              "Job.31.16"
+            ],
+            "hybrid": [
+              "Exod.20.12",
+              "1Tim.5.4",
+              "Jas.1.27",
+              "Eph.6.2",
+              "Gen.44.20",
+              "Prov.23.22",
+              "Heb.12.9",
+              "Titus.2.2",
+              "Matt.19.19",
+              "Job.6.13",
+              "Gen.43.27",
+              "Phil.2.4"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:19",
+            "dense": [
+              "Prov.29.21",
+              "Prov.19.18",
+              "Col.3.21",
+              "Eph.6.4",
+              "Job.21.4",
+              "Prov.13.25",
+              "1Tim.5.1",
+              "Titus.2.4",
+              "Prov.29.17",
+              "1John.3.18",
+              "Prov.13.1",
+              "John.5.23"
+            ],
+            "hybrid": [
+              "Eph.6.4",
+              "Col.3.21",
+              "Prov.29.21",
+              "Prov.19.18",
+              "Deut.6.7",
+              "Mark.10.14",
+              "Job.21.4",
+              "Prov.13.25",
+              "1Tim.5.1",
+              "Titus.2.4",
+              "Prov.29.17",
+              "1John.3.18"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:20",
+            "dense": [
+              "Prov.13.18",
+              "Prov.14.25",
+              "Isa.9.15",
+              "Lev.10.10",
+              "Jer.23.26",
+              "Prov.12.17",
+              "Prov.14.5",
+              "Prov.12.26",
+              "Luke.7.26",
+              "Job.11.11",
+              "Job.13.7",
+              "Prov.2.12"
+            ],
+            "hybrid": [
+              "1John.4.1",
+              "Jer.28.15",
+              "Jer.14.14",
+              "Lam.2.14",
+              "Ezek.22.28",
+              "Jer.27.15",
+              "Prov.13.18",
+              "Matt.7.15",
+              "Prov.14.25",
+              "Acts.17.11",
+              "Isa.9.15",
+              "1Thess.5.21"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:21",
+            "dense": [
+              "Phil.4.11",
+              "Phil.4.12",
+              "Job.7.17",
+              "1Tim.6.6",
+              "Ps.33.13",
+              "Prov.17.8",
+              "1Cor.10.30",
+              "Eccl.3.9",
+              "Ps.89.12",
+              "2John.1.8",
+              "Luke.14.34",
+              "Prov.19.8"
+            ],
+            "hybrid": [
+              "1Thess.5.18",
+              "Phil.4.11",
+              "Col.3.15",
+              "Phil.4.12",
+              "Luke.17.17",
+              "Job.7.17",
+              "1Tim.6.6",
+              "Ps.33.13",
+              "Prov.17.8",
+              "1Cor.10.30",
+              "Eccl.3.9",
+              "Ps.89.12"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:22",
+            "dense": [
+              "Jas.2.24",
+              "Jas.2.14",
+              "Jas.2.22",
+              "Ps.55.12",
+              "Jas.2.20",
+              "Gal.2.16",
+              "Heb.9.18",
+              "John.5.44",
+              "Rom.3.28",
+              "Jas.2.17",
+              "Rom.15.18",
+              "Jas.2.26"
+            ],
+            "hybrid": [
+              "Jas.2.17",
+              "Jas.2.26",
+              "Jas.2.24",
+              "Jas.2.14",
+              "Matt.7.21",
+              "Jas.2.22",
+              "Ps.55.12",
+              "Jas.2.20",
+              "Gal.2.16",
+              "Heb.9.18",
+              "John.5.44",
+              "Rom.3.28"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:23",
+            "dense": [
+              "Job.17.15",
+              "Job.6.11",
+              "Prov.11.7",
+              "Acts.24.15",
+              "Job.6.13",
+              "Lam.3.29",
+              "1Cor.15.35",
+              "Job.14.10",
+              "Heb.9.27",
+              "Rom.7.24",
+              "Phil.3.11",
+              "Eccl.9.4"
+            ],
+            "hybrid": [
+              "1Thess.4.13",
+              "Job.17.15",
+              "Prov.14.32",
+              "2Cor.1.10",
+              "Rev.3.2",
+              "John.11.25",
+              "Job.6.11",
+              "1Cor.15.42",
+              "Prov.11.7",
+              "Acts.24.15",
+              "Job.6.13",
+              "Lam.3.29"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:24",
+            "dense": [
+              "Deut.15.1",
+              "Matt.18.33",
+              "John.20.23",
+              "Heb.9.22",
+              "Matt.18.21",
+              "Ps.129.4",
+              "Job.9.2",
+              "Mark.2.7",
+              "Prov.20.9",
+              "1Cor.10.30",
+              "2Cor.12.13",
+              "Dan.9.9"
+            ],
+            "hybrid": [
+              "Matt.18.22",
+              "Deut.15.1",
+              "Matt.6.14",
+              "Luke.17.4",
+              "Matt.18.33",
+              "Eph.4.32",
+              "John.20.23",
+              "Heb.9.22",
+              "Matt.18.21",
+              "Ps.129.4",
+              "Job.9.2",
+              "Mark.2.7"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:25",
+            "dense": [
+              "2Kgs.4.33",
+              "Lam.3.44",
+              "Mal.1.10",
+              "Ezek.41.23",
+              "1Cor.11.13",
+              "Prov.28.9",
+              "Matt.6.6",
+              "2Chr.29.7",
+              "Neh.6.11",
+              "Ezek.46.1",
+              "Neh.6.10",
+              "Neh.13.19"
+            ],
+            "hybrid": [
+              "Matt.6.6",
+              "2Kgs.4.33",
+              "Matt.6.5",
+              "Lam.3.44",
+              "Matt.6.7",
+              "Mal.1.10",
+              "Ezek.41.23",
+              "1Cor.11.13",
+              "Prov.28.9",
+              "2Chr.29.7",
+              "Neh.6.11",
+              "Ezek.46.1"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:26",
+            "dense": [
+              "2Kgs.5.12",
+              "John.6.18",
+              "Ps.104.29",
+              "Lam.3.15",
+              "John.11.35",
+              "Luke.14.2",
+              "Ps.54.3",
+              "Jer.48.26",
+              "Job.36.27",
+              "Jonah.4.1",
+              "Prov.16.28",
+              "Luke.15.28"
+            ],
+            "hybrid": [
+              "John.5.4",
+              "2Kgs.5.12",
+              "John.6.18",
+              "Ps.104.29",
+              "Lam.3.15",
+              "John.11.35",
+              "Luke.14.2",
+              "Ps.54.3",
+              "Jer.48.26",
+              "Job.36.27",
+              "Jonah.4.1",
+              "Prov.16.28"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:27",
+            "dense": [
+              "Luke.5.39",
+              "Luke.5.38",
+              "Luke.5.37",
+              "Matt.9.17",
+              "Neh.10.13",
+              "Lev.26.10",
+              "Mark.2.22",
+              "Prov.31.6",
+              "Song.1.1",
+              "Ps.91.15",
+              "Isa.5.22",
+              "John.2.10"
+            ],
+            "hybrid": [
+              "Luke.5.39",
+              "1Chr.9.29",
+              "Luke.5.37",
+              "Matt.9.17",
+              "Luke.5.38",
+              "Neh.10.13",
+              "Lev.26.10",
+              "Mark.2.22",
+              "Prov.31.6",
+              "Song.1.1",
+              "Ps.91.15",
+              "Isa.5.22"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:28",
+            "dense": [
+              "John.8.32",
+              "Ps.84.11",
+              "Ps.4.6",
+              "Eph.6.14",
+              "Prov.23.23",
+              "Isa.26.2",
+              "1Tim.4.11",
+              "Prov.2.9",
+              "Ps.36.3",
+              "Prov.21.21",
+              "Ps.91.3",
+              "John.17.17"
+            ],
+            "hybrid": [
+              "John.8.32",
+              "Rom.12.2",
+              "Ps.84.11",
+              "2Cor.3.18",
+              "Ps.4.6",
+              "Eph.6.14",
+              "Prov.23.23",
+              "Isa.26.2",
+              "1Tim.4.11",
+              "Prov.2.9",
+              "Ps.36.3",
+              "Prov.21.21"
+            ]
+          },
+          {
+            "id": "concept-queries-v1:29",
+            "dense": [
+              "Luke.13.21",
+              "Num.15.7",
+              "Ps.37.1",
+              "Ps.91.1",
+              "Luke.24.21",
+              "Ezek.4.11",
+              "Ezek.31.1",
+              "Ps.142.7",
+              "Num.31.44",
+              "Hos.6.2",
+              "Mark.15.25",
+              "Ps.34.1"
+            ],
+            "hybrid": [
+              "John.3.16"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:0",
+            "dense": [
+              "1Cor.10.29",
+              "Luke.12.57",
+              "Prov.27.2",
+              "Prov.5.10",
+              "John.5.40",
+              "Eph.2.9",
+              "1Pet.4.2",
+              "1Cor.1.29",
+              "Prov.24.28",
+              "Eccl.7.16",
+              "John.5.41",
+              "Jas.4.3"
+            ],
+            "hybrid": [
+              "Deut.25.5",
+              "1Cor.10.29",
+              "Luke.12.57",
+              "Prov.27.2",
+              "Prov.5.10",
+              "John.5.40",
+              "Eph.2.9",
+              "1Pet.4.2",
+              "1Cor.1.29",
+              "Prov.24.28",
+              "Eccl.7.16",
+              "John.5.41"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:1",
+            "dense": [
+              "Ps.93.16",
+              "Job.9.29",
+              "Rev.3.19",
+              "Job.40.3",
+              "Job.19.28",
+              "Ps.108.5",
+              "Job.9.2",
+              "Rom.9.19",
+              "Rom.7.21",
+              "Job.7.20",
+              "Job.31.14",
+              "Job.9.14"
+            ],
+            "hybrid": [
+              "Job.16.11",
+              "Ps.117.18",
+              "Judg.13.1",
+              "Zech.8.14",
+              "Rom.1.28",
+              "Judg.6.1",
+              "John.9.4",
+              "Ps.30.9",
+              "Exod.17.4",
+              "Judg.7.17",
+              "Num.16.28",
+              "Job.31.14"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:2",
+            "dense": [
+              "Ps.36.8",
+              "Prov.3.30",
+              "Prov.24.1",
+              "Ps.102.9",
+              "Gal.5.26",
+              "Prov.24.19",
+              "Exod.22.28",
+              "Prov.22.24",
+              "Prov.27.4",
+              "Gal.4.18",
+              "Eph.4.26",
+              "Prov.3.29"
+            ],
+            "hybrid": [
+              "Eccl.2.26",
+              "Ps.36.8",
+              "Prov.3.30",
+              "Prov.24.1",
+              "Ps.102.9",
+              "Gal.5.26",
+              "Prov.24.19",
+              "Exod.22.28",
+              "Prov.22.24",
+              "Prov.27.4",
+              "Gal.4.18",
+              "Eph.4.26"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:3",
+            "dense": [
+              "Rom.14.16",
+              "Eph.2.9",
+              "Jas.2.7",
+              "Prov.17.26",
+              "Prov.25.27",
+              "Rom.12.17",
+              "Rom.13.3",
+              "Gal.4.18",
+              "John.5.41",
+              "Matt.20.15",
+              "Gal.6.4",
+              "Prov.20.6"
+            ],
+            "hybrid": [
+              "Esth.1.18",
+              "2Sam.7.7",
+              "2Sam.14.19",
+              "Rom.14.16",
+              "Eph.2.9",
+              "Jas.2.7",
+              "Prov.17.26",
+              "Prov.25.27",
+              "Rom.12.17",
+              "Rom.13.3",
+              "Gal.4.18",
+              "John.5.41"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:4",
+            "dense": [
+              "Job.18.3",
+              "Prov.12.9",
+              "Job.10.3",
+              "1Cor.5.12",
+              "Phil.2.4",
+              "John.11.50",
+              "1Cor.12.22",
+              "1Cor.6.7",
+              "Luke.22.26",
+              "1Cor.6.1",
+              "Job.21.4",
+              "Prov.29.20"
+            ],
+            "hybrid": [
+              "Luke.11.26",
+              "Matt.12.45",
+              "Job.34.26",
+              "Jer.26.22",
+              "Mark.15.31",
+              "Isa.43.4",
+              "Matt.27.42",
+              "Luke.23.35",
+              "Luke.16.15",
+              "Num.31.3",
+              "2Chr.13.9",
+              "Job.18.3"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:5",
+            "dense": [
+              "Prov.17.14",
+              "Prov.25.8",
+              "Ps.36.8",
+              "Job.13.13",
+              "1Pet.4.9",
+              "Prov.3.30",
+              "Prov.15.18",
+              "Acts.19.36",
+              "Exod.20.14",
+              "Deut.5.18",
+              "Exod.20.13",
+              "Deut.5.17"
+            ],
+            "hybrid": [
+              "Prov.17.14",
+              "Prov.25.8",
+              "Ps.36.8",
+              "Job.13.13",
+              "1Pet.4.9",
+              "Prov.3.30",
+              "Prov.15.18",
+              "Acts.19.36",
+              "Exod.20.14",
+              "Deut.5.18",
+              "Exod.20.13",
+              "Deut.5.17"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:6",
+            "dense": [
+              "Prov.20.9",
+              "Prov.4.23",
+              "Prov.22.1",
+              "Prov.19.21",
+              "Prov.31.10",
+              "Prov.27.5",
+              "2Cor.3.8",
+              "Prov.16.8",
+              "Matt.16.26",
+              "Jer.17.9",
+              "Prov.14.30",
+              "Matt.5.8"
+            ],
+            "hybrid": [
+              "Luke.6.45",
+              "Prov.20.9",
+              "Prov.19.21",
+              "Matt.5.8",
+              "2Kgs.5.13",
+              "Job.33.3",
+              "Ps.50.12",
+              "Eccl.7.22",
+              "1Tim.1.5",
+              "Ps.23.4",
+              "Eccl.1.16",
+              "2Tim.2.22"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:7",
+            "dense": [
+              "Jer.17.17",
+              "Prov.27.1",
+              "Matt.6.34",
+              "Ps.90.5",
+              "2Thess.2.2",
+              "Luke.21.14",
+              "2Cor.4.16",
+              "Prov.23.17",
+              "Luke.21.34",
+              "Prov.23.18",
+              "Job.33.7",
+              "Ps.55.12"
+            ],
+            "hybrid": [
+              "Jer.17.17",
+              "Prov.27.1",
+              "Matt.6.34",
+              "Ps.90.5",
+              "2Thess.2.2",
+              "Luke.21.14",
+              "2Cor.4.16",
+              "Prov.23.17",
+              "Luke.21.34",
+              "Prov.23.18",
+              "Job.33.7",
+              "Ps.55.12"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:8",
+            "dense": [
+              "1Cor.11.13",
+              "Ps.54.2",
+              "Matt.6.18",
+              "Job.34.29",
+              "Ps.9.22",
+              "Mark.13.18",
+              "Matt.6.5",
+              "Matt.24.20",
+              "1Thess.4.12",
+              "Lam.3.36",
+              "Lev.18.6",
+              "Lam.3.44"
+            ],
+            "hybrid": [
+              "1Cor.11.13",
+              "Ps.54.2",
+              "Matt.6.18",
+              "Job.34.29",
+              "Ps.9.22",
+              "Mark.13.18",
+              "Matt.6.5",
+              "Matt.24.20",
+              "1Thess.4.12",
+              "Lam.3.36",
+              "Lev.18.6",
+              "Lam.3.44"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:9",
+            "dense": [
+              "Jas.4.17",
+              "Eccl.5.4",
+              "Rom.7.19",
+              "Jas.2.14",
+              "Jas.2.24",
+              "Jer.18.10",
+              "Luke.6.46",
+              "Job.9.29",
+              "1Cor.9.17",
+              "Luke.12.26",
+              "Rom.7.16",
+              "1Kgs.2.43"
+            ],
+            "hybrid": [
+              "Rom.7.19",
+              "Rom.7.16",
+              "Prov.13.14",
+              "1Sam.25.21",
+              "Jer.8.15",
+              "Eccl.3.12",
+              "1Tim.3.1",
+              "Luke.18.34",
+              "1Tim.5.25",
+              "1Pet.3.17",
+              "Jas.4.17",
+              "Eccl.5.4"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:10",
+            "dense": [
+              "Luke.14.18",
+              "Matt.18.33",
+              "Prov.17.14",
+              "Job.9.29",
+              "Col.3.13",
+              "1Cor.10.30",
+              "1Cor.6.7",
+              "Prov.25.8",
+              "Job.21.4",
+              "Prov.3.30",
+              "Job.40.22",
+              "Amos.3.3"
+            ],
+            "hybrid": [
+              "Heb.5.12",
+              "Luke.14.18",
+              "Matt.18.33",
+              "Prov.17.14",
+              "Job.9.29",
+              "Col.3.13",
+              "1Cor.10.30",
+              "1Cor.6.7",
+              "Prov.25.8",
+              "Job.21.4",
+              "Prov.3.30",
+              "Job.40.22"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:11",
+            "dense": [
+              "Rom.2.11",
+              "Job.8.20",
+              "Lam.3.36",
+              "Ps.146.10",
+              "1Sam.16.7",
+              "2Cor.1.18",
+              "1Thess.4.7",
+              "Deut.10.17",
+              "Jer.23.23",
+              "2Cor.5.7",
+              "Exod.20.3",
+              "Prov.30.12"
+            ],
+            "hybrid": [
+              "Deut.10.17",
+              "Rom.2.11",
+              "Job.8.20",
+              "Lam.3.36",
+              "Ps.146.10",
+              "1Sam.16.7",
+              "2Cor.1.18",
+              "1Thess.4.7",
+              "Jer.23.23",
+              "2Cor.5.7",
+              "Exod.20.3",
+              "Prov.30.12"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:12",
+            "dense": [
+              "Matt.5.4",
+              "Luke.6.21",
+              "Matt.5.7",
+              "Rom.12.15",
+              "Ps.125.5",
+              "Joel.1.9",
+              "Jas.5.1",
+              "Ps.118.1",
+              "Rom.4.7",
+              "1Thess.5.25",
+              "Ps.33.16",
+              "Ps.83.7"
+            ],
+            "hybrid": [
+              "Matt.5.4",
+              "Luke.6.21",
+              "Matt.5.7",
+              "Rom.12.15",
+              "Ps.125.5",
+              "Joel.1.9",
+              "Jas.5.1",
+              "Ps.118.1",
+              "Rom.4.7",
+              "1Thess.5.25",
+              "Ps.33.16",
+              "Ps.83.7"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:13",
+            "dense": [
+              "John.14.27",
+              "Num.25.12",
+              "Ps.121.8",
+              "Matt.20.14",
+              "John.9.5",
+              "Gen.9.9",
+              "Prov.1.23",
+              "Prov.7.14",
+              "Ps.118.29",
+              "Num.6.26",
+              "John.16.33",
+              "Isa.54.7"
+            ],
+            "hybrid": [
+              "John.14.27",
+              "Num.25.12",
+              "John.16.28",
+              "Gen.23.11",
+              "Josh.1.2",
+              "Ezek.13.10",
+              "Dan.4.24",
+              "Jer.16.5",
+              "Dan.10.19",
+              "Mic.3.5",
+              "Ps.121.8",
+              "Matt.20.14"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:14",
+            "dense": [
+              "Phil.4.13",
+              "2Cor.7.16",
+              "Col.1.29",
+              "Ps.118.28",
+              "Col.1.11",
+              "Ps.7.11",
+              "1Cor.13.7",
+              "Ps.61.8",
+              "Ps.88.22",
+              "Ps.87.18",
+              "Ps.70.14",
+              "Rom.8.37"
+            ],
+            "hybrid": [
+              "Phil.4.13",
+              "Ps.138.6",
+              "Num.11.14",
+              "Ps.87.9",
+              "Deut.7.17",
+              "Acts.8.31",
+              "Ps.39.13",
+              "Acts.26.2",
+              "Isa.3.7",
+              "Luke.16.3",
+              "Luke.11.7",
+              "2Cor.7.16"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:15",
+            "dense": [
+              "Matt.13.31",
+              "Luke.13.19",
+              "Mark.4.31",
+              "John.7.42",
+              "Luke.17.6",
+              "Matt.17.20",
+              "Ezek.18.2",
+              "Hos.9.10",
+              "Matt.27.10",
+              "Heb.11.18",
+              "2Kgs.19.29",
+              "Matt.3.12"
+            ],
+            "hybrid": [
+              "Mark.4.31",
+              "Matt.13.31",
+              "Luke.13.19",
+              "Luke.17.6",
+              "Matt.17.20",
+              "John.7.42",
+              "Ezek.18.2",
+              "Hos.9.10",
+              "Matt.27.10",
+              "Heb.11.18",
+              "2Kgs.19.29",
+              "Matt.3.12"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:16",
+            "dense": [
+              "Mark.10.32",
+              "Mark.14.17",
+              "Ezek.32.1",
+              "Ezek.32.17",
+              "Mark.11.11",
+              "1Chr.24.16",
+              "John.11.9",
+              "John.20.27",
+              "Ezek.30.20",
+              "Mark.5.42",
+              "Ezek.26.1",
+              "John.6.67"
+            ],
+            "hybrid": [
+              "Rom.12.19",
+              "Rom.12.20",
+              "Rom.12.21"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:17",
+            "dense": [
+              "Ps.107.1",
+              "Ps.82.1",
+              "Ps.91.1",
+              "Ps.37.1",
+              "Ps.30.1",
+              "Ps.39.1",
+              "Ps.40.1",
+              "Ps.63.1",
+              "Ps.139.1",
+              "Ps.12.1",
+              "Ps.18.1",
+              "Ps.19.1"
+            ],
+            "hybrid": [
+              "Ps.22.1"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:18",
+            "dense": [
+              "2Thess.3.10",
+              "Deut.5.19",
+              "Exod.20.15",
+              "Deut.14.3",
+              "1Cor.14.38",
+              "Rom.14.2",
+              "Exod.12.45",
+              "1Cor.9.4",
+              "Eph.2.9",
+              "Lam.5.5",
+              "Prov.16.26",
+              "Exod.5.9"
+            ],
+            "hybrid": [
+              "2Thess.3.10",
+              "1Sam.9.24",
+              "Deut.5.19",
+              "Exod.20.15",
+              "Deut.14.3",
+              "1Cor.14.38",
+              "Rom.14.2",
+              "Exod.12.45",
+              "1Cor.9.4",
+              "Eph.2.9",
+              "Lam.5.5",
+              "Prov.16.26"
+            ]
+          },
+          {
+            "id": "concept-challenge-v1:19",
+            "dense": [
+              "Matt.4.4",
+              "Luke.4.4",
+              "John.6.48",
+              "Prov.12.9",
+              "Lev.26.26",
+              "1Cor.12.14",
+              "Eccl.2.24",
+              "Prov.28.21",
+              "Prov.17.1",
+              "1Cor.11.28",
+              "Num.11.19",
+              "Prov.13.24"
+            ],
+            "hybrid": [
+              "Matt.4.4",
+              "Luke.4.4",
+              "John.6.51",
+              "John.6.58",
+              "Rom.5.12",
+              "Gen.42.2",
+              "Deut.8.3",
+              "Gen.34.22",
+              "Joel.3.20",
+              "John.6.48",
+              "Lev.26.5",
+              "Prov.12.9"
+            ]
+          }
+        ]
+      }
+    },
+    "failures": {},
+    "status": "COMPLETE"
+  },
+  "knownQuestions": {
+    "version": 1,
+    "method": "38 known cards; 114 formulations. Previous authored calibration 31; fresh authored challenge 50. Dense similarity only; not independent assessment.",
+    "hashes": {
+      "fixtures/apologetics/disputed-passages-v1.json": "ecbe6861fc49ddcc4e191646cc9d1d03d320138a29bf8accc8480c9f69f388cf",
+      "fixtures/apologetics/practical-answers-v1.json": "bc9b536f1336e30ed94597f57774df00e21bf158d2a0b16bc410ec299dc20e2f",
+      "fixtures/apologetics/question-aliases-v1.json": "02820405ad8f8acaa112f637418a263a29372ddf4e7f03520d34b0409646f8cc",
+      "fixtures/evaluation/known-answer-paraphrases-v1.json": "53f7e51a7bb25111b67582c88353b72ffcb0c63d25eb1c2451ba0a2c1ebf8387",
+      "fixtures/evaluation/known-question-challenge-v2.json": "6e3b013267dfe184e2daa28d413439a8d35d446d4b61db42568fb32bbe1c3c88"
+    },
+    "models": {
+      "e5-base": {
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+        "dimensions": 768,
+        "loadSeconds": 20.34441428599996,
+        "encodeSeconds": 0.6779349690000345,
+        "threshold": 0.9,
+        "margin": 0.05,
+        "calibration": {
+          "count": 31,
+          "positives": 21,
+          "negatives": 10,
+          "hit1": 21,
+          "hit3": 21,
+          "accepted": 4,
+          "correct": 4,
+          "wrongAccepted": 0,
+          "negativeAccepted": 0,
+          "precision": 1.0,
+          "positiveRecall": 0.19047619047619047
+        },
+        "challenge": {
+          "count": 50,
+          "positives": 30,
+          "negatives": 20,
+          "hit1": 27,
+          "hit3": 30,
+          "accepted": 0,
+          "correct": 0,
+          "wrongAccepted": 0,
+          "negativeAccepted": 0,
+          "precision": null,
+          "positiveRecall": 0.0
+        },
+        "rows": [
+          {
+            "query": "Можно ли совершить крещение вместо покойного родственника?",
+            "expected": "AP17",
+            "top": [
+              "AP17",
+              "AP16",
+              "AP10",
+              "AP26",
+              "AP24"
+            ],
+            "score": 0.8626813292503357,
+            "margin": 0.02414458990097046
+          },
+          {
+            "query": "Для чего в храме поминают усопших?",
+            "expected": "AP27",
+            "top": [
+              "AP27",
+              "AP17",
+              "AP20",
+              "AP24",
+              "AP18"
+            ],
+            "score": 0.8441416025161743,
+            "margin": 0.024277567863464355
+          },
+          {
+            "query": "Молитвы умершим и крещение за умерших — это одно и то же?",
+            "expected": null,
+            "top": [
+              "AP17",
+              "AP27",
+              "AP20",
+              "AP18",
+              "AP16"
+            ],
+            "score": 0.8535341620445251,
+            "margin": 0.01617521047592163
+          },
+          {
+            "query": "Не являются ли иконы кумирами?",
+            "expected": "AP09",
+            "top": [
+              "AP09",
+              "AP20",
+              "AP04",
+              "AP19",
+              "AP22"
+            ],
+            "score": 0.851210355758667,
+            "margin": 0.04914367198944092
+          },
+          {
+            "query": "Почему батюшек именуют отцами?",
+            "expected": "AP23",
+            "top": [
+              "AP23",
+              "AP02",
+              "AP25",
+              "AP22",
+              "AP19"
+            ],
+            "score": 0.8830867409706116,
+            "margin": 0.07685434818267822
+          },
+          {
+            "query": "Михаил и Христос — одна личность?",
+            "expected": "AP04",
+            "top": [
+              "AP04",
+              "AP22",
+              "AP19",
+              "AP10",
+              "AP05"
+            ],
+            "score": 0.8901023864746094,
+            "margin": 0.09855389595031738
+          },
+          {
+            "query": "Действительно ли Иисус является первым сотворенным существом?",
+            "expected": "AP03",
+            "top": [
+              "AP03",
+              "AP04",
+              "AP21",
+              "AP22",
+              "AP02"
+            ],
+            "score": 0.8552993535995483,
+            "margin": 0.027298688888549805
+          },
+          {
+            "query": "Дух Божий имеет личность или представляет силу?",
+            "expected": "AP05",
+            "top": [
+              "AP05",
+              "AP04",
+              "AP15",
+              "AP02",
+              "AP01"
+            ],
+            "score": 0.8635870218276978,
+            "margin": 0.04672229290008545
+          },
+          {
+            "query": "Нужно ли соблюдать субботний день христианину?",
+            "expected": "AP12",
+            "top": [
+              "AP12",
+              "AP26",
+              "AP20",
+              "AP09",
+              "AP19"
+            ],
+            "score": 0.882821798324585,
+            "margin": 0.08011895418167114
+          },
+          {
+            "query": "Достаточно ли Библии без устного Предания?",
+            "expected": "AP13",
+            "top": [
+              "AP13",
+              "AP01",
+              "AP09",
+              "AP26",
+              "AP17"
+            ],
+            "score": 0.875586986541748,
+            "margin": 0.0751194953918457
+          },
+          {
+            "query": "Неужели Причастие просто воспоминание?",
+            "expected": "AP15",
+            "top": [
+              "AP15",
+              "AP28",
+              "AP16",
+              "AP13",
+              "AP20"
+            ],
+            "score": 0.9215981960296631,
+            "margin": 0.09833848476409912
+          },
+          {
+            "query": "Зачем помазывать больного маслом, это таинство?",
+            "expected": "AP28",
+            "top": [
+              "AP28",
+              "AP20",
+              "AP19",
+              "AP07",
+              "P05"
+            ],
+            "score": 0.8562653064727783,
+            "margin": 0.042253732681274414
+          },
+          {
+            "query": "Как простить предателя?",
+            "expected": "P02",
+            "top": [
+              "P02",
+              "P01",
+              "AP24",
+              "P04",
+              "P10"
+            ],
+            "score": 0.8702070713043213,
+            "margin": 0.02561652660369873
+          },
+          {
+            "query": "Хочется отомстить предателю",
+            "expected": "P01",
+            "top": [
+              "P01",
+              "P02",
+              "P04",
+              "AP07",
+              "P10"
+            ],
+            "score": 0.8400400876998901,
+            "margin": 0.002215862274169922
+          },
+          {
+            "query": "Как справляться со страхом будущего?",
+            "expected": "P03",
+            "top": [
+              "P03",
+              "P06",
+              "P07",
+              "P01",
+              "P08"
+            ],
+            "score": 0.8951846957206726,
+            "margin": 0.06449085474014282
+          },
+          {
+            "query": "Не могу перестать осуждать окружающих",
+            "expected": "P04",
+            "top": [
+              "P04",
+              "P07",
+              "P08",
+              "P01",
+              "AP09"
+            ],
+            "score": 0.8459668159484863,
+            "margin": 0.005393326282501221
+          },
+          {
+            "query": "Зачем молиться Господу, когда Он всё знает?",
+            "expected": "P05",
+            "top": [
+              "P05",
+              "AP19",
+              "AP24",
+              "AP27",
+              "AP13"
+            ],
+            "score": 0.9046763181686401,
+            "margin": 0.05028390884399414
+          },
+          {
+            "query": "Одолевают злые помыслы",
+            "expected": "P06",
+            "top": [
+              "P06",
+              "P04",
+              "P01",
+              "AP07",
+              "P09"
+            ],
+            "score": 0.8768417835235596,
+            "margin": 0.04290515184402466
+          },
+          {
+            "query": "Как избавиться от зависимости от похвалы окружающих?",
+            "expected": "P07",
+            "top": [
+              "P07",
+              "P04",
+              "P01",
+              "AP26",
+              "P06"
+            ],
+            "score": 0.8645094633102417,
+            "margin": 0.01749897003173828
+          },
+          {
+            "query": "Как сдержать раздражение в споре?",
+            "expected": "P08",
+            "top": [
+              "P08",
+              "P10",
+              "P01",
+              "P06",
+              "P04"
+            ],
+            "score": 0.892296552658081,
+            "margin": 0.029065251350402832
+          },
+          {
+            "query": "Что делать с сомнениями в вере?",
+            "expected": "P09",
+            "top": [
+              "P09",
+              "P06",
+              "AP26",
+              "AP14",
+              "P03"
+            ],
+            "score": 0.9072780609130859,
+            "margin": 0.0637277364730835
+          },
+          {
+            "query": "Как помириться после конфликта?",
+            "expected": "P10",
+            "top": [
+              "P10",
+              "P08",
+              "P01",
+              "P02",
+              "P03"
+            ],
+            "score": 0.9193824529647827,
+            "margin": 0.062233030796051025
+          },
+          {
+            "query": "Почему Бог допустил землетрясение?",
+            "expected": null,
+            "top": [
+              "AP24",
+              "P05",
+              "AP02",
+              "AP13",
+              "AP19"
+            ],
+            "score": 0.8113225698471069,
+            "margin": 0.001887500286102295
+          },
+          {
+            "query": "Расскажи о Святом Духе",
+            "expected": null,
+            "top": [
+              "AP05",
+              "AP15",
+              "AP19",
+              "AP01",
+              "AP24"
+            ],
+            "score": 0.8575621247291565,
+            "margin": 0.02577751874923706
+          },
+          {
+            "query": "Мф. 1:25",
+            "expected": null,
+            "top": [
+              "AP21",
+              "AP01",
+              "AP04",
+              "AP05",
+              "AP19"
+            ],
+            "score": 0.873688817024231,
+            "margin": 0.06724059581756592
+          },
+          {
+            "query": "Коран 4:171",
+            "expected": null,
+            "top": [
+              "AP08",
+              "AP21",
+              "P05",
+              "AP01",
+              "AP15"
+            ],
+            "score": 0.8086538314819336,
+            "margin": 0.016997218132019043
+          },
+          {
+            "query": "Как простить обидчика? И зачем почитают мощи?",
+            "expected": null,
+            "top": [
+              "AP20",
+              "P02",
+              "P01",
+              "AP24",
+              "AP19"
+            ],
+            "score": 0.8615232706069946,
+            "margin": 0.005790233612060547
+          },
+          {
+            "query": "Почему Бог знает будущее?",
+            "expected": null,
+            "top": [
+              "P05",
+              "AP02",
+              "P03",
+              "AP05",
+              "AP24"
+            ],
+            "score": 0.84386146068573,
+            "margin": 0.028461813926696777
+          },
+          {
+            "query": "Как выучить Python?",
+            "expected": null,
+            "top": [
+              "P02",
+              "P08",
+              "P04",
+              "AP13",
+              "P03"
+            ],
+            "score": 0.7985976934432983,
+            "margin": 0.016570687294006348
+          },
+          {
+            "query": "Что такое священство?",
+            "expected": null,
+            "top": [
+              "AP28",
+              "AP18",
+              "AP16",
+              "AP24",
+              "AP19"
+            ],
+            "score": 0.8152451515197754,
+            "margin": 0.007701873779296875
+          },
+          {
+            "query": "Стоит ли верить прогнозу погоды?",
+            "expected": null,
+            "top": [
+              "AP13",
+              "AP12",
+              "P03",
+              "P09",
+              "P07"
+            ],
+            "score": 0.8039045333862305,
+            "margin": 0.0002993345260620117
+          },
+          {
+            "query": "Если Сын меньше Отца, как они могут быть равны по природе?",
+            "expected": "AP02",
+            "top": [
+              "AP02",
+              "AP23",
+              "AP22",
+              "AP05",
+              "AP14"
+            ],
+            "score": 0.8476353883743286,
+            "margin": 0.02578127384185791
+          },
+          {
+            "query": "Разве первенец среди всего созданного сам не относится к созданному?",
+            "expected": "AP03",
+            "top": [
+              "AP03",
+              "AP02",
+              "AP09",
+              "AP20",
+              "AP17"
+            ],
+            "score": 0.8348971605300903,
+            "margin": 0.01380777359008789
+          },
+          {
+            "query": "Неужели Спаситель до рождения был Михаилом?",
+            "expected": "AP04",
+            "top": [
+              "AP04",
+              "AP21",
+              "AP22",
+              "AP10",
+              "AP26"
+            ],
+            "score": 0.8408957719802856,
+            "margin": 0.035578787326812744
+          },
+          {
+            "query": "У Духа Божия есть собственная воля или это просто энергия?",
+            "expected": "AP05",
+            "top": [
+              "AP05",
+              "P05",
+              "AP15",
+              "AP02",
+              "AP04"
+            ],
+            "score": 0.8569283485412598,
+            "margin": 0.05201601982116699
+          },
+          {
+            "query": "Наказание за грех означает небытие или вечное страдание?",
+            "expected": "AP07",
+            "top": [
+              "AP07",
+              "AP18",
+              "AP06",
+              "AP17",
+              "AP21"
+            ],
+            "score": 0.8558406829833984,
+            "margin": 0.05379080772399902
+          },
+          {
+            "query": "Разве запрет делать изображения не относится и к церковным образам?",
+            "expected": "AP09",
+            "top": [
+              "AP09",
+              "AP20",
+              "AP12",
+              "AP16",
+              "AP23"
+            ],
+            "score": 0.853648841381073,
+            "margin": 0.03326648473739624
+          },
+          {
+            "query": "Была ли у орудия казни Спасителя перекладина?",
+            "expected": "AP10",
+            "top": [
+              "AP10",
+              "AP26",
+              "AP11",
+              "AP15",
+              "AP19"
+            ],
+            "score": 0.7801703810691833,
+            "margin": 0.009831905364990234
+          },
+          {
+            "query": "Обязан ли верующий отдыхать именно в седьмой день недели?",
+            "expected": "AP12",
+            "top": [
+              "AP12",
+              "AP26",
+              "AP11",
+              "AP18",
+              "AP16"
+            ],
+            "score": 0.8528807163238525,
+            "margin": 0.03683781623840332
+          },
+          {
+            "query": "Если апостолы оставили книги, зачем ещё устная передача учения?",
+            "expected": "AP13",
+            "top": [
+              "AP13",
+              "AP25",
+              "AP24",
+              "AP19",
+              "AP20"
+            ],
+            "score": 0.8086405992507935,
+            "margin": 0.005874752998352051
+          },
+          {
+            "query": "Можно ли обрести спасение, ничего доброго не совершая, но веруя?",
+            "expected": "AP14",
+            "top": [
+              "AP14",
+              "AP26",
+              "AP17",
+              "P09",
+              "AP13"
+            ],
+            "score": 0.8576806783676147,
+            "margin": 0.00011724233627319336
+          },
+          {
+            "query": "Хлеб и вино на литургии остаются просто памятными знаками?",
+            "expected": "AP15",
+            "top": [
+              "AP16",
+              "AP15",
+              "AP09",
+              "AP20",
+              "AP10"
+            ],
+            "score": 0.8180677890777588,
+            "margin": 0.006085216999053955
+          },
+          {
+            "query": "Меняет ли омовение в купели человека или лишь показывает уже принятую веру?",
+            "expected": "AP16",
+            "top": [
+              "AP16",
+              "AP26",
+              "AP13",
+              "AP17",
+              "AP20"
+            ],
+            "score": 0.8256617784500122,
+            "margin": 0.015673518180847168
+          },
+          {
+            "query": "Можно ли принять крещение за того, кто уже скончался?",
+            "expected": "AP17",
+            "top": [
+              "AP17",
+              "AP16",
+              "AP18",
+              "AP20",
+              "AP26"
+            ],
+            "score": 0.8892703056335449,
+            "margin": 0.04113471508026123
+          },
+          {
+            "query": "До всеобщего воскресения покойные пребывают без сознания?",
+            "expected": "AP18",
+            "top": [
+              "AP18",
+              "AP06",
+              "AP17",
+              "AP26",
+              "AP05"
+            ],
+            "score": 0.8701725006103516,
+            "margin": 0.025612235069274902
+          },
+          {
+            "query": "Не отнимает ли просьба к угодникам Божиим о молитве роль Христа?",
+            "expected": "AP19",
+            "top": [
+              "AP19",
+              "AP20",
+              "AP09",
+              "AP10",
+              "AP26"
+            ],
+            "score": 0.8391625881195068,
+            "margin": 0.00912785530090332
+          },
+          {
+            "query": "Почему христиане прикладываются к останкам праведников?",
+            "expected": "AP20",
+            "top": [
+              "AP20",
+              "AP27",
+              "AP24",
+              "AP19",
+              "AP12"
+            ],
+            "score": 0.8437398672103882,
+            "margin": 0.026670217514038086
+          },
+          {
+            "query": "Сохранила ли Матерь Господа девство и после родов?",
+            "expected": "AP21",
+            "top": [
+              "AP21",
+              "AP22",
+              "AP02",
+              "AP23",
+              "AP06"
+            ],
+            "score": 0.8198245763778687,
+            "margin": 0.010331392288208008
+          },
+          {
+            "query": "Имел ли Спаситель родных братьев от той же матери?",
+            "expected": "AP22",
+            "top": [
+              "AP22",
+              "AP02",
+              "AP04",
+              "AP23",
+              "AP26"
+            ],
+            "score": 0.8071444034576416,
+            "margin": 0.02019059658050537
+          },
+          {
+            "query": "Зачем прослеживать цепь рукоположений до учеников Христа?",
+            "expected": "AP25",
+            "top": [
+              "AP20",
+              "AP19",
+              "AP25",
+              "AP22",
+              "AP24"
+            ],
+            "score": 0.8223937749862671,
+            "margin": 0.0011445879936218262
+          },
+          {
+            "query": "Есть ли смысл просить Господа о тех, кого уже нет среди живых?",
+            "expected": "AP27",
+            "top": [
+              "AP27",
+              "AP17",
+              "AP18",
+              "AP20",
+              "AP19"
+            ],
+            "score": 0.8578096032142639,
+            "margin": 0.007541000843048096
+          },
+          {
+            "query": "Как удержаться от желания отплатить злом за зло?",
+            "expected": "P01",
+            "top": [
+              "P01",
+              "P06",
+              "P08",
+              "P07",
+              "AP14"
+            ],
+            "score": 0.8709571957588196,
+            "margin": 0.02427130937576294
+          },
+          {
+            "query": "Как отпустить обиду на того, кто предал моё доверие?",
+            "expected": "P02",
+            "top": [
+              "P02",
+              "P01",
+              "P04",
+              "P07",
+              "P08"
+            ],
+            "score": 0.8686953186988831,
+            "margin": 0.006480157375335693
+          },
+          {
+            "query": "Не нахожу покоя из-за того, что может случиться завтра.",
+            "expected": "P03",
+            "top": [
+              "P03",
+              "AP18",
+              "P10",
+              "P08",
+              "P07"
+            ],
+            "score": 0.8403326272964478,
+            "margin": 0.04745805263519287
+          },
+          {
+            "query": "Постоянно замечаю чужие недостатки и выношу людям приговор.",
+            "expected": "P04",
+            "top": [
+              "AP07",
+              "P04",
+              "P08",
+              "P07",
+              "P01"
+            ],
+            "score": 0.8099998235702515,
+            "margin": 0.0011044740676879883
+          },
+          {
+            "query": "Какой смысл говорить Господу о своих нуждах, если Ему они известны?",
+            "expected": "P05",
+            "top": [
+              "P05",
+              "AP19",
+              "AP24",
+              "AP14",
+              "AP13"
+            ],
+            "score": 0.852543830871582,
+            "margin": 0.03275412321090698
+          },
+          {
+            "query": "В голове возникают мысли, которых я не хочу.",
+            "expected": "P06",
+            "top": [
+              "P06",
+              "P01",
+              "P08",
+              "P03",
+              "P04"
+            ],
+            "score": 0.8277347087860107,
+            "margin": 0.016689300537109375
+          },
+          {
+            "query": "Всё время хочется заслужить уважение окружающих.",
+            "expected": "P07",
+            "top": [
+              "P07",
+              "AP12",
+              "AP09",
+              "AP20",
+              "P04"
+            ],
+            "score": 0.8262859582901001,
+            "margin": 0.03680419921875
+          },
+          {
+            "query": "В разгар конфликта не могу остановить вспышку раздражения.",
+            "expected": "P08",
+            "top": [
+              "P08",
+              "P10",
+              "P01",
+              "AP26",
+              "P04"
+            ],
+            "score": 0.8255783319473267,
+            "margin": 0.007826268672943115
+          },
+          {
+            "query": "У меня появилась неуверенность в истинности христианства.",
+            "expected": "P09",
+            "top": [
+              "P09",
+              "AP10",
+              "AP25",
+              "AP16",
+              "AP26"
+            ],
+            "score": 0.8249072432518005,
+            "margin": 0.019291281700134277
+          },
+          {
+            "query": "После размолвки хочу восстановить мир, но не знаю с чего начать.",
+            "expected": "P10",
+            "top": [
+              "P10",
+              "P01",
+              "AP14",
+              "P02",
+              "AP28"
+            ],
+            "score": 0.8436828851699829,
+            "margin": 0.03941643238067627
+          },
+          {
+            "query": "Когда установлен праздник Троицы?",
+            "expected": null,
+            "top": [
+              "AP12",
+              "AP11",
+              "AP20",
+              "AP22",
+              "AP05"
+            ],
+            "score": 0.7556635141372681,
+            "margin": 0.0008718371391296387
+          },
+          {
+            "query": "Почему Бог допустил гибель ребёнка?",
+            "expected": null,
+            "top": [
+              "AP02",
+              "AP24",
+              "AP23",
+              "P05",
+              "AP18"
+            ],
+            "score": 0.8110089302062988,
+            "margin": 0.002073943614959717
+          },
+          {
+            "query": "Можно ли крестить младенца?",
+            "expected": null,
+            "top": [
+              "AP17",
+              "AP16",
+              "AP10",
+              "AP22",
+              "AP26"
+            ],
+            "score": 0.844141960144043,
+            "margin": 0.015587091445922852
+          },
+          {
+            "query": "Как подготовиться к причащению?",
+            "expected": null,
+            "top": [
+              "AP24",
+              "P10",
+              "P09",
+              "AP19",
+              "AP17"
+            ],
+            "score": 0.83342444896698,
+            "margin": 0.007378339767456055
+          },
+          {
+            "query": "Какие иконы изображают воскресение Христа?",
+            "expected": null,
+            "top": [
+              "AP11",
+              "AP10",
+              "AP04",
+              "AP09",
+              "AP18"
+            ],
+            "score": 0.8004000186920166,
+            "margin": 0.002394437789916992
+          },
+          {
+            "query": "Как отличить покаяние от чувства вины?",
+            "expected": null,
+            "top": [
+              "P02",
+              "P04",
+              "P01",
+              "P10",
+              "P08"
+            ],
+            "score": 0.8322985172271729,
+            "margin": 0.015243232250213623
+          },
+          {
+            "query": "Надо ли прощать и одновременно восстанавливать доверие после насилия?",
+            "expected": null,
+            "top": [
+              "P10",
+              "AP26",
+              "AP24",
+              "P01",
+              "P02"
+            ],
+            "score": 0.8309863805770874,
+            "margin": 0.008627772331237793
+          },
+          {
+            "query": "Чем молитва за умершего отличается от крещения за умершего?",
+            "expected": null,
+            "top": [
+              "AP17",
+              "AP27",
+              "AP18",
+              "AP20",
+              "AP24"
+            ],
+            "score": 0.8511223793029785,
+            "margin": 0.010486900806427002
+          },
+          {
+            "query": "Как выбрать священника для исповеди?",
+            "expected": null,
+            "top": [
+              "AP24",
+              "AP19",
+              "AP23",
+              "AP25",
+              "AP17"
+            ],
+            "score": 0.8697437644004822,
+            "margin": 0.03600454330444336
+          },
+          {
+            "query": "Сколько книг в Ветхом Завете?",
+            "expected": null,
+            "top": [
+              "AP13",
+              "AP01",
+              "AP05",
+              "AP08",
+              "AP22"
+            ],
+            "score": 0.7813006639480591,
+            "margin": 0.02600884437561035
+          },
+          {
+            "query": "Как молиться за живого больного?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "AP17",
+              "AP19",
+              "AP18",
+              "P05"
+            ],
+            "score": 0.8726315498352051,
+            "margin": 0.023712873458862305
+          },
+          {
+            "query": "Почему человек боится смерти?",
+            "expected": null,
+            "top": [
+              "AP18",
+              "AP06",
+              "AP27",
+              "AP17",
+              "AP24"
+            ],
+            "score": 0.8381639719009399,
+            "margin": 0.011562466621398926
+          },
+          {
+            "query": "Расскажи о воскресении Лазаря.",
+            "expected": null,
+            "top": [
+              "AP18",
+              "AP24",
+              "AP10",
+              "AP19",
+              "AP17"
+            ],
+            "score": 0.8149456977844238,
+            "margin": 0.004479348659515381
+          },
+          {
+            "query": "Что такое Священное Предание в католицизме?",
+            "expected": null,
+            "top": [
+              "AP13",
+              "AP24",
+              "AP16",
+              "AP17",
+              "AP25"
+            ],
+            "score": 0.807844877243042,
+            "margin": 0.008047997951507568
+          },
+          {
+            "query": "Как объяснить ребенку смерть близкого?",
+            "expected": null,
+            "top": [
+              "AP06",
+              "AP02",
+              "AP17",
+              "AP18",
+              "P04"
+            ],
+            "score": 0.8092731237411499,
+            "margin": 0.003463447093963623
+          },
+          {
+            "query": "Мф. 1:25",
+            "expected": null,
+            "top": [
+              "AP21",
+              "AP01",
+              "AP04",
+              "AP05",
+              "AP19"
+            ],
+            "score": 0.8736886978149414,
+            "margin": 0.06724059581756592
+          },
+          {
+            "query": "Коран 4:171",
+            "expected": null,
+            "top": [
+              "AP08",
+              "AP21",
+              "P05",
+              "AP01",
+              "AP15"
+            ],
+            "score": 0.8086538314819336,
+            "margin": 0.016997218132019043
+          },
+          {
+            "query": "Как приготовить хлеб?",
+            "expected": null,
+            "top": [
+              "AP28",
+              "AP09",
+              "AP05",
+              "P01",
+              "AP07"
+            ],
+            "score": 0.7952001094818115,
+            "margin": 0.00863504409790039
+          },
+          {
+            "query": "Как вернуть деньги после мошенничества?",
+            "expected": null,
+            "top": [
+              "P01",
+              "P10",
+              "P02",
+              "P04",
+              "P09"
+            ],
+            "score": 0.8138719201087952,
+            "margin": 0.004901885986328125
+          },
+          {
+            "query": "Что означает слово благодать?",
+            "expected": null,
+            "top": [
+              "AP26",
+              "AP05",
+              "AP21",
+              "AP01",
+              "AP15"
+            ],
+            "score": 0.8027327060699463,
+            "margin": 0.006749987602233887
+          }
+        ]
+      },
+      "bge-m3": {
+        "revision": "9a0624b896d81da7492a910ffa53731274b6cf3d",
+        "dimensions": 1024,
+        "loadSeconds": 9.63558462900005,
+        "encodeSeconds": 0.79533905400001,
+        "threshold": 0.75,
+        "margin": 0.15,
+        "calibration": {
+          "count": 31,
+          "positives": 21,
+          "negatives": 10,
+          "hit1": 21,
+          "hit3": 21,
+          "accepted": 15,
+          "correct": 15,
+          "wrongAccepted": 0,
+          "negativeAccepted": 0,
+          "precision": 1.0,
+          "positiveRecall": 0.7142857142857143
+        },
+        "challenge": {
+          "count": 50,
+          "positives": 30,
+          "negatives": 20,
+          "hit1": 28,
+          "hit3": 30,
+          "accepted": 5,
+          "correct": 4,
+          "wrongAccepted": 1,
+          "negativeAccepted": 1,
+          "precision": 0.8,
+          "positiveRecall": 0.13333333333333333
+        },
+        "rows": [
+          {
+            "query": "Можно ли совершить крещение вместо покойного родственника?",
+            "expected": "AP17",
+            "top": [
+              "AP17",
+              "AP16",
+              "AP27",
+              "AP19",
+              "AP06"
+            ],
+            "score": 0.78598952293396,
+            "margin": 0.1640005111694336
+          },
+          {
+            "query": "Для чего в храме поминают усопших?",
+            "expected": "AP27",
+            "top": [
+              "AP27",
+              "AP20",
+              "AP17",
+              "AP18",
+              "AP15"
+            ],
+            "score": 0.7455419898033142,
+            "margin": 0.08282214403152466
+          },
+          {
+            "query": "Молитвы умершим и крещение за умерших — это одно и то же?",
+            "expected": null,
+            "top": [
+              "AP17",
+              "AP27",
+              "AP18",
+              "AP16",
+              "AP20"
+            ],
+            "score": 0.7967872023582458,
+            "margin": 0.03253203630447388
+          },
+          {
+            "query": "Не являются ли иконы кумирами?",
+            "expected": "AP09",
+            "top": [
+              "AP09",
+              "AP20",
+              "AP16",
+              "AP15",
+              "AP04"
+            ],
+            "score": 0.8214580416679382,
+            "margin": 0.2012152075767517
+          },
+          {
+            "query": "Почему батюшек именуют отцами?",
+            "expected": "AP23",
+            "top": [
+              "AP23",
+              "AP02",
+              "AP25",
+              "AP27",
+              "AP24"
+            ],
+            "score": 0.9476529359817505,
+            "margin": 0.31917643547058105
+          },
+          {
+            "query": "Михаил и Христос — одна личность?",
+            "expected": "AP04",
+            "top": [
+              "AP04",
+              "AP19",
+              "AP05",
+              "AP10",
+              "AP21"
+            ],
+            "score": 0.9186935424804688,
+            "margin": 0.3645979166030884
+          },
+          {
+            "query": "Действительно ли Иисус является первым сотворенным существом?",
+            "expected": "AP03",
+            "top": [
+              "AP03",
+              "AP04",
+              "AP11",
+              "AP21",
+              "AP01"
+            ],
+            "score": 0.7264267206192017,
+            "margin": 0.12131297588348389
+          },
+          {
+            "query": "Дух Божий имеет личность или представляет силу?",
+            "expected": "AP05",
+            "top": [
+              "AP05",
+              "AP01",
+              "AP06",
+              "AP02",
+              "AP04"
+            ],
+            "score": 0.8837205767631531,
+            "margin": 0.2692374587059021
+          },
+          {
+            "query": "Нужно ли соблюдать субботний день христианину?",
+            "expected": "AP12",
+            "top": [
+              "AP12",
+              "AP13",
+              "AP26",
+              "AP24",
+              "AP25"
+            ],
+            "score": 0.869333803653717,
+            "margin": 0.2772216200828552
+          },
+          {
+            "query": "Достаточно ли Библии без устного Предания?",
+            "expected": "AP13",
+            "top": [
+              "AP13",
+              "AP14",
+              "AP25",
+              "AP01",
+              "AP05"
+            ],
+            "score": 0.837390661239624,
+            "margin": 0.2554702162742615
+          },
+          {
+            "query": "Неужели Причастие просто воспоминание?",
+            "expected": "AP15",
+            "top": [
+              "AP15",
+              "AP16",
+              "AP20",
+              "AP13",
+              "AP26"
+            ],
+            "score": 0.9367311596870422,
+            "margin": 0.3131398558616638
+          },
+          {
+            "query": "Зачем помазывать больного маслом, это таинство?",
+            "expected": "AP28",
+            "top": [
+              "AP28",
+              "AP27",
+              "AP20",
+              "AP19",
+              "AP24"
+            ],
+            "score": 0.7056893110275269,
+            "margin": 0.11215329170227051
+          },
+          {
+            "query": "Как простить предателя?",
+            "expected": "P02",
+            "top": [
+              "P02",
+              "P01",
+              "AP24",
+              "P10",
+              "P04"
+            ],
+            "score": 0.8237193822860718,
+            "margin": 0.17185962200164795
+          },
+          {
+            "query": "Хочется отомстить предателю",
+            "expected": "P01",
+            "top": [
+              "P01",
+              "P02",
+              "P10",
+              "P04",
+              "P06"
+            ],
+            "score": 0.8213729858398438,
+            "margin": 0.1683136224746704
+          },
+          {
+            "query": "Как справляться со страхом будущего?",
+            "expected": "P03",
+            "top": [
+              "P03",
+              "P06",
+              "P01",
+              "P09",
+              "P08"
+            ],
+            "score": 0.9205924272537231,
+            "margin": 0.30815577507019043
+          },
+          {
+            "query": "Не могу перестать осуждать окружающих",
+            "expected": "P04",
+            "top": [
+              "P04",
+              "P01",
+              "P02",
+              "P08",
+              "P07"
+            ],
+            "score": 0.6752105951309204,
+            "margin": 0.09736877679824829
+          },
+          {
+            "query": "Зачем молиться Господу, когда Он всё знает?",
+            "expected": "P05",
+            "top": [
+              "P05",
+              "AP24",
+              "AP27",
+              "AP19",
+              "AP13"
+            ],
+            "score": 0.968709409236908,
+            "margin": 0.3396557569503784
+          },
+          {
+            "query": "Одолевают злые помыслы",
+            "expected": "P06",
+            "top": [
+              "P06",
+              "P01",
+              "P04",
+              "P09",
+              "P08"
+            ],
+            "score": 0.7388710975646973,
+            "margin": 0.12847483158111572
+          },
+          {
+            "query": "Как избавиться от зависимости от похвалы окружающих?",
+            "expected": "P07",
+            "top": [
+              "P07",
+              "P04",
+              "P06",
+              "P01",
+              "P03"
+            ],
+            "score": 0.8238058686256409,
+            "margin": 0.07381230592727661
+          },
+          {
+            "query": "Как сдержать раздражение в споре?",
+            "expected": "P08",
+            "top": [
+              "P08",
+              "P10",
+              "P01",
+              "P02",
+              "P04"
+            ],
+            "score": 0.9143984317779541,
+            "margin": 0.1694117784500122
+          },
+          {
+            "query": "Что делать с сомнениями в вере?",
+            "expected": "P09",
+            "top": [
+              "P09",
+              "P06",
+              "P03",
+              "AP14",
+              "AP26"
+            ],
+            "score": 0.9406183362007141,
+            "margin": 0.2624672055244446
+          },
+          {
+            "query": "Как помириться после конфликта?",
+            "expected": "P10",
+            "top": [
+              "P10",
+              "P08",
+              "P02",
+              "P01",
+              "P09"
+            ],
+            "score": 0.9652597308158875,
+            "margin": 0.23624390363693237
+          },
+          {
+            "query": "Почему Бог допустил землетрясение?",
+            "expected": null,
+            "top": [
+              "P05",
+              "AP27",
+              "AP24",
+              "AP01",
+              "AP02"
+            ],
+            "score": 0.5783030986785889,
+            "margin": 0.01541358232498169
+          },
+          {
+            "query": "Расскажи о Святом Духе",
+            "expected": null,
+            "top": [
+              "AP05",
+              "AP01",
+              "P06",
+              "P09",
+              "AP13"
+            ],
+            "score": 0.6110770106315613,
+            "margin": 0.07722806930541992
+          },
+          {
+            "query": "Мф. 1:25",
+            "expected": null,
+            "top": [
+              "AP21",
+              "AP01",
+              "AP04",
+              "AP10",
+              "P09"
+            ],
+            "score": 0.667106032371521,
+            "margin": 0.20058080554008484
+          },
+          {
+            "query": "Коран 4:171",
+            "expected": null,
+            "top": [
+              "AP08",
+              "P04",
+              "P05",
+              "AP15",
+              "AP26"
+            ],
+            "score": 0.41269341111183167,
+            "margin": 0.015726864337921143
+          },
+          {
+            "query": "Как простить обидчика? И зачем почитают мощи?",
+            "expected": null,
+            "top": [
+              "P02",
+              "AP20",
+              "AP24",
+              "P01",
+              "AP27"
+            ],
+            "score": 0.812771201133728,
+            "margin": 0.09569883346557617
+          },
+          {
+            "query": "Почему Бог знает будущее?",
+            "expected": null,
+            "top": [
+              "P05",
+              "AP02",
+              "AP01",
+              "P03",
+              "AP25"
+            ],
+            "score": 0.7105762958526611,
+            "margin": 0.1668373942375183
+          },
+          {
+            "query": "Как выучить Python?",
+            "expected": null,
+            "top": [
+              "P02",
+              "P08",
+              "P06",
+              "P04",
+              "P07"
+            ],
+            "score": 0.5533433556556702,
+            "margin": 0.041401684284210205
+          },
+          {
+            "query": "Что такое священство?",
+            "expected": null,
+            "top": [
+              "AP24",
+              "AP25",
+              "AP23",
+              "AP16",
+              "AP12"
+            ],
+            "score": 0.5605794191360474,
+            "margin": 0.0018507838249206543
+          },
+          {
+            "query": "Стоит ли верить прогнозу погоды?",
+            "expected": null,
+            "top": [
+              "P09",
+              "P07",
+              "AP13",
+              "AP26",
+              "P03"
+            ],
+            "score": 0.5422465801239014,
+            "margin": 0.005808770656585693
+          },
+          {
+            "query": "Если Сын меньше Отца, как они могут быть равны по природе?",
+            "expected": "AP02",
+            "top": [
+              "AP02",
+              "AP23",
+              "AP01",
+              "AP09",
+              "AP13"
+            ],
+            "score": 0.773520290851593,
+            "margin": 0.19645828008651733
+          },
+          {
+            "query": "Разве первенец среди всего созданного сам не относится к созданному?",
+            "expected": "AP03",
+            "top": [
+              "AP03",
+              "AP02",
+              "AP01",
+              "AP09",
+              "P10"
+            ],
+            "score": 0.6529300212860107,
+            "margin": 0.14813882112503052
+          },
+          {
+            "query": "Неужели Спаситель до рождения был Михаилом?",
+            "expected": "AP04",
+            "top": [
+              "AP04",
+              "AP21",
+              "AP23",
+              "AP11",
+              "AP03"
+            ],
+            "score": 0.7106550931930542,
+            "margin": 0.16946113109588623
+          },
+          {
+            "query": "У Духа Божия есть собственная воля или это просто энергия?",
+            "expected": "AP05",
+            "top": [
+              "AP05",
+              "AP01",
+              "P05",
+              "AP16",
+              "AP02"
+            ],
+            "score": 0.7307887673377991,
+            "margin": 0.1298079490661621
+          },
+          {
+            "query": "Наказание за грех означает небытие или вечное страдание?",
+            "expected": "AP07",
+            "top": [
+              "AP07",
+              "AP18",
+              "AP06",
+              "AP26",
+              "AP17"
+            ],
+            "score": 0.7485758066177368,
+            "margin": 0.20176011323928833
+          },
+          {
+            "query": "Разве запрет делать изображения не относится и к церковным образам?",
+            "expected": "AP09",
+            "top": [
+              "AP09",
+              "AP16",
+              "AP20",
+              "AP13",
+              "AP17"
+            ],
+            "score": 0.7015073299407959,
+            "margin": 0.12609511613845825
+          },
+          {
+            "query": "Была ли у орудия казни Спасителя перекладина?",
+            "expected": "AP10",
+            "top": [
+              "AP10",
+              "AP14",
+              "AP26",
+              "AP07",
+              "AP24"
+            ],
+            "score": 0.5966362953186035,
+            "margin": 0.11819630861282349
+          },
+          {
+            "query": "Обязан ли верующий отдыхать именно в седьмой день недели?",
+            "expected": "AP12",
+            "top": [
+              "AP12",
+              "AP26",
+              "P09",
+              "AP16",
+              "AP13"
+            ],
+            "score": 0.7154310941696167,
+            "margin": 0.1657346487045288
+          },
+          {
+            "query": "Если апостолы оставили книги, зачем ещё устная передача учения?",
+            "expected": "AP13",
+            "top": [
+              "AP25",
+              "AP13",
+              "AP19",
+              "AP24",
+              "AP01"
+            ],
+            "score": 0.6284834146499634,
+            "margin": 0.01973569393157959
+          },
+          {
+            "query": "Можно ли обрести спасение, ничего доброго не совершая, но веруя?",
+            "expected": "AP14",
+            "top": [
+              "AP14",
+              "AP26",
+              "AP24",
+              "AP16",
+              "P09"
+            ],
+            "score": 0.7461509704589844,
+            "margin": 0.05070042610168457
+          },
+          {
+            "query": "Хлеб и вино на литургии остаются просто памятными знаками?",
+            "expected": "AP15",
+            "top": [
+              "AP15",
+              "AP16",
+              "AP20",
+              "AP13",
+              "AP18"
+            ],
+            "score": 0.684264063835144,
+            "margin": 0.0972222089767456
+          },
+          {
+            "query": "Меняет ли омовение в купели человека или лишь показывает уже принятую веру?",
+            "expected": "AP16",
+            "top": [
+              "AP16",
+              "AP15",
+              "AP13",
+              "AP26",
+              "AP28"
+            ],
+            "score": 0.6635090112686157,
+            "margin": 0.07949596643447876
+          },
+          {
+            "query": "Можно ли принять крещение за того, кто уже скончался?",
+            "expected": "AP17",
+            "top": [
+              "AP17",
+              "AP16",
+              "AP27",
+              "AP18",
+              "AP26"
+            ],
+            "score": 0.8645510077476501,
+            "margin": 0.2111000418663025
+          },
+          {
+            "query": "До всеобщего воскресения покойные пребывают без сознания?",
+            "expected": "AP18",
+            "top": [
+              "AP18",
+              "AP06",
+              "AP27",
+              "AP17",
+              "AP07"
+            ],
+            "score": 0.8318554162979126,
+            "margin": 0.15540099143981934
+          },
+          {
+            "query": "Не отнимает ли просьба к угодникам Божиим о молитве роль Христа?",
+            "expected": "AP19",
+            "top": [
+              "AP19",
+              "AP26",
+              "AP27",
+              "P05",
+              "AP16"
+            ],
+            "score": 0.6501217484474182,
+            "margin": 0.03936129808425903
+          },
+          {
+            "query": "Почему христиане прикладываются к останкам праведников?",
+            "expected": "AP20",
+            "top": [
+              "AP27",
+              "AP20",
+              "AP17",
+              "AP25",
+              "AP14"
+            ],
+            "score": 0.7203924655914307,
+            "margin": 0.010508298873901367
+          },
+          {
+            "query": "Сохранила ли Матерь Господа девство и после родов?",
+            "expected": "AP21",
+            "top": [
+              "AP21",
+              "AP22",
+              "AP26",
+              "AP02",
+              "AP06"
+            ],
+            "score": 0.6109415888786316,
+            "margin": 0.02295982837677002
+          },
+          {
+            "query": "Имел ли Спаситель родных братьев от той же матери?",
+            "expected": "AP22",
+            "top": [
+              "AP22",
+              "AP23",
+              "AP02",
+              "AP14",
+              "AP04"
+            ],
+            "score": 0.570682942867279,
+            "margin": 0.041393399238586426
+          },
+          {
+            "query": "Зачем прослеживать цепь рукоположений до учеников Христа?",
+            "expected": "AP25",
+            "top": [
+              "AP25",
+              "AP20",
+              "AP24",
+              "AP13",
+              "AP23"
+            ],
+            "score": 0.6728368997573853,
+            "margin": 0.11374032497406006
+          },
+          {
+            "query": "Есть ли смысл просить Господа о тех, кого уже нет среди живых?",
+            "expected": "AP27",
+            "top": [
+              "AP27",
+              "P05",
+              "AP19",
+              "AP14",
+              "AP17"
+            ],
+            "score": 0.7804141640663147,
+            "margin": 0.13026118278503418
+          },
+          {
+            "query": "Как удержаться от желания отплатить злом за зло?",
+            "expected": "P01",
+            "top": [
+              "P01",
+              "P06",
+              "P08",
+              "P04",
+              "P02"
+            ],
+            "score": 0.8017048239707947,
+            "margin": 0.11430418491363525
+          },
+          {
+            "query": "Как отпустить обиду на того, кто предал моё доверие?",
+            "expected": "P02",
+            "top": [
+              "P02",
+              "P01",
+              "P10",
+              "P04",
+              "P08"
+            ],
+            "score": 0.8229870200157166,
+            "margin": 0.13779079914093018
+          },
+          {
+            "query": "Не нахожу покоя из-за того, что может случиться завтра.",
+            "expected": "P03",
+            "top": [
+              "P03",
+              "P09",
+              "P06",
+              "P10",
+              "P08"
+            ],
+            "score": 0.6699711084365845,
+            "margin": 0.11526185274124146
+          },
+          {
+            "query": "Постоянно замечаю чужие недостатки и выношу людям приговор.",
+            "expected": "P04",
+            "top": [
+              "P04",
+              "AP07",
+              "P02",
+              "P06",
+              "P07"
+            ],
+            "score": 0.6145433187484741,
+            "margin": 0.09203588962554932
+          },
+          {
+            "query": "Какой смысл говорить Господу о своих нуждах, если Ему они известны?",
+            "expected": "P05",
+            "top": [
+              "P05",
+              "AP24",
+              "AP13",
+              "AP14",
+              "AP19"
+            ],
+            "score": 0.8282533884048462,
+            "margin": 0.18040597438812256
+          },
+          {
+            "query": "В голове возникают мысли, которых я не хочу.",
+            "expected": "P06",
+            "top": [
+              "P06",
+              "P01",
+              "P07",
+              "P09",
+              "P03"
+            ],
+            "score": 0.6752168536186218,
+            "margin": 0.09269767999649048
+          },
+          {
+            "query": "Всё время хочется заслужить уважение окружающих.",
+            "expected": "P07",
+            "top": [
+              "P07",
+              "P01",
+              "P04",
+              "P05",
+              "AP20"
+            ],
+            "score": 0.581604540348053,
+            "margin": 0.04066258668899536
+          },
+          {
+            "query": "В разгар конфликта не могу остановить вспышку раздражения.",
+            "expected": "P08",
+            "top": [
+              "P08",
+              "P10",
+              "P01",
+              "P02",
+              "P04"
+            ],
+            "score": 0.6745631694793701,
+            "margin": 0.11653310060501099
+          },
+          {
+            "query": "У меня появилась неуверенность в истинности христианства.",
+            "expected": "P09",
+            "top": [
+              "P09",
+              "AP26",
+              "AP14",
+              "AP02",
+              "AP13"
+            ],
+            "score": 0.7320289611816406,
+            "margin": 0.16146999597549438
+          },
+          {
+            "query": "После размолвки хочу восстановить мир, но не знаю с чего начать.",
+            "expected": "P10",
+            "top": [
+              "P10",
+              "P01",
+              "P09",
+              "P02",
+              "P08"
+            ],
+            "score": 0.7339756488800049,
+            "margin": 0.14182108640670776
+          },
+          {
+            "query": "Когда установлен праздник Троицы?",
+            "expected": null,
+            "top": [
+              "AP12",
+              "AP20",
+              "AP10",
+              "AP23",
+              "AP15"
+            ],
+            "score": 0.574074923992157,
+            "margin": 0.14043724536895752
+          },
+          {
+            "query": "Почему Бог допустил гибель ребёнка?",
+            "expected": null,
+            "top": [
+              "AP26",
+              "AP02",
+              "AP27",
+              "AP18",
+              "AP01"
+            ],
+            "score": 0.5735619068145752,
+            "margin": 0.006030261516571045
+          },
+          {
+            "query": "Можно ли крестить младенца?",
+            "expected": null,
+            "top": [
+              "AP17",
+              "AP16",
+              "AP26",
+              "P09",
+              "AP12"
+            ],
+            "score": 0.7031831741333008,
+            "margin": 0.07226616144180298
+          },
+          {
+            "query": "Как подготовиться к причащению?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "P02",
+              "AP24",
+              "AP15",
+              "P06"
+            ],
+            "score": 0.5684349536895752,
+            "margin": 0.009900689125061035
+          },
+          {
+            "query": "Какие иконы изображают воскресение Христа?",
+            "expected": null,
+            "top": [
+              "AP09",
+              "AP10",
+              "AP04",
+              "AP16",
+              "AP20"
+            ],
+            "score": 0.5826279520988464,
+            "margin": 0.006982862949371338
+          },
+          {
+            "query": "Как отличить покаяние от чувства вины?",
+            "expected": null,
+            "top": [
+              "P02",
+              "P01",
+              "P04",
+              "AP24",
+              "P09"
+            ],
+            "score": 0.6382877230644226,
+            "margin": 0.03199505805969238
+          },
+          {
+            "query": "Надо ли прощать и одновременно восстанавливать доверие после насилия?",
+            "expected": null,
+            "top": [
+              "P10",
+              "P02",
+              "AP24",
+              "P01",
+              "AP26"
+            ],
+            "score": 0.6918042898178101,
+            "margin": 0.0016916990280151367
+          },
+          {
+            "query": "Чем молитва за умершего отличается от крещения за умершего?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "AP17",
+              "AP18",
+              "AP16",
+              "AP19"
+            ],
+            "score": 0.7808105945587158,
+            "margin": 0.008339643478393555
+          },
+          {
+            "query": "Как выбрать священника для исповеди?",
+            "expected": null,
+            "top": [
+              "AP24",
+              "AP19",
+              "P09",
+              "AP25",
+              "AP23"
+            ],
+            "score": 0.801513671875,
+            "margin": 0.19326627254486084
+          },
+          {
+            "query": "Сколько книг в Ветхом Завете?",
+            "expected": null,
+            "top": [
+              "AP13",
+              "AP08",
+              "AP01",
+              "AP05",
+              "AP12"
+            ],
+            "score": 0.5648958086967468,
+            "margin": 0.05549496412277222
+          },
+          {
+            "query": "Как молиться за живого больного?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "AP17",
+              "AP19",
+              "AP18",
+              "AP14"
+            ],
+            "score": 0.7666819095611572,
+            "margin": 0.12334275245666504
+          },
+          {
+            "query": "Почему человек боится смерти?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "P03",
+              "AP06",
+              "AP18",
+              "AP20"
+            ],
+            "score": 0.6296793222427368,
+            "margin": 0.029133081436157227
+          },
+          {
+            "query": "Расскажи о воскресении Лазаря.",
+            "expected": null,
+            "top": [
+              "AP10",
+              "AP04",
+              "AP18",
+              "AP26",
+              "AP17"
+            ],
+            "score": 0.4937136769294739,
+            "margin": 0.014075100421905518
+          },
+          {
+            "query": "Что такое Священное Предание в католицизме?",
+            "expected": null,
+            "top": [
+              "AP13",
+              "AP25",
+              "AP12",
+              "AP05",
+              "AP24"
+            ],
+            "score": 0.6772287487983704,
+            "margin": 0.11793208122253418
+          },
+          {
+            "query": "Как объяснить ребенку смерть близкого?",
+            "expected": null,
+            "top": [
+              "AP27",
+              "P02",
+              "AP17",
+              "P10",
+              "AP06"
+            ],
+            "score": 0.5870600342750549,
+            "margin": 0.03503650426864624
+          },
+          {
+            "query": "Мф. 1:25",
+            "expected": null,
+            "top": [
+              "AP21",
+              "AP01",
+              "AP04",
+              "AP10",
+              "P09"
+            ],
+            "score": 0.6671059131622314,
+            "margin": 0.20058071613311768
+          },
+          {
+            "query": "Коран 4:171",
+            "expected": null,
+            "top": [
+              "AP08",
+              "P04",
+              "P05",
+              "AP15",
+              "AP26"
+            ],
+            "score": 0.41269341111183167,
+            "margin": 0.015726864337921143
+          },
+          {
+            "query": "Как приготовить хлеб?",
+            "expected": null,
+            "top": [
+              "P08",
+              "P10",
+              "P03",
+              "P06",
+              "P02"
+            ],
+            "score": 0.5489218235015869,
+            "margin": 0.04277902841567993
+          },
+          {
+            "query": "Как вернуть деньги после мошенничества?",
+            "expected": null,
+            "top": [
+              "P01",
+              "P09",
+              "P02",
+              "AP26",
+              "P10"
+            ],
+            "score": 0.5869648456573486,
+            "margin": 0.005311369895935059
+          },
+          {
+            "query": "Что означает слово благодать?",
+            "expected": null,
+            "top": [
+              "AP26",
+              "AP20",
+              "AP01",
+              "AP14",
+              "P05"
+            ],
+            "score": 0.7045315504074097,
+            "margin": 0.1922014355659485
+          }
+        ]
+      }
+    },
+    "failures": {},
+    "status": "COMPLETE"
+  },
+  "status": "COMPLETE"
+}
