@@ -175,3 +175,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Consolidated patristic index export
 [ADR-0014](docs/ADR-0014-DAILY-READINGS-AND-INDEX-EXPORT.md). 385 Feofan sections, 881 paragraphs. Run [Colab](https://colab.research.google.com/github/Peerivo/symphony/blob/main/experiments/symphony-patristic-e5-export.ipynb), return symphony-patristic-e5-bundle.zip. Validate: python3 scripts/validate_patristic_bundle.py FILE [--out NEW_DIR]. No existing Bible or base question vectors recomputed.
+
+### Direct Feofan daily readings
+[ADR-0015](docs/ADR-0015-DIRECT-FEOFAN-READINGS.md): full 1881 reflection by canonical verse address first, thematic fragments second. 5895 distinct linked verse addresses. No vector or external model needed for direct lookup.
