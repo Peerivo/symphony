@@ -1,8 +1,9 @@
+import {synthesize,type AnswerModel} from "./answer";
 import {verseLabel} from "./scripture-labels";
 import {safeKnownAnswer} from "./known-question-verifier";
 import {retrieveScripture} from "./concept-retrieval";
 import {indexedEvidence,indexedVerse} from "./scripture-index";
-import {patristicResearch} from "./patristic-texts";
+import {patristicResearch,directFeofanEvidence,patristicDraftEvidence} from "./patristic-texts";
 import {patristicCatalogueLinks} from "./patristic-catalogue";
 import {parseReference,prepareSearchQuery} from "./search-query";
 import {parseComparativeReference} from "./interreligious";
@@ -19,4 +20,19 @@ export function publicSearch(query:string){
  const direct=patristic.directFeofan;
  const catalogue=patristicCatalogueLinks(refs,18).map(c=>({...c,label:verseLabel(c.reference)}));
  return {query:q,mode:exact?"REFERENCE" as const:"TOPIC" as const,scripture,directFeofan:direct.sections,moreDirect:Math.max(0,direct.totalSections-direct.sections.length),patristicTexts:patristic.patristicTexts,catalogue,answer:known?.status==="KNOWN_EDITORIAL_DRAFT"?{question:known.question,text:known.response,status:"EDITORIAL_DRAFT" as const}:null,choices:known?.status==="AMBIGUOUS"?known.choices:[],status:scripture.length||direct.sections.length||patristic.patristicTexts.length||catalogue.length?"FOUND" as const:"NO_MATCH" as const};
+}
+
+export type PublicResult=NonNullable<ReturnType<typeof publicSearch>>;
+export async function compactPublicAnswer(result:PublicResult,model:AnswerModel){
+ if(result.status!=="FOUND"||!result.scripture.length||result.answer)return null;
+ const fathers=directFeofanEvidence(result.directFeofan).slice(0,2);
+ const supplemental=fathers.length?[]:patristicDraftEvidence(result.patristicTexts.filter(t=>t.relation==="CITES")).slice(0,1);
+ const sources=[...result.scripture.slice(0,4),...fathers,...supplemental];
+ const answer=await synthesize(result.query,sources,model,[],18000,result.mode==="REFERENCE"?"exegesis":"practical");
+ if(answer.status!=="DRAFT_AI")return {status:answer.status,statements:[]};
+ if(answer.statements.length>3||answer.statements.reduce((n,s)=>n+s.text.length,0)>1000)return {status:"CITATION_VALIDATION_FAILED" as const,statements:[]};
+ return {status:answer.status,statements:answer.statements.map(s=>({text:s.text,sources:[...new Set(s.citations.map(c=>c.evidenceId))].map(id=>{
+  const e=sources.find(e=>e.id===id)!;
+  return {id,label:e.osis?verseLabel(e.osis):e.attribution+" · "+e.locator,url:e.url};
+ })}))};
 }
