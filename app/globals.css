@@ -133,3 +133,13 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .ps-link-row{padding:8px 0;font-size:13px}
 .ps-subhead{font-size:17px;margin:16px 0 8px}
 @media(max-width:650px){.public-symphony{padding:12px 14px 20px}.ps-hero{padding:28px 0 12px}.ps-panel{padding:12px}.public-symphony .ps-panel.ps-answer p{font-size:16px}.ps-verse-tools{align-items:flex-start}.ps-verse-tools>span{width:100%}.public-symphony .ps-hero h1{font-size:36px}.ps-has-results .ps-hero h1{font-size:23px}.ps-header nav{gap:9px}.ps-brand span{font-size:21px!important}}
+
+/* Read the beginning first; expand the original in place. */
+.ps-reading h4{font-size:18px;margin:0 0 4px;font-weight:600}
+.public-symphony .ps-reading .ps-context{font-size:12px!important;margin:3px 0}
+.ps-reading-body{margin:9px 0 5px}
+.public-symphony .ps-reading-body p{font-size:15px;line-height:1.55;margin:5px 0;white-space:pre-line}
+.ps-reading-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+.public-symphony .ps-read-more{padding:5px 0;border:0;background:transparent;color:#365542;font:600 13px/1.5 system-ui;min-height:32px;text-align:left}
+.ps-read-more:hover{text-decoration:underline}
+.ps-reading .ps-source{font-size:12px!important}
