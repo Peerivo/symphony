@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {publicSearch} from "../lib/public-search";
+import {publicSearch,compactPublicAnswer} from "../lib/public-search";
 import {patristicSection} from "../lib/patristic-texts";
 test("public search returns exact verse and whole direct reflection",()=>{
  const r=publicSearch("Притч. 3:7")!;
@@ -16,4 +16,20 @@ test("known questions marked editorial draft and unrelated questions abstain",()
  assert.equal(publicSearch("Как простить обидчика")?.answer?.status,"EDITORIAL_DRAFT");
  assert.equal(publicSearch("Как приготовить пиццу?")?.status,"NO_MATCH");
  assert.equal(publicSearch(" "),null);assert.equal(publicSearch("x".repeat(301)),null);
+});
+
+test("compact synthesis uses only eligible real sources and rejects invented citations",async()=>{
+ const r=publicSearch("Притч. 3:7")!;
+ const a=await compactPublicAnswer(r,async input=>{
+  assert.ok(input.evidence.some(e=>e.id.startsWith("patristic:")&&e.text.replace(/\s+/gu," ").includes("Положи в этом предел")));
+  const e=input.evidence[0];
+  return {statements:[{text:"Краткое объяснение для теста.",citations:[{evidenceId:e.id,quote:e.text.slice(0,20)}]}]};
+ });
+ assert.equal(a?.status,"DRAFT_AI");
+ assert.equal(a?.statements[0].sources[0].label,"Притч. 3:7");
+ const b=await compactPublicAnswer(r,async()=>({statements:[{text:"Выдумка",citations:[{evidenceId:"fake",quote:"нет такого текста"}]}]}));
+ assert.equal(b?.status,"CITATION_VALIDATION_FAILED");
+ let called=false;
+ assert.equal(await compactPublicAnswer(publicSearch("Как приготовить пиццу?")!,async()=>{called=true;return {}}),null);
+ assert.equal(called,false);
 });

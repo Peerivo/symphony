@@ -34,3 +34,9 @@ export function configuredQuestionVerifier(env:Record<string,string|undefined>=p
  if(env.SYMPHONY_QUESTION_VERIFIER_ENABLED!=="true")return null;
  return configuredJsonModel(env,fetcher,verifierInstructions,120,8000);
 }
+
+/** Public compact answers use the same operator-owned provider, but never by default. */
+export function configuredCompactModel(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):AnswerModel|null{
+ if(env.SYMPHONY_PUBLIC_AI_ENABLED!=="true")return null;
+ return configuredJsonModel(env,fetcher,instructions+"\nAnswer the actual question directly in at most three short statements (total at most 900 Russian characters). Explain how the sources support the conclusion rather than listing quotes. Prefer 2-3 relevant scripture passages and one direct patristic interpretation. Distinguish reading context from direct interpretation; do not treat a thematic search candidate as proof. If relevance is insufficient, say so. No repeated citations or lengthy quotations in statement text.",650,15000);
+}

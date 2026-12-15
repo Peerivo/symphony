@@ -93,3 +93,43 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .ps-link-row div{min-width:0}.ps-link-row div a{display:block;color:#736142;text-decoration:none}.ps-link-row>a{white-space:nowrap;font-size:12px}
 .ps-subhead{font-size:20px;font-weight:400;margin:24px 0 10px}
 @media(max-width:650px){.public-symphony{padding:18px 18px 24px}.ps-brand svg{width:34px;height:34px}.ps-brand span{font-size:22px!important}.ps-brand small{font-size:8px}.ps-header nav{gap:12px;font-size:12px}.ps-hero{padding:48px 0 22px}.ps-ornament{font-size:25px}.ps-desktop{display:none}.ps-search input{font-size:16px;padding:10px 8px;min-height:48px}.public-symphony .ps-search button{min-height:48px;padding:0 12px;gap:5px;font-size:14px}.ps-intro{grid-template-columns:1fr;gap:0;padding:16px 0}.ps-intro>div{padding:12px 0;border-bottom:1px solid var(--line)}.ps-intro>div:last-child{border:0}.ps-panel{padding:19px 16px}.public-symphony .ps-panel p{font-size:17px}.public-symphony .ps-verse blockquote{font-size:19px}.ps-tabs{gap:4px}.public-symphony .ps-tabs button{padding:8px 10px;font-size:12px}.ps-link-row{gap:10px}}
+
+/* Compact answer-first presentation. */
+.public-symphony{max-width:980px;padding:18px 30px 24px}
+.ps-brand img{object-fit:contain;flex:none}
+.ps-brand span{font-size:23px!important}
+.ps-hero{padding:42px 0 16px}
+.public-symphony .ps-hero h1{font-size:clamp(34px,5vw,52px);margin:8px 0 12px}
+.public-symphony .ps-lead{font-size:17px;line-height:1.55;margin-bottom:20px}
+.public-symphony .ps-search{max-width:700px;padding:5px;border-radius:10px;box-shadow:0 4px 16px #393b2510}
+.ps-search input{font-size:16px;min-height:44px;padding:10px 12px}
+.public-symphony .ps-search button{min-height:44px;padding:0 16px;font-size:14px}
+.public-symphony .ps-hint{margin-bottom:13px;font-size:12px}
+.public-symphony .ps-examples button{font-size:12px;min-height:34px;padding:7px 11px}
+.ps-has-results .ps-hero{padding:16px 0 8px}
+.ps-has-results .ps-hero .ps-kicker,.ps-has-results .ps-lead,.ps-has-results .ps-hint{display:none}
+.ps-has-results .ps-hero h1{font-size:25px;margin:6px 0 12px}
+.ps-message{min-height:14px;margin-top:8px;font-size:12px}
+.ps-intro{padding:18px 0;margin-bottom:15px;gap:12px}
+.public-symphony .ps-intro h2{font-size:20px}
+.public-symphony .ps-intro p{font-size:13px}
+.ps-results{max-width:820px;scroll-margin-top:12px}
+.ps-result-head h2{font-size:clamp(22px,3vw,30px);margin:5px 0 12px}
+.ps-panel{padding:14px 18px;margin:8px 0;border-radius:9px}
+.ps-panel h3,.ps-panel h4{font-size:19px;margin:5px 0 8px}
+.public-symphony .ps-panel p{font-size:16px;line-height:1.55;margin:6px 0}
+.public-symphony .ps-panel.ps-answer p{font-size:17px;line-height:1.6}
+.ps-panel small{font-size:11px}
+.ps-answer-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font:12px/1.5 system-ui}
+.ps-tabs{margin:14px 0 8px;padding-bottom:7px;gap:5px}
+.public-symphony .ps-tabs button{font-size:12px;min-height:36px;padding:7px 11px}
+.ps-result-section>h3{font-size:20px;margin:14px 0 8px}
+.public-symphony .ps-verse blockquote{font-size:16px;line-height:1.6;margin:7px 0 9px;padding-left:12px}
+.ps-ref{font-size:13px}
+.ps-verse-tools{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font:12px/1.5 system-ui;color:var(--muted)}
+.public-symphony .ps-inline{margin:0;padding:5px 8px;min-height:30px;font-size:12px}
+.ps-more{margin:8px 0;font:13px/1.6 system-ui;color:var(--ink)}
+.ps-more summary{cursor:pointer;color:#66512e;padding:4px 0}
+.ps-link-row{padding:8px 0;font-size:13px}
+.ps-subhead{font-size:17px;margin:16px 0 8px}
+@media(max-width:650px){.public-symphony{padding:12px 14px 20px}.ps-hero{padding:28px 0 12px}.ps-panel{padding:12px}.public-symphony .ps-panel.ps-answer p{font-size:16px}.ps-verse-tools{align-items:flex-start}.ps-verse-tools>span{width:100%}.public-symphony .ps-hero h1{font-size:36px}.ps-has-results .ps-hero h1{font-size:23px}.ps-header nav{gap:9px}.ps-brand span{font-size:21px!important}}
