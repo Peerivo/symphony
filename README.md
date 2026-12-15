@@ -184,3 +184,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Verified patristic E5 replay
 [ADR-0017](docs/ADR-0017-PATRISTIC-DENSE-REPLAY.md). Actual 750 fragment vectors and 60 delta question vectors validated locally; optional CLI patristicEmbedding and SYMPHONY_PATRISTIC_VECTOR_DIR after approved bundle import. Direct verse lookup is primary. Server artifact installation pending.
+
+### Expanded core author direct catalogue
+[ADR-0018](docs/ADR-0018-CORE-DIRECT-CATALOGUE.md): first 500 records each for Chrysostom, Theophylact, Theodoret; 1500 metadata records, 2398 links, 2387 distinct local canonical addresses. Feofan and original full texts preserved.
