@@ -178,3 +178,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Direct Feofan daily readings
 [ADR-0015](docs/ADR-0015-DIRECT-FEOFAN-READINGS.md): full 1881 reflection by canonical verse address first, thematic fragments second. 5895 distinct linked verse addresses. No vector or external model needed for direct lookup.
+
+### Feofan direct commentary catalogue
+[ADR-0016](docs/ADR-0016-FEOFAN-CATALOGUE.md): 2155 Russian commentary metadata records, 2387 direct links, 2368 canonical verse addresses. Link-only sources remain separate from local historical full texts.
