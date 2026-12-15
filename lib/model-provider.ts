@@ -10,13 +10,17 @@ function configuredJsonModel(env:Record<string,string|undefined>,fetcher:typeof 
  if(!key||!model||model.length>120||!raw)return null;
  let url:URL;try{url=new URL(raw)}catch{return null}
  if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash||!url.pathname.endsWith("/chat/completions")||url.origin!==env.SYMPHONY_AI_ALLOWED_ORIGIN)return null;
+ const cloudGiga=url.origin==="https://foundation-models.api.cloud.ru"&&model.startsWith("GigaChat/");
  return async (input:unknown)=>{
-  const response=await fetcher(url.href,{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},redirect:"error",cache:"no-store",signal:AbortSignal.timeout(timeout),body:JSON.stringify({model,messages:[{role:"system",content:system},{role:"user",content:JSON.stringify(input)}],response_format:{type:"json_object"},max_completion_tokens:tokens})});
+  const body={model,messages:[{role:"system",content:system},{role:"user",content:JSON.stringify(input)}],...(cloudGiga?{max_tokens:tokens,temperature:0.1,stream:false}:{response_format:{type:"json_object"},max_completion_tokens:tokens})};
+  const response=await fetcher(url.href,{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},redirect:"error",cache:"no-store",signal:AbortSignal.timeout(timeout),body:JSON.stringify(body)});
   if(!response.ok||!response.body)throw Error("model_unavailable");
   const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
   try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>65536){await reader.cancel();throw Error("model_output_too_large")}chunks.push(value)}}finally{reader.releaseLock()}
   const data=JSON.parse(Buffer.concat(chunks).toString("utf8"));
-  const text=data?.choices?.[0]?.message?.content;
+  const choice=data?.choices?.[0];
+  if(cloudGiga&&(choice?.finish_reason!=="stop"||choice?.message?.role!=="assistant"||choice.message.refusal||choice.message.tool_calls?.length||choice.message.function_call))throw Error("model_incomplete_output");
+  const text=choice?.message?.content;
   if(typeof text!=="string"||text.length>20000)throw Error("model_invalid_output");
   return JSON.parse(text);
  };

@@ -57,11 +57,17 @@ test("Cloud.ru provider contract and separate public flag",async()=>{
  const fetcher:typeof fetch=async(url,init)=>{
   assert.equal(String(url),env.SYMPHONY_AI_ENDPOINT);
   bodies.push(JSON.parse(String(init?.body)));
-  return Response.json({choices:[{message:{content:JSON.stringify({queries:[],references:["Luke.10.16","2Tim.2.24"],themes:[]})}}]});
+  return Response.json({choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify({queries:[],references:["Luke.10.16","2Tim.2.24"],themes:[]})}}]});
  };
  assert.equal(configuredPublicPlanner({...env,SYMPHONY_PUBLIC_AI_ENABLED:"false"},fetcher),null);
  assert.equal(configuredCompactModel({...env,SYMPHONY_AI_API_KEY:""},fetcher),null);
  await configuredPublicPlanner(env,fetcher)!({question:"Как вести себя в споре?",purpose:"practical",themes:[]});
  assert.equal(bodies[0].model,env.SYMPHONY_AI_MODEL);
- assert.equal(bodies[0].max_completion_tokens,1000);
+ assert.equal(bodies[0].max_tokens,1000);assert.equal(bodies[0].stream,false);assert.equal(bodies[0].response_format,undefined);
+});
+
+test("GigaChat incomplete output is rejected without using its reasoning",async()=>{
+ const env={SYMPHONY_AI_ENDPOINT:"https://foundation-models.api.cloud.ru/v1/chat/completions",SYMPHONY_AI_ALLOWED_ORIGIN:"https://foundation-models.api.cloud.ru",SYMPHONY_AI_MODEL:"GigaChat/GigaChat-4-708B-A41",SYMPHONY_AI_API_KEY:"mock-only",SYMPHONY_AI_ENABLED:"true",SYMPHONY_PUBLIC_AI_ENABLED:"true"};
+ const f:typeof fetch=async()=>Response.json({choices:[{finish_reason:"length",message:{role:"assistant",content:'{"queries":[],"references":[],"themes":[]}'}}]});
+ await assert.rejects(configuredPublicPlanner(env,f)!({question:"Тест",purpose:"auto",themes:[]}),/model_incomplete_output/);
 });
