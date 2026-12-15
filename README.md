@@ -169,3 +169,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Patristic catalogue and full-text pipeline
 [ADR-0012](docs/ADR-0012-PATRISTIC-CORPUS.md). Read-only MCP metadata pilot: 3 authors, 551 source records, 90 commentary records, 153 verse links. For independently authorized texts: python3 scripts/prepare_patristic_corpus.py --sections SECTIONS.json --grants GRANTS.json (plan only); add --out PREPARED to prepare, then python3 scripts/patristic_vector_index.py --prepared PREPARED --grants GRANTS.json --encode NEW_INDEX --device cuda on approved compute. No approved texts or actual patristic vectors yet.
+
+### First full historical patristic text
+[ADR-0013](docs/ADR-0013-FEOFAN-FULL-TEXT.md). Wikisource revision 5661984, Feofan 1863: 33 sermons / 398 paragraphs / 725 verse links. Offline: printf '{"query":"Как познавать христианство через жизнь?"}' | node --import tsx scripts/patristic-research.ts. Restore full text: node --import tsx scripts/patristic-research.ts --section feofan1863-19. Source excerpts are candidates; optional consent-gated AI drafting requires explicit operator configuration.
