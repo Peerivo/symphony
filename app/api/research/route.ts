@@ -1,3 +1,4 @@
+import {patristicCatalogueLinks} from "../../../lib/patristic-catalogue";
 import {safeKnownAnswer} from "../../../lib/known-question-verifier";
 import {readResearchOptions} from "../../../lib/research-options";
 import {configuredAzbyka} from "../../../lib/azbyka-provider";
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     if (typeof body.query !== "string" || body.query.length>300 || !body.query.trim() || (!parseComparativeReference(body.query) && !prepareSearchQuery(body.query)&&!compileResearchContext(body.query,context).usedHistory)) throw new IntakeError(400, "query_invalid");
     await takeBudget("research", 30);
     const known=body.searchExpansion===undefined&&body.consensusRounds===undefined?safeKnownAnswer(body.query,context):null;
-    if(known?.status==="KNOWN_EDITORIAL_DRAFT")return Response.json({knownAnswer:known,evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},{headers:{"cache-control":"no-store"}});
+    if(known?.status==="KNOWN_EDITORIAL_DRAFT")return Response.json({knownAnswer:known,patristicCatalogue:patristicCatalogueLinks(known.references),evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},{headers:{"cache-control":"no-store"}});
     const pack = await contextualResearch(body.query,context,depth,provider,undefined,undefined,options);
     return Response.json(known?{...pack,knownAnswer:known}:pack, { headers: { "cache-control": "no-store" } });
   } catch (error) { return intakeFailure(error); }

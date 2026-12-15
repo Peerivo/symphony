@@ -1,3 +1,4 @@
+import {patristicCatalogueLinks} from "../../../lib/patristic-catalogue";
 import {configuredQuestionShortlist} from "../../../lib/question-encoder-provider";
 import {safeKnownAnswer,verifyKnownQuestion} from "../../../lib/known-question-verifier";
 import {readResearchOptions} from "../../../lib/research-options";
@@ -27,7 +28,7 @@ export async function POST(request:Request){
    const known=safeKnownAnswer(body.query as string,context);
    if(known?.status==="KNOWN_EDITORIAL_DRAFT"){
     await takeBudget("answer",5);
-    return Response.json({pack:{knownAnswer:known,evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
+    return Response.json({pack:{knownAnswer:known,patristicCatalogue:patristicCatalogueLinks(known.references),evidence:known.evidence,evidenceStatus:"EVIDENCE_FOUND",indexStatus:"AVAILABLE"},semanticPlanning:{status:"KNOWN_ANSWER"},answer:{status:"KNOWN_EDITORIAL_DRAFT",statements:[]}},{headers:{"cache-control":"no-store"}});
    }
   }
   const model=configuredModel();

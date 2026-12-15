@@ -1,0 +1,32 @@
+{
+  "method": "Read-only MCP first 30 Russian records per author, HTML tags removed and whitespace collapsed approximately; not a random sample, no body stored. Characters are not model tokens.",
+  "rows": [
+    {
+      "author": 76,
+      "total": 7027,
+      "sample": 30,
+      "min": 732,
+      "max": 5261,
+      "mean": 2534,
+      "paragraphs": 77
+    },
+    {
+      "author": 307,
+      "total": 4169,
+      "sample": 30,
+      "min": 128,
+      "max": 2775,
+      "mean": 970,
+      "paragraphs": 88
+    },
+    {
+      "author": 133,
+      "total": 6433,
+      "sample": 30,
+      "min": 310,
+      "max": 3505,
+      "mean": 1241,
+      "paragraphs": 61
+    }
+  ]
+}

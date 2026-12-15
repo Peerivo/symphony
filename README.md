@@ -166,3 +166,6 @@ See [ADR-0005](docs/ADR-0005-SEMANTIC-PLANNER-AUTHORITY.md). Planner is opt-in v
 
 ### Real E5 question index and incremental expansion
 [ADR-0011](docs/ADR-0011-REAL-QUESTION-INDEX.md). Validated base bundle archived; import with scripts/import-known-question-bundle.ts, use SYMPHONY_QUESTION_VECTOR_DIR. Additional 60 formulations: python3 scripts/export_known_question_index.py --delta --out NEW_DIR; use SYMPHONY_QUESTION_DELTA_DIR. Optional HTTPS encoder adapter requires SYMPHONY_QUESTION_ENCODER_ENABLED=true, SYMPHONY_QUESTION_ENCODER_ENDPOINT, SYMPHONY_QUESTION_ENCODER_ALLOWED_ORIGIN, operator index dir, and consent-gated verifier. No live service enabled.
+
+### Patristic catalogue and full-text pipeline
+[ADR-0012](docs/ADR-0012-PATRISTIC-CORPUS.md). Read-only MCP metadata pilot: 3 authors, 551 source records, 90 commentary records, 153 verse links. For independently authorized texts: python3 scripts/prepare_patristic_corpus.py --sections SECTIONS.json --grants GRANTS.json (plan only); add --out PREPARED to prepare, then python3 scripts/patristic_vector_index.py --prepared PREPARED --grants GRANTS.json --encode NEW_INDEX --device cuda on approved compute. No approved texts or actual patristic vectors yet.

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "policy": "Historical translations preferred. A historical edition is a candidate, not an automatic grant for a modern transcription. Grants bind exact edition, source URL, text digest and permitted processing. No copied source bodies in this registry.",
+  "azbykaLibraryRules": "https://azbyka.ru/otechnik/rules",
+  "candidates": [
+    {
+      "authorId": 76,
+      "work": "Беседы на Евангелие от Матфея",
+      "historicalEdition": "СПбДА, том VII, 1901",
+      "bibliographicEvidence": "https://lifeforgod.church/ru/books/john-chrysostom-homilies-on-matthew.html",
+      "discoveryUrl": "https://azbyka.ru/otechnik/Ioann_Zlatoust/besedy-na-evangelie-ot-matfeja/",
+      "status": "EDITION_CANDIDATE",
+      "note": "Exact electronic transcription and permitted distribution not yet confirmed."
+    },
+    {
+      "authorId": 307,
+      "work": "Благовестник. Часть 2. Евангелие от Марка",
+      "historicalEdition": "Казань, 1857",
+      "bibliographicEvidence": "https://rusneb.ru/catalog/000199_000009_008059621/",
+      "discoveryUrl": "https://azbyka.ru/otechnik/Feofilakt_Bolgarskij/tolkovanie-na-evangelie-ot-marka/",
+      "status": "EDITION_CANDIDATE"
+    },
+    {
+      "authorId": 133,
+      "work": "Толкование на 150 псалмов",
+      "historicalEdition": "Русский перевод, издание творений 1855–1861; уточнить том",
+      "bibliographicEvidence": "https://azbyka.ru/otechnik/Patrologija/bibliograficheskij-ukazatel-k-tvorenijam-svjatyh-ottsov-v-russkom-perevode/",
+      "discoveryUrl": "https://azbyka.ru/otechnik/Feodorit_Kirskij/tolkovanie_na_sto_pjatdesat_psalmov/",
+      "status": "EDITION_CANDIDATE"
+    }
+  ],
+  "grants": []
+}
