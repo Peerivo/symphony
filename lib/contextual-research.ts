@@ -1,4 +1,4 @@
-import {searchPatristicTexts} from "./patristic-texts";
+import {patristicResearch} from "./patristic-texts";
 import {patristicCatalogueLinks} from "./patristic-catalogue";
 import {azbykaDiscoveryLinks,azbykaSiteSearch} from "./azbyka-discovery";
 import {consensusSearch} from "./consensus-search";
@@ -57,5 +57,5 @@ export async function contextualResearch(query:string,context:ResearchContext,de
  const bounded=selected.filter(e=>!e.supportingFragmentId||selected.some(x=>x.id===e.supportingFragmentId));
  const pack=await withAzbyka({...base,evidence:bounded,indexStatus},query,depth,provider,ranked,depth==="compact"?24:16);
  const expanded=await expandResearch(pack.evidence,ranked,depth,recursiveResolver(useIndex&&indexStatus==="AVAILABLE",local===searchCorpus));
- return {...pack,evidence:expanded.evidence,evidenceStatus:expanded.evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",recursive:expanded.trace,consensus,patristicTexts:searchPatristicTexts(query,ranked,depth==="compact"?2:4),patristicCatalogue:patristicCatalogueLinks([...ranked,...expanded.evidence.flatMap(e=>e.osis?[e.osis]:[])]),azbykaDiscovery:azbykaDiscoveryLinks([...ranked,...expanded.evidence.flatMap(e=>e.osis?[e.osis]:[])]),azbykaSiteSearch,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
+ return {...pack,evidence:expanded.evidence,evidenceStatus:expanded.evidence.length?"EVIDENCE_FOUND":"INSUFFICIENT_EVIDENCE",recursive:expanded.trace,consensus,...patristicResearch(query,ranked,depth==="compact"?2:4),patristicCatalogue:patristicCatalogueLinks([...ranked,...expanded.evidence.flatMap(e=>e.osis?[e.osis]:[])]),azbykaDiscovery:azbykaDiscoveryLinks([...ranked,...expanded.evidence.flatMap(e=>e.osis?[e.osis]:[])]),azbykaSiteSearch,context:{...plan,concepts:concepts.map(({id,label,phrase})=>({id,label,phrase})),references:ranked,needsClarification:!ranked.length&&!evidence.length}};
 }

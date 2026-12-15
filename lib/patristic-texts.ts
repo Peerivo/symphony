@@ -96,6 +96,46 @@ export function patristicSection(id:string){
  const s=sections.find(x=>x.id===id);
  return s&&allowed(s)?{...s,reviewStatus:"DRAFT" as const}:null;
 }
+type DailyLink={section:Section;citations:Map<string,number[]>;readings:Set<string>};
+let dailyByVerse:Map<string,DailyLink[]>|undefined;
+function dailyLookup(){
+ if(dailyByVerse)return dailyByVerse;
+ const bySection=new Map<string,DailyLink>();
+ for(const p of paragraphs()){
+  if(!p.section.id.startsWith("feofan1881-"))continue;
+  let link=bySection.get(p.section.id);
+  if(!link){link={section:p.section,citations:new Map(),readings:new Set(p.readingReferences)};bySection.set(p.section.id,link)}
+  for(const ref of p.references)link.citations.set(ref,[...link.citations.get(ref)??[],p.index+1]);
+ }
+ const index=new Map<string,DailyLink[]>();
+ for(const link of bySection.values())for(const ref of new Set([...link.citations.keys(),...link.readings]))index.set(ref,[...index.get(ref)??[],link]);
+ return dailyByVerse=index;
+}
+/** Direct address lookup: whole daily reflections, no lexical or embedding ranking. */
+export function directFeofanReadings(refs:readonly string[],limit=6){
+ const wanted=[...new Set(refs)].filter(r=>!!indexedVerse(r)).slice(0,50);
+ const index=dailyLookup(),found=new Map<string,DailyLink>();
+ for(const ref of wanted)for(const link of index.get(ref)??[])found.set(link.section.id,link);
+ const matches=[...found.values()].map(l=>{
+  const cited=wanted.filter(r=>l.citations.has(r)),reading=wanted.filter(r=>l.readings.has(r));
+  const s=l.section;
+  return {id:s.id,author:s.author,work:s.work,edition:s.edition,url:s.url,locator:s.locator,text:s.text,checksum:s.sha256,matchedReferences:cited,matchedReadings:reading,citationParagraphs:[...new Set(cited.flatMap(r=>l.citations.get(r)??[]))].sort((a,b)=>a-b),relation:cited.length?"CITES" as const:"READING_CONTEXT" as const,mode:"DIRECT_ADDRESS" as const,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const};
+ }).sort((a,b)=>Number(b.matchedReferences.length>0)-Number(a.matchedReferences.length>0)||wanted.findIndex(r=>a.matchedReferences.includes(r)||a.matchedReadings.includes(r))-wanted.findIndex(r=>b.matchedReferences.includes(r)||b.matchedReadings.includes(r))||a.id.localeCompare(b.id));
+ return {mode:"DIRECT_ADDRESS" as const,requested:wanted,covered:wanted.filter(r=>index.has(r)),uncovered:wanted.filter(r=>!index.has(r)),totalSections:matches.length,sections:matches.slice(0,Math.min(20,Math.max(1,limit)))};
+}
+export function lookupFeofanForQuery(query:string,refs:readonly string[],limit=6){
+ const r=parseReference(query);
+ const explicit=r?Array.from({length:r.endVerse-r.verse+1},(_,i)=>r.book+"."+r.chapter+"."+(r.verse+i)):null;
+ return directFeofanReadings(explicit??refs.slice(0,12),limit);
+}
+export type DirectFeofanReading=ReturnType<typeof directFeofanReadings>["sections"][number];
+export function directFeofanEvidence(rows:readonly DirectFeofanReading[]):Evidence[]{
+ return rows.flatMap(r=>{
+  const s=sections.find(s=>s.id===r.id&&s.id.startsWith("feofan1881-"));
+  if(!s||!allowed(s)||r.text!==s.text||r.checksum!==s.sha256)return [];
+  return [{id:"patristic:"+s.id+":full",kind:"SOURCE_FRAGMENT" as const,text:s.text,truncated:false,source:s.work,url:s.url,locator:s.locator,attribution:s.author,sourceAuthority:"PATRISTIC" as const,edition:s.edition,language:"ru",checksum:s.sha256,licenseUrl:"https://creativecommons.org/publicdomain/mark/1.0/",rightsEvidence:grantById.get(s.id)!.evidenceUrl,modelEligible:true}];
+ });
+}
 /** Historical source candidates, not an assertion that a citation is an interpretation. */
 export function searchPatristicTexts(query:string,refs:readonly string[]=[],limit=4){
  const q=prepareSearchQuery(query);if(!q)return [];
@@ -135,4 +175,12 @@ export function patristicDraftEvidence(rows:readonly PatristicTextCandidate[]):E
   if(!p||!allowed(p.section)||p.start!==r.start||p.end!==r.end||p.text!==r.text||sha(p.text)!==r.checksum)return [];
   return [{id:"patristic:"+r.id,kind:"SOURCE_FRAGMENT" as const,text:p.text,truncated:false,source:p.section.work,url:p.section.url,locator:p.section.locator+"; абзац "+(p.index+1),attribution:p.section.author,sourceAuthority:"PATRISTIC" as const,edition:p.section.edition,language:"ru",checksum:sha(p.text),licenseUrl:"https://creativecommons.org/publicdomain/mark/1.0/",rightsEvidence:grantById.get(p.section.id)!.evidenceUrl,modelEligible:true}];
  });
+}
+
+/** Keep the direct full-text layer independent from thematic supplements. */
+export function patristicResearch(query:string,refs:readonly string[],limit=4){
+ const directFeofan=lookupFeofanForQuery(query,refs,limit);
+ const seen=new Set(directFeofan.sections.map(s=>s.id));
+ const patristicTexts=searchPatristicTexts(query,refs,Math.min(6,limit+2)).filter(r=>!seen.has(r.parent)).slice(0,limit);
+ return {directFeofan,patristicTexts};
 }
