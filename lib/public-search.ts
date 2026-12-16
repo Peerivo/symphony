@@ -50,10 +50,16 @@ export function publicSearchByModelAddresses(query:string,references:readonly st
 export type PublicResult=NonNullable<ReturnType<typeof publicSearch>>;
 export async function compactPublicAnswer(result:PublicResult,model:AnswerModel){
  if(result.status!=="FOUND"||!result.scripture.length||result.answer)return null;
- const fathers=directFeofanEvidence(result.directFeofan).slice(0,2);
- const supplemental=fathers.length?[]:patristicDraftEvidence(result.patristicTexts.filter(t=>t.relation==="CITES")).slice(0,1);
+ const fathers=directFeofanEvidence(result.directFeofan).slice(0,2).map(e=>({...e,relation:result.directFeofan.find(c=>e.id==="patristic:"+c.id+":full")?.relation}));
+ const supplemental=fathers.length?[]:patristicDraftEvidence(result.patristicTexts.filter(t=>t.relation==="CITES")).slice(0,1).map(e=>({...e,relation:"CITES" as const}));
  const sources=[...result.scripture.slice(0,result.retrievalStatus==="MODEL_CANDIDATES"?16:4),...fathers,...supplemental];
- const answer=await synthesize(result.query,sources,model,[result.scripture.map(e=>e.id)],30000,result.mode==="REFERENCE"?"exegesis":"practical");
+ let abstained=false;
+ const answer=await synthesize(result.query,sources,async input=>{
+  const raw=await model(input);
+  if(raw&&typeof raw==="object"&&!Array.isArray(raw)&&Object.keys(raw).join(",")==="statements"&&Array.isArray((raw as {statements:unknown}).statements)&&!(raw as {statements:unknown[]}).statements.length)abstained=true;
+  return raw;
+ },[result.scripture.map(e=>e.id)],30000,result.mode==="REFERENCE"?"exegesis":"practical");
+ if(abstained)return {status:"INSUFFICIENT_EVIDENCE" as const,statements:[]};
  if(answer.status!=="DRAFT_AI")return {status:answer.status,statements:[]};
  if(answer.statements.length>3||answer.statements.reduce((n,s)=>n+s.text.length,0)>1000)return {status:"CITATION_VALIDATION_FAILED" as const,statements:[]};
  return {status:answer.status,statements:answer.statements.map(s=>({text:s.text,sources:[...new Set(s.citations.map(c=>c.evidenceId))].map(id=>{

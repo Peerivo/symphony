@@ -1,5 +1,5 @@
 import type {Evidence} from "./research";
-export type ModelInput={question:string;purpose?:string;evidence:{id:string;kind:string;source:string;locator:string;text:string;attribution?:string;edition?:string;sourceAuthority?:Evidence["sourceAuthority"]}[]};
+export type ModelInput={question:string;purpose?:string;evidence:{id:string;kind:string;source:string;locator:string;text:string;attribution?:string;edition?:string;sourceAuthority?:Evidence["sourceAuthority"];relation?:Evidence["relation"]}[]};
 export type AnswerModel=(input:ModelInput)=>Promise<unknown>;
 type Citation={evidenceId:string;quote:string};
 type Statement={text:string;citations:Citation[]};
@@ -26,7 +26,7 @@ export function selectModelEvidence(question:string,evidence:readonly Evidence[]
  const eligible=evidence.filter(e=>e.modelEligible===true&&!e.truncated);
  const ordered=[...new Map([...requiredGroups.flatMap(g=>eligible.filter(e=>g.includes(e.id)).slice(0,1)),...eligible.filter(e=>e.sourceAuthority!=="AUTHOR_COMMENTARY"),...eligible.filter(e=>e.sourceAuthority==="AUTHOR_COMMENTARY")].map(e=>[e.id,e])).values()];
  const selected:Evidence[]=[];
- const toInput=(rows:Evidence[]):ModelInput=>({question,purpose,evidence:rows.map(({id,kind,source,locator,text,attribution,edition,sourceAuthority})=>({id,kind,source,locator,text,attribution,edition,...(sourceAuthority?{sourceAuthority}:{})}))});
+ const toInput=(rows:Evidence[]):ModelInput=>({question,purpose,evidence:rows.map(({id,kind,source,locator,text,attribution,edition,sourceAuthority,relation})=>({id,kind,source,locator,text,attribution,edition,...(sourceAuthority?{sourceAuthority}:{}),...(relation?{relation}:{})}))});
  for(const e of ordered){
   if(Buffer.byteLength(JSON.stringify(toInput([...selected,e])),"utf8")<=maxBytes)selected.push(e);
  }

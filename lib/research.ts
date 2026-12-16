@@ -12,7 +12,7 @@ const MAX_TOTAL_TEXT = 16000;
 export type Evidence = {
   id: string; kind: "SCRIPTURE" | "SOURCE_FRAGMENT" | "ATTRIBUTED_CLAIM" | "QURAN_TEXT" | "EXTERNAL_COMMENTARY";
   text: string; truncated: boolean; source: string; url: string; locator: string;
-  sourceAuthority?: CommentaryAuthority; osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean; retrievedAt?: string; rightsEvidence?: string; pageUrl?: string;
+  sourceAuthority?: CommentaryAuthority; relation?: "CITES"|"READING_CONTEXT"|"THEMATIC_CANDIDATE"; osis?: string; attribution?: string; supportingFragmentId?: string; edition?: string; language?: string; checksum?: string; licenseUrl?: string; modelEligible?: boolean; retrievedAt?: string; rightsEvidence?: string; pageUrl?: string;
 };
 type Candidate = Omit<Evidence, "truncated">;
 
