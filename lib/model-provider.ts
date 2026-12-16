@@ -1,3 +1,4 @@
+import {symphonyAnswerSkill} from "./symphony-answer-skill";
 import {verifierInstructions,type QuestionVerifier} from "./known-question-verifier";
 import {draftingRules} from "./dialogue-plan";
 import {plannerInstructions,type PlannerModel} from "./semantic-planner";
@@ -42,10 +43,10 @@ export function configuredQuestionVerifier(env:Record<string,string|undefined>=p
 /** Public compact answers use the same operator-owned provider, but never by default. */
 export function configuredCompactModel(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):AnswerModel|null{
  if(env.SYMPHONY_PUBLIC_AI_ENABLED!=="true")return null;
- return configuredJsonModel(env,fetcher,instructions+"\nAnswer the actual question directly in at most three short statements (total at most 900 Russian characters). Explain how the sources support the conclusion rather than listing quotes. Prefer 2-3 relevant scripture passages and one direct patristic interpretation. Distinguish reading context from direct interpretation; do not treat a thematic search candidate as proof. If relevance is insufficient, say so. No repeated citations or lengthy quotations in statement text.",650,15000);
+ return configuredJsonModel(env,fetcher,instructions+"\n"+symphonyAnswerSkill+"\nCurrent task: Этап ответа. Ответь на русском, 1–3 содержательных абзаца, до 1000 знаков. Проверь каждое утверждение по предоставленным источникам и не перечисляй ненужные стихи. Если оснований нет, верни {statements:[]}.",1800,15000);
 }
 
 export function configuredPublicPlanner(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):PlannerModel|null{
  if(env.SYMPHONY_PUBLIC_AI_ENABLED!=="true")return null;
- return configuredJsonModel(env,fetcher,plannerInstructions+"\nFor practical questions separate the subject of disagreement from the requested conduct. Select references addressing both. Do not select verses merely because they contain the named person or group. Return up to six high-relevance references in priority order; do not pad with weak matches.",1000,11000);
+ return configuredJsonModel(env,fetcher,symphonyAnswerSkill+"\nCurrent task: Этап поиска. Return only JSON {queries:string[],references:string[],themes:string[]}. Queries: up to 6 meaningful biblical search phrases, references: up to 12 passages (OSIS e.g. 2Tim.2.24-25, or Russian addresses). Themes: up to 6 short formulations of the aspects of the question, not restricted to the supplied catalog. Use the Synodal numbering. Return empty arrays for unrelated questions. Do not generate an answer or URLs yet.",1800,11000);
 }

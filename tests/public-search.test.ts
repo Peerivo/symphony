@@ -1,7 +1,7 @@
 import {configuredCompactModel,configuredPublicPlanner} from "../lib/model-provider";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {publicSearch,compactPublicAnswer} from "../lib/public-search";
+import {publicSearch,compactPublicAnswer,modelFirstPublicSearch,readPublicModelPlan} from "../lib/public-search";
 import {patristicSection} from "../lib/patristic-texts";
 test("public search returns exact verse and whole direct reflection",()=>{
  const r=publicSearch("Притч. 3:7")!;
@@ -63,7 +63,7 @@ test("Cloud.ru provider contract and separate public flag",async()=>{
  assert.equal(configuredCompactModel({...env,SYMPHONY_AI_API_KEY:""},fetcher),null);
  await configuredPublicPlanner(env,fetcher)!({question:"Как вести себя в споре?",purpose:"practical",themes:[]});
  assert.equal(bodies[0].model,env.SYMPHONY_AI_MODEL);
- assert.equal(bodies[0].max_tokens,1000);assert.equal(bodies[0].stream,false);assert.equal(bodies[0].response_format,undefined);
+ assert.equal(bodies[0].max_tokens,1800);assert.equal(bodies[0].stream,false);assert.equal(bodies[0].response_format,undefined);
 });
 
 test("GigaChat incomplete output is rejected without using its reasoning",async()=>{
@@ -89,4 +89,29 @@ test("remembered wording inside question retrieves a real quotation",()=>{
  assert.equal(r.relatedQuestion,null);
  assert.equal(publicSearch("Притч. 3:7")?.retrievalStatus,"EXACT_REFERENCE");
  assert.equal(publicSearch("Как простить обидчика")?.retrievalStatus,"KNOWN_QUESTION");
+});
+
+test("model first search uses independent semantic plan and concise cited synthesis",async()=>{
+ const q="Как относиться к людям которые не уважают Апостолов?";
+ let called=0;
+ const r=await modelFirstPublicSearch(q,async input=>{
+  assert.equal(input.question,q);called++;
+  return {queries:["с кротостью наставлять противников"],references:["Luke.10.16","2Tim.2.24-25","John.99.99"],themes:["авторитет посланников","кротость"]};
+ },async input=>{
+  called++;assert.equal(input.question,q);
+  assert.ok(input.evidence.some(e=>e.locator==="2Tim.2.25"));
+  assert.ok(!input.evidence.some(e=>e.locator==="2Tim.1.11"));
+  const a=input.evidence.find(e=>e.locator==="Luke.10.16")!,b=input.evidence.find(e=>e.locator==="2Tim.2.24")!;
+  return {statements:[{text:"Защищайте апостольское учение с кротостью, не вступая в ссоры.",citations:[{evidenceId:a.id,quote:a.text},{evidenceId:b.id,quote:b.text}]}]};
+ });
+ assert.equal(called,2);assert.equal(r?.aiStatus,"DRAFT_AI");assert.equal(r?.answer,null);
+ assert.deepEqual(r?.scripture.map(e=>e.osis),["Luke.10.16","2Tim.2.24"]);
+});
+test("empty, malformed and failed plans do not fall back to random references",async()=>{
+ const fail=async()=>{throw Error("unavailable")};
+ for(const plan of [fail,async()=>({queries:[],references:["John.99.99"],themes:[]}),async()=>({wrong:true})]){
+  const r=await modelFirstPublicSearch("Что делать при споре о вере?",plan,async()=>assert.fail("no synthesis"));
+  assert.equal(r?.scripture.length,0);assert.equal(r?.answer,null);assert.equal(r?.aiAnswer,null);
+ }
+ assert.equal(readPublicModelPlan({queries:[],references:["2 Тим. 2:24-25"],themes:["кротость"]})?.references.length,2);
 });
