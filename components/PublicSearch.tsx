@@ -40,7 +40,7 @@ export default function PublicSearch(){
 }
 
 function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(s:string)=>void;search:(s:string,consent?:boolean,references?:string[])=>Promise<void>}){
- const n=r.directFeofan.length+r.patristicTexts.length+r.catalogue.length;
+ const n=r.directFeofan.length+r.patristicTexts.length+r.catalogue.length+(r.summaryCandidates?.length??0);
  const [consent,setConsent]=useState(false);
  return <>
  <div className="ps-result-head"><p className="ps-kicker">РЕЗУЛЬТАТЫ ПОИСКА</p><h2>{r.mode==="REFERENCE"?r.scripture[0]?.label??r.query:r.query}</h2></div>
@@ -59,6 +59,7 @@ function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(
  {!!r.moreDirect&&<p>Ещё связанных размышлений: {r.moreDirect}. Уточните конкретный стих.</p>}
  {!!r.catalogue.length&&<div className="ps-panel"><h4>Другие толкования по стихам</h4><p className="ps-context">Прямые связи из каталога «Азбуки веры». Полные тексты доступны у источника.</p>{r.catalogue.slice(0,4).map(c=><div className="ps-link-row" key={c.recordId}><div><b>{c.author}</b><a href={c.url} rel="noreferrer">{c.title} ↗</a></div><a href={c.verseUrl} rel="noreferrer">{c.label}</a></div>)}{r.catalogue.length>4&&<details className="ps-more"><summary>Ещё {r.catalogue.length-4} ссылок на толкования</summary>{r.catalogue.slice(4).map(c=><div className="ps-link-row" key={c.recordId}><div><b>{c.author}</b><a href={c.url} rel="noreferrer">{c.title} ↗</a></div><a href={c.verseUrl} rel="noreferrer">{c.label}</a></div>)}</details>}</div>}
  {!!r.patristicTexts.length&&<><h4 className="ps-subhead">Дополнительные материалы по теме</h4>{r.patristicTexts.map(c=><ReadingCard key={c.id} {...c}/>)}</>}
+ {!!r.summaryCandidates?.length&&<><h4 className="ps-subhead">По основной мысли толкования</h4><p className="ps-context">Тематические совпадения, не прямые толкования выбранных стихов.</p>{r.summaryCandidates.map(c=><ReadingCard key={c.id} {...c} fullReflection/>)}</>}
  {!n&&<p>В подключённой библиотеке пока нет подходящих толкований.</p>}
  </section>}
  </>
