@@ -44,7 +44,7 @@ export function configuredQuestionVerifier(env:Record<string,string|undefined>=p
 /** Public compact answers use the same operator-owned provider, but never by default. */
 export function configuredCompactModel(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):AnswerModel|null{
  if(env.SYMPHONY_PUBLIC_AI_ENABLED!=="true")return null;
- return configuredJsonModel(env,fetcher,instructions+"\n"+symphonyAnswerSkill+"\nCurrent task: Этап ответа. Ответь на русском, 1–3 содержательных абзаца, до 1000 знаков. Проверь каждое утверждение по предоставленным источникам и не перечисляй ненужные стихи. Если оснований нет, верни {statements:[]}.",1800,15000);
+ return configuredJsonModel(env,fetcher,instructions+"\n"+symphonyAnswerSkill+"\nCurrent task: Этап ответа. Ответь на русском, 1–2 содержательных абзаца, цель 400–700 знаков, абсолютный предел 1000 знаков. Не вставляй длинные цитаты или перечни стихов в text: ссылки отображаются отдельно. В citations.quote копируй короткий точный непрерывный фрагмент источника (4–120 символов), не исправляй орфографию или пунктуацию. Проверь каждое утверждение по предоставленным источникам. Если оснований нет, верни {statements:[]}.",1800,15000);
 }
 
 export function configuredPublicPlanner(env:Record<string,string|undefined>=process.env,fetcher:typeof fetch=fetch):PlannerModel|null{
