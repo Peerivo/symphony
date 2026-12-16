@@ -1,3 +1,4 @@
+import summaries from "../fixtures/patristic/section-summaries-v1.json";
 import daily from "../fixtures/patristic/feofan-1881/sections.json";
 import dailyRights from "../fixtures/patristic/feofan-1881/grants.json";
 import type {Evidence} from "./research";
@@ -14,6 +15,18 @@ const grantById=new Map([...sermonRights.grants,...dailyRights.grants].map(g=>[g
 function allowed(s:Section){
  const g=grantById.get(s.id);
  return !!g&&g.status==="PUBLIC_DOMAIN"&&g.store&&g.index&&g.display&&g.model&&g.author===s.author&&g.work===s.work&&g.edition===s.edition&&g.url===s.url&&g.sha256===s.sha256&&sha(s.text)===s.sha256;
+}
+const summaryById=new Map(summaries.records.map(r=>[r.sectionId,r]));
+/** Derived draft only; never use as a verbatim quotation or evidence. */
+export function patristicSectionSummary(id:string){
+ const s=sections.find(x=>x.id===id),r=summaryById.get(id);
+ if(!s||!allowed(s)||!r||r.sourceSha256!==s.sha256||r.status!=="DRAFT"||!r.summary.trim()||r.summary.length>400)return null;
+ return {text:r.summary,status:"DRAFT" as const,sourceSha256:r.sourceSha256,method:r.method};
+}
+export function patristicSummaryCoverage(){
+ const eligible=sections.filter(allowed);
+ const ready=eligible.filter(s=>patristicSectionSummary(s.id)).length;
+ return {eligible:eligible.length,draftSummaries:ready,pending:eligible.length-ready};
 }
 function citationSequence(raw:string){
  let rest=raw,book="",chapter=0;const out:string[]=[];
@@ -94,7 +107,7 @@ export function patristicCitationRegistry(){
 
 export function patristicSection(id:string){
  const s=sections.find(x=>x.id===id);
- return s&&allowed(s)?{...s,reviewStatus:"DRAFT" as const}:null;
+ return s&&allowed(s)?{...s,summary:patristicSectionSummary(s.id),reviewStatus:"DRAFT" as const}:null;
 }
 type DailyLink={section:Section;citations:Map<string,number[]>;readings:Set<string>};
 let dailyByVerse:Map<string,DailyLink[]>|undefined;
@@ -119,7 +132,7 @@ export function directFeofanReadings(refs:readonly string[],limit=6){
  const matches=[...found.values()].map(l=>{
   const cited=wanted.filter(r=>l.citations.has(r)),reading=wanted.filter(r=>l.readings.has(r));
   const s=l.section;
-  return {id:s.id,author:s.author,work:s.work,edition:s.edition,url:s.url,locator:s.locator,text:s.text,checksum:s.sha256,matchedReferences:cited,matchedReadings:reading,citationParagraphs:[...new Set(cited.flatMap(r=>l.citations.get(r)??[]))].sort((a,b)=>a-b),relation:cited.length?"CITES" as const:"READING_CONTEXT" as const,mode:"DIRECT_ADDRESS" as const,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const};
+  return {id:s.id,author:s.author,work:s.work,edition:s.edition,url:s.url,locator:s.locator,text:s.text,summary:patristicSectionSummary(s.id),checksum:s.sha256,matchedReferences:cited,matchedReadings:reading,citationParagraphs:[...new Set(cited.flatMap(r=>l.citations.get(r)??[]))].sort((a,b)=>a-b),relation:cited.length?"CITES" as const:"READING_CONTEXT" as const,mode:"DIRECT_ADDRESS" as const,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const};
  }).sort((a,b)=>Number(b.matchedReferences.length>0)-Number(a.matchedReferences.length>0)||wanted.findIndex(r=>a.matchedReferences.includes(r)||a.matchedReadings.includes(r))-wanted.findIndex(r=>b.matchedReferences.includes(r)||b.matchedReadings.includes(r))||a.id.localeCompare(b.id));
  return {mode:"DIRECT_ADDRESS" as const,requested:wanted,covered:wanted.filter(r=>index.has(r)),uncovered:wanted.filter(r=>!index.has(r)),totalSections:matches.length,sections:matches.slice(0,Math.min(20,Math.max(1,limit)))};
 }
