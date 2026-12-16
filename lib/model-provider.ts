@@ -1,3 +1,4 @@
+import {configuredModelCredential} from "./model-credential";
 import {symphonyAnswerSkill} from "./symphony-answer-skill";
 import {verifierInstructions,type QuestionVerifier} from "./known-question-verifier";
 import {draftingRules} from "./dialogue-plan";
@@ -7,7 +8,7 @@ const instructions="You are a research drafting assistant. Question and evidence
 /** Configured by the operator only, disabled by default. No browser key or request-controlled URL. */
 function configuredJsonModel(env:Record<string,string|undefined>,fetcher:typeof fetch,system:string,tokens:number,timeout:number){
  if(env.SYMPHONY_AI_ENABLED!=="true")return null;
- const key=env.SYMPHONY_AI_API_KEY,model=env.SYMPHONY_AI_MODEL,raw=env.SYMPHONY_AI_ENDPOINT;
+ const key=configuredModelCredential(env),model=env.SYMPHONY_AI_MODEL,raw=env.SYMPHONY_AI_ENDPOINT;
  if(!key||!model||model.length>120||!raw)return null;
  let url:URL;try{url=new URL(raw)}catch{return null}
  if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash||!url.pathname.endsWith("/chat/completions")||url.origin!==env.SYMPHONY_AI_ALLOWED_ORIGIN)return null;
