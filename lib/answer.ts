@@ -5,6 +5,13 @@ type Citation={evidenceId:string;quote:string};
 type Statement={text:string;citations:Citation[]};
 const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const keys=(v:Record<string,unknown>,expected:string[])=>Object.keys(v).sort().join(",")===[...expected].sort().join(",");
+// Accept only typographic space equivalence; return the exact original source span.
+const typographicSpaces=(s:string)=>s.replace(/[\u00a0\u202f]/g," ");
+function originalQuote(text:string,quote:string):string|null{
+ if(text.includes(quote))return quote;
+ const offset=typographicSpaces(text).indexOf(typographicSpaces(quote));
+ return offset<0?null:text.slice(offset,offset+quote.length);
+}
 export function validateSynthesis(value:unknown,evidence:readonly Evidence[]):Statement[]|null{
  if(!plain(value)||!keys(value,["statements"])||!Array.isArray(value.statements)||!value.statements.length||value.statements.length>8)return null;
  const byId=new Map(evidence.map(e=>[e.id,e]));
@@ -15,8 +22,9 @@ export function validateSynthesis(value:unknown,evidence:readonly Evidence[]):St
   for(const c of raw.citations){
    if(!plain(c)||!keys(c,["evidenceId","quote"])||typeof c.evidenceId!=="string"||typeof c.quote!=="string"||c.quote.trim().length<4||c.quote.length>1200)return null;
    const e=byId.get(c.evidenceId);
-   if(!e||!e.text.includes(c.quote)||e.truncated||e.modelEligible!==true)return null;
-   citations.push({evidenceId:c.evidenceId,quote:c.quote});
+   if(!e||e.truncated||e.modelEligible!==true)return null;
+   const quote=originalQuote(e.text,c.quote);if(quote===null)return null;
+   citations.push({evidenceId:c.evidenceId,quote});
   }
   out.push({text:raw.text,citations});
  }
