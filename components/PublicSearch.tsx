@@ -7,14 +7,14 @@ const examples=["Как простить обидчика","Зачем моли�
 export default function PublicSearch(){
  const [query,setQuery]=useState(""),[result,setResult]=useState<Result|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("all");
  const running=useRef(false),results=useRef<HTMLElement>(null);
- async function search(value:string,consent=false){
+ async function search(value:string,consent=false,references?:string[]){
   const q=value.trim();if(!q||running.current)return;
-  running.current=true;setQuery(q);setBusy(true);setError("");setResult(null);setTab("all");
+  running.current=true;setQuery(q);setBusy(true);setError("");if(!consent||result?.query!==q){setResult(null);setTab("all")};
   try{
-   const res=await fetch("/api/public-search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:q,...(consent?{consent:true}:{})}),cache:"no-store"});
+   const res=await fetch("/api/public-search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:q,...(consent?{consent:true}:{}),...(references?{phase:"answer",references}:{})}),cache:"no-store"});
    const data=await res.json();
    if(!res.ok){setError(res.status===429?"Лимит запросов. Повторите через минуту.":"Не удалось выполнить поиск. Попробуйте указать стих.");return}
-   setResult(data);requestAnimationFrame(()=>results.current?.scrollIntoView({behavior:"smooth",block:"start"}));
+   setResult(previous=>references&&previous?.query===q?{...previous,aiAnswer:data.aiAnswer,aiStatus:data.aiStatus}:data);requestAnimationFrame(()=>results.current?.scrollIntoView({behavior:"smooth",block:"start"}));
   }catch{setError("Поиск временно недоступен. Повторите запрос.")}finally{running.current=false;setBusy(false)}
  }
  useEffect(()=>{const verse=new URLSearchParams(location.search).get("verse");if(verse&&/^[1-3]?[A-Za-z]+\.\d{1,3}\.\d{1,3}$/.test(verse))void search(verse)},[]);
@@ -39,7 +39,7 @@ export default function PublicSearch(){
  </main>
 }
 
-function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(s:string)=>void;search:(s:string,consent?:boolean)=>Promise<void>}){
+function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(s:string)=>void;search:(s:string,consent?:boolean,references?:string[])=>Promise<void>}){
  const n=r.directFeofan.length+r.patristicTexts.length+r.catalogue.length;
  const [consent,setConsent]=useState(false);
  return <>
@@ -49,7 +49,7 @@ function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(
  {r.relatedQuestion&&<div className="ps-panel"><p className="ps-context">Возможно, близкий по смыслу вопрос. Это предположение, а не готовый ответ.</p><button className="ps-choice" onClick={()=>void search(r.relatedQuestion!.question)}>{r.relatedQuestion.question} →</button></div>}
  {r.choices.some(c=>c.id!==r.relatedQuestion?.id)&&<div className="ps-panel"><h3>Уточните смысл вопроса</h3>{r.choices.filter(c=>c.id!==r.relatedQuestion?.id).map(c=><button className="ps-choice" key={c.id} onClick={()=>void search(c.question)}>{c.question} →</button>)}</div>}
 {(r.aiStatus==="AVAILABLE"||r.aiAnswer?.status==="DRAFT_AI"||r.status==="FOUND"&&r.aiStatus!=="NOT_CONFIGURED"&&r.aiStatus!==undefined)&&(!r.answer||r.aiStatus==="AVAILABLE")&&<article className="ps-panel ps-answer">
- {r.aiAnswer?.status==="DRAFT_AI"?<><span className="ps-label">Ответ ИИ · требует проверки</span><h3>Краткий ответ</h3>{r.aiAnswer.statements.map((s,i)=><div key={i}><p>{s.text}</p><div className="ps-answer-refs">{s.sources.map(c=><a href={c.url} rel="noreferrer" key={c.id}>{c.label} ↗</a>)}</div></div>)}</>:<><h3>Краткий ответ</h3><p className="ps-context">{r.aiStatus==="AVAILABLE"?"ИИ самостоятельно уточнит смысл вопроса, подберёт места Писания и сформулирует краткий ответ.":r.aiStatus==="NOT_CONFIGURED"?"Автоматическое объяснение ещё не подключено. Ниже — найденные материалы.":"Не удалось подготовить обоснованный ответ. Повторите поиск позже или укажите точный стих."}</p>{r.aiStatus==="AVAILABLE"&&<><label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>Разрешаю отправить вопрос и источники поставщику ИИ.</label><button className="ps-inline" disabled={!consent} onClick={()=>void search(r.query,true)}>Найти ответ с ИИ</button></>}</>}
+ {r.aiAnswer?.status==="DRAFT_AI"?<><span className="ps-label">Ответ ИИ · требует проверки</span><h3>Краткий ответ</h3>{r.aiAnswer.statements.map((s,i)=><div key={i}><p>{s.text}</p><div className="ps-answer-refs">{s.sources.map(c=><a href={c.url} rel="noreferrer" key={c.id}>{c.label} ↗</a>)}</div></div>)}</>:<><h3>Краткий ответ</h3><p className="ps-context">{r.aiStatus==="SOURCES_READY"?"Источники подобраны. Краткое объяснение можно запросить отдельно.":r.aiStatus==="AVAILABLE"?"ИИ уточнит смысл вопроса и подберёт источники.":r.aiStatus==="NOT_CONFIGURED"?"Автоматическое объяснение ещё не подключено. Ниже — найденные материалы.":"Не удалось подготовить обоснованный ответ. Повторите поиск позже или укажите точный стих."}</p>{(r.aiStatus==="AVAILABLE"||r.aiStatus==="SOURCES_READY")&&<><label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>Разрешаю отправить вопрос и источники поставщику ИИ.</label><button className="ps-inline" disabled={!consent} onClick={()=>void search(r.query,true,r.aiStatus==="SOURCES_READY"?r.scripture.flatMap(e=>e.osis?[e.osis]:[]).slice(0,16):undefined)}>{r.aiStatus==="SOURCES_READY"?"Объяснить найденные источники":"Найти ответ с ИИ"}</button></>}</>}
  </article>}
  {r.status==="FOUND"&&!r.answer&&r.aiAnswer?.status!=="DRAFT_AI"&&["CANDIDATES","MODEL_CANDIDATES"].includes(r.retrievalStatus)&&<p className="ps-context ps-candidate-notice">Связного ответа пока нет. Ниже — предварительная подборка источников; соответствие вопросу требует проверки.</p>}
  <div className="ps-tabs" role="group" aria-label="Виды материалов">{[{id:"all",label:"Все материалы"},{id:"bible",label:"Писание",count:r.scripture.length},{id:"fathers",label:"Святые отцы",count:n}].map(t=><button key={t.id} type="button" aria-pressed={tab===t.id} onClick={()=>setTab(t.id)}>{t.label}{t.count!==undefined&&<span>{t.count}</span>}</button>)}</div>
@@ -64,7 +64,7 @@ function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(
  </>
 }
 
-function ReadingCard({author,work,locator,url,text,linkedLabels,relation,fullReflection=false}:{author:string;work:string;locator:string;url:string;text:string;linkedLabels:string[];relation:string;fullReflection?:boolean}){
+function ReadingCard({author,work,locator,url,text,linkedLabels,relation,summary,fullReflection=false}:{author:string;work:string;locator:string;url:string;text:string;linkedLabels:string[];relation:string;summary?:{text:string;status:string}|null;fullReflection?:boolean}){
  const [expanded,setExpanded]=useState(false);
  const id=useId();
  const preview=readingPreview(text);
@@ -74,6 +74,7 @@ function ReadingCard({author,work,locator,url,text,linkedLabels,relation,fullRef
   <h4>{author}</h4>
   <p className="ps-context">{work} · {locator}</p>
   {!!linkedLabels.length&&<p className="ps-context ps-related">{relation==="READING_CONTEXT"?"К чтению":"Связано со стихами"}: {linkedLabels.join(", ")}</p>}
+  {summary&&<div className="ps-context"><b>Основная мысль · редакционный черновик</b><p>{summary.text}</p></div>}
   <div id={id} className="ps-reading-body">{paragraphs.map((p,i)=><p key={i}>{p}{!expanded&&preview.hasMore&&i===paragraphs.length-1?"…":""}</p>)}</div>
   <div className="ps-reading-tools">
    {preview.hasMore&&<button type="button" className="ps-read-more" aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(v=>!v)}>{expanded?"Свернуть":"Продолжить чтение"} <span aria-hidden="true">{expanded?"↑":"↓"}</span></button>}
