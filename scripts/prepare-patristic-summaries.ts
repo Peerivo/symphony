@@ -25,7 +25,7 @@ async function main(){
   console.log(JSON.stringify({added:checked.length,total:result.records.length,pending:sources.length-result.records.length}));return
  }
  const limit=Number(process.argv[4]);
- if(mode!=="--live"||!Number.isInteger(limit)||limit<1||limit>30)throw Error("live limit 1..30 required");
+ if(mode!=="--live"||!Number.isInteger(limit)||limit<1||limit>50)throw Error("live limit 1..50 required");
  let httpStatus:number|null=null;
  const model=configuredPatristicSummarizer(process.env,async (input,init)=>{const response=await fetch(input,init);httpStatus=response.status;return response});if(!model)throw Error("summary provider not configured");
  const batches=summaryBatches(pending.slice(0,limit));
