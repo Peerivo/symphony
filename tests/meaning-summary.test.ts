@@ -12,7 +12,7 @@ test("meaning only forbids addresses and separate answer fields",async()=>{
  assert.ok(model);assert.ok(readMeaningOnly(await model({question:"Можно ли молиться за врагов?"})));assert.equal(calls,1);
 });
 test("source-linked draft summaries have explicit coverage and never invent missing records",()=>{
- assert.deepEqual(patristicSummaryCoverage(),{eligible:385,draftSummaries:172,pending:213});
+ assert.deepEqual(patristicSummaryCoverage(),{eligible:385,draftSummaries:182,pending:203});
  assert.equal(patristicSectionSummary("unknown"),null);
  assert.match(patristicSectionSummary("feofan1881-256")!.text,/молиться/);
  const row=directFeofanReadings(["Matt.5.44"],20).sections.find(x=>x.id==="feofan1881-256");
