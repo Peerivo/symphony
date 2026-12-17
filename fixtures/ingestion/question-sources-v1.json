@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "azbyka-qa",
+      "url": "https://azbyka.ru/vopros/",
+      "host": "azbyka.ru",
+      "pathPattern": "^/vopros/[^/]+/$"
+    },
+    {
+      "id": "foma-qa",
+      "url": "https://foma.ru/prostyie-voprosyi",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    },
+    {
+      "id": "foma-faith",
+      "url": "https://foma.ru/prostyie-voprosyi/voprosy-svyaschenniku-o-vere-i-blagochestii",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    },
+    {
+      "id": "foma-conflict",
+      "url": "https://foma.ru/prostyie-voprosyi/voprosy-svyaschenniku-o-konfliktah",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    }
+  ]
+}
