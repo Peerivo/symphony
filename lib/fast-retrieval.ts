@@ -21,7 +21,7 @@ export function readCompactSearch(raw:unknown){
   return [r.osis];
  }))];
  const localRefs=independentSearch(raw.queries);
- return {localRefs,modelRefs,refs:combineSearchCandidates(localRefs,modelRefs)};
+ return {queries:raw.queries,localRefs,modelRefs,refs:combineSearchCandidates(localRefs,modelRefs)};
 }
 export async function fastPublicSearch(question:string,planner:PlannerModel){
  const q=question.trim();if(!q||q.length>300||!prepareSearchQuery(q))return null;
@@ -32,7 +32,7 @@ export async function fastPublicSearch(question:string,planner:PlannerModel){
  let plan:ReturnType<typeof readCompactSearch>=null;
  try{plan=readCompactSearch(await planner({question:q,purpose:"auto",themes:[]}))}catch{/* No fabricated fallback. */}
  if(!plan)return {...initial,aiAnswer:null,aiStatus:"PLANNER_UNAVAILABLE" as const};
- const r=publicSearchByModelAddresses(q,plan.refs);
+ const r=publicSearchByModelAddresses(q,plan.refs,[q,...plan.queries]);
  if(!r)return null;
  return {...r,aiAnswer:null,aiStatus:plan.refs.length?"SOURCES_READY" as const:"INSUFFICIENT_EVIDENCE" as const};
 }
