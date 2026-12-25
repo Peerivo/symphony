@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 import json,os,subprocess
 from pathlib import Path
+# Owner decision 2026-12-25: Symphony collects autonomously; Telegram samples are disabled.
+# Guard before reading state, creating a receipt, or invoking the shared router.
+print(json.dumps({"notification": "DISABLED_BY_OWNER"}))
+raise SystemExit(0)
+
 root=Path(os.environ.get("SYMPHONY_WORKER_STATE","/var/lib/peerivo/symphony-worker"))
 r=json.loads((root/"last-run.json").read_text())
 marker=root/("notify-"+r["id"]+".json")
