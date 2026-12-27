@@ -1,0 +1,17 @@
+{
+  "repository":"Peerivo/symphony",
+  "task":"grounded-dialogue",
+  "beforeSha":"3e676d2c60cca1a64b796f64425768e1d5ac35a5",
+  "environment":"isolated PostgreSQL 17, Chromium, replay of loopback ranks",
+  "requirements":["No automatic external calls, publication or Actions","Exact addresses, quotes and editorial routing retain precedence","No bulk mirroring or draft leakage"],
+  "scenarios":[
+    {"id":"prayer","description":"Purpose of prayer, follow-up, direct source and chapter"},
+    {"id":"abandonment","description":"Personal lament, theology and safety require distinct responses"},
+    {"id":"icons","description":"Veneration and worship, Incarnation, source"},
+    {"id":"holdout","description":"Frozen real public questions, same ranking inputs"},
+    {"id":"mobile","viewport":{"width":320,"height":900}},
+    {"id":"phone","viewport":{"width":390,"height":900}},
+    {"id":"tablet","viewport":{"width":768,"height":900}},
+    {"id":"desktop","viewport":{"width":1440,"height":900}}
+  ]
+}

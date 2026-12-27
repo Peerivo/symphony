@@ -1,0 +1,1185 @@
+{
+  "version": 1,
+  "snapshot": "2026-12-27",
+  "cases": [
+    {
+      "query": "Где в Библии написано, что нельзя работать в праздники?",
+      "source": "https://azbyka.ru/vopros/gde-v-biblii-napisano-chto-nelzja-rabotat-v-prazdniki/",
+      "group": "verse",
+      "refs": [
+        "Exod.20.10",
+        "Matt.12.12"
+      ]
+    },
+    {
+      "query": "Как стать полноценным членом Церкви Христовой?",
+      "source": "https://azbyka.ru/vopros/kak-stat-polnocennym-chlenom-cerkvi-hristovoj/",
+      "group": "faith",
+      "refs": [
+        "Acts.2.38",
+        "Acts.2.42",
+        "1Cor.12.13"
+      ]
+    },
+    {
+      "query": "Архангел Михаил это Христос?",
+      "source": "https://azbyka.ru/vopros/arhangel-mihail-jeto-hristos/",
+      "group": "apologetics",
+      "refs": [
+        "Heb.1.5",
+        "Heb.1.13",
+        "Jude.1.9"
+      ]
+    },
+    {
+      "query": "Почему Иисуса Христа назвали Иисусом, а не Еммануилом?",
+      "source": "https://azbyka.ru/vopros/pochemu-iisusa-hrista-nazvali-iisusom-a-ne-em-ma-nu-ilom/",
+      "group": "verse",
+      "refs": [
+        "Matt.1.21",
+        "Matt.1.23",
+        "Isa.7.14"
+      ]
+    },
+    {
+      "query": "Может ли атеист прийти к Богу?",
+      "source": "https://azbyka.ru/vopros/mozhet-li-ateist-prijdi-k-bogu/",
+      "group": "life",
+      "refs": [
+        "Mark.9.24",
+        "John.6.37"
+      ]
+    },
+    {
+      "query": "Почему Бог дал в пищу человеку животных?",
+      "source": "https://azbyka.ru/vopros/pochemu-bog-dal-v-pishhu-cheloveku-zhivotnyh/",
+      "group": "verse",
+      "refs": [
+        "Gen.9.3",
+        "Gen.1.29"
+      ]
+    },
+    {
+      "query": "Зачем Бог дал жизнь человеку, который погибнет?",
+      "source": "https://azbyka.ru/vopros/zachem-bog-dal-zhizn-cheloveku-kotoryj-pogibnet/",
+      "group": "philosophy",
+      "refs": [
+        "1Tim.2.4",
+        "Ezek.33.11",
+        "2Pet.3.9"
+      ]
+    },
+    {
+      "query": "Молиться ли за плохих родителей?",
+      "source": "https://azbyka.ru/vopros/molitsya-li-za-plohih-roditelej/",
+      "group": "ethics",
+      "refs": [
+        "Matt.5.44",
+        "1Tim.2.1"
+      ]
+    },
+    {
+      "query": "Терпеть обиды на супруга или постоянно прощать?",
+      "source": "https://azbyka.ru/vopros/terpet-obidy-na-supruga-ili-postojanno-proshhat/",
+      "group": "compound",
+      "refs": [
+        "Matt.18.22",
+        "Matt.18.15",
+        "Luke.17.3"
+      ]
+    },
+    {
+      "query": "Может ли Бог Отец ненавидеть?",
+      "source": "https://azbyka.ru/vopros/mozhet-li-bog-otec-nenavidet/",
+      "group": "faith",
+      "refs": [
+        "Ps.5.6",
+        "John.3.16",
+        "Matt.5.45"
+      ]
+    },
+    {
+      "query": "Неофициальная работа нарушает заповеди?",
+      "source": "https://azbyka.ru/vopros/neoficialnaja-rabota-narushaet-zapovedi/",
+      "group": "ethics",
+      "refs": [
+        "Rom.13.7",
+        "Matt.22.21"
+      ]
+    },
+    {
+      "query": "Пытаться понять или принять на веру без рассуждения?",
+      "source": "https://azbyka.ru/vopros/pytatsja-ponjat-ili-prinjat-na-veru-bez-rassuzhdenija/",
+      "group": "philosophy",
+      "refs": [
+        "1Thess.5.21",
+        "Acts.17.11"
+      ]
+    },
+    {
+      "query": "Как вернуться ко Христу из язычества?",
+      "source": "https://azbyka.ru/vopros/kak-vernutsja-ko-hristu-iz-jazychestva/",
+      "group": "faith",
+      "refs": [
+        "Acts.17.30",
+        "1Thess.1.9"
+      ]
+    },
+    {
+      "query": "Можно ли детям молиться ночью?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-detjam-molitsja-nochju/",
+      "group": "life",
+      "refs": [
+        "Ps.118.62",
+        "Luke.6.12"
+      ]
+    },
+    {
+      "query": "Грех ли занижение алиментов?",
+      "source": "https://azbyka.ru/vopros/greh-li-zanizhenie-alimentov/",
+      "group": "ethics",
+      "refs": [
+        "1Tim.5.8",
+        "Eph.4.28"
+      ]
+    },
+    {
+      "query": "Может ли Бог простить умышленные грехи?",
+      "source": "https://azbyka.ru/vopros/mozhet-li-bog-prostit-umyshlennye-grehi/",
+      "group": "faith",
+      "refs": [
+        "1John.1.9",
+        "Isa.1.18"
+      ]
+    },
+    {
+      "query": "Где в Библии написано про отпадение Денницы и трети ангелов?",
+      "source": "https://azbyka.ru/vopros/gde-v-biblii-napisano-pro-otpadenie-denniczy-i-treti-angelov/",
+      "group": "verse",
+      "refs": [
+        "Isa.14.12",
+        "Rev.12.4",
+        "Rev.12.9"
+      ]
+    },
+    {
+      "query": "Как вымолить прощение у Бога?",
+      "source": "https://azbyka.ru/vopros/kak-vymolit-proshhenie-u-boga/",
+      "group": "life",
+      "refs": [
+        "1John.1.9",
+        "Luke.18.13",
+        "Ps.50.3"
+      ]
+    },
+    {
+      "query": "Допустима ли «ложь во спасение»?",
+      "source": "https://azbyka.ru/vopros/dopustima-li-lozh-vo-spasenie/",
+      "group": "implicit",
+      "refs": [
+        "Eph.4.25",
+        "Prov.12.22",
+        "Col.3.9"
+      ]
+    },
+    {
+      "query": "Испытывает ли сейчас Иисус Христос чувства по человеческому естеству?",
+      "source": "https://azbyka.ru/vopros/ispytyvaet-li-sejchas-iisus-hristos-chuvstva-po-chelovecheskomu-estestvu/",
+      "group": "faith",
+      "refs": [
+        "Heb.4.15",
+        "Heb.2.17"
+      ]
+    },
+    {
+      "query": "Можно ли исповедоваться, если в душе ещё есть злость и много боли?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-ispovedovatsya-esli-v-dushe-eshhyo-est-zlost-i-mnogo-boli/",
+      "group": "compound",
+      "refs": [
+        "Jas.5.16",
+        "Eph.4.26",
+        "Matt.5.24"
+      ]
+    },
+    {
+      "query": "Каков источник дохристианских верований и какова участь людей того времени?",
+      "source": "https://azbyka.ru/vopros/kakov-istochnik-dohristianskih-verovanij-i-kakova-uchast-ljudej-togo-vremeni/",
+      "group": "philosophy",
+      "refs": [
+        "Rom.2.14",
+        "Rom.2.15",
+        "Acts.17.30"
+      ]
+    },
+    {
+      "query": "Как сочетается любовь Бога с адскими мучениями?",
+      "source": "https://azbyka.ru/vopros/kak-sochetaetsya-lyubov-boga-s-adskimi-mucheniyami/",
+      "group": "apologetics",
+      "refs": [
+        "Matt.25.46",
+        "John.3.16",
+        "John.3.19"
+      ]
+    },
+    {
+      "query": "Что делать, если не могу исполнить обет Богу?",
+      "source": "https://azbyka.ru/vopros/chto-delat-esli-ne-mogu-ispolnit-obet-bogu/",
+      "group": "ethics",
+      "refs": [
+        "Eccl.5.3",
+        "Deut.23.21"
+      ]
+    },
+    {
+      "query": "Почему после прочтения молитв на душе становится легче?",
+      "source": "https://azbyka.ru/vopros/pochemu-posle-prochtenija-molitv-na-dushe-stanovitsja-legche/",
+      "group": "life",
+      "refs": [
+        "Phil.4.6",
+        "Phil.4.7"
+      ]
+    },
+    {
+      "query": "Святой Дух сошёл на Христа в виде голубя или как голубь?",
+      "source": "https://azbyka.ru/vopros/svjatoj-duh-soshjol-na-hrista-v-vide-golubja-ili-kak-golub/",
+      "group": "verse",
+      "refs": [
+        "Matt.3.16",
+        "Luke.3.22",
+        "John.1.32"
+      ]
+    },
+    {
+      "query": "Выходить ли замуж за неверующего?",
+      "source": "https://azbyka.ru/vopros/vyhodit-li-zamuzh-za-neverujushhego/",
+      "group": "life",
+      "refs": [
+        "1Cor.7.39",
+        "2Cor.6.14"
+      ]
+    },
+    {
+      "query": "Грех ли взять брошенное имущество?",
+      "source": "https://azbyka.ru/vopros/greh-li-vzjat-broshennoe-imushhestvo/",
+      "group": "ethics",
+      "refs": [
+        "Deut.22.3",
+        "Exod.23.4"
+      ]
+    },
+    {
+      "query": "Грех ли формально развестись в ЗАГСе, чтобы обмануть банк?",
+      "source": "https://azbyka.ru/vopros/greh-li-formalno-razvestis-v-zagse-chtoby-obmanut-bank/",
+      "group": "ethics",
+      "refs": [
+        "Eph.4.25",
+        "Lev.19.11"
+      ]
+    },
+    {
+      "query": "Почему о воскрешении Лазаря пишет только евангелист Иоанн?",
+      "source": "https://azbyka.ru/vopros/pochemu-o-voskreshenii-lazarja-pishet-tolko-evangelist-ioann/",
+      "group": "verse",
+      "refs": [
+        "John.11.43",
+        "John.11.44",
+        "John.20.30"
+      ]
+    },
+    {
+      "query": "Для чего Бог отдал Своего Сына на крест?",
+      "source": "https://azbyka.ru/vopros/dlja-chego-bog-otdal-svoego-syna-na-krest/",
+      "group": "faith",
+      "refs": [
+        "John.3.16",
+        "Rom.5.8"
+      ]
+    },
+    {
+      "query": "Зачем Бог создаёт душу человека, зная, что тот её погубит?",
+      "source": "https://azbyka.ru/vopros/zachem-bog-sozdajot-dushu-cheloveka-znaja-chto-tot-ejo-pogubit/",
+      "group": "philosophy",
+      "refs": [
+        "Ezek.18.32",
+        "1Tim.2.4",
+        "2Pet.3.9"
+      ]
+    },
+    {
+      "query": "Равномерна ли любовь Бога ко всем людям?",
+      "source": "https://azbyka.ru/vopros/ravnomerna-li-ljubov-boga-ko-vsem-ljudjam/",
+      "group": "faith",
+      "refs": [
+        "Matt.5.45",
+        "Rom.2.11"
+      ]
+    },
+    {
+      "query": "Что значит «Христос разорил ад»?",
+      "source": "https://azbyka.ru/vopros/chto-znachit-xristos-razoril-ad/",
+      "group": "faith",
+      "refs": [
+        "1Pet.3.19",
+        "Heb.2.14",
+        "Rev.1.18"
+      ]
+    },
+    {
+      "query": "Грех ли жениться на разведённой?",
+      "source": "https://azbyka.ru/vopros/greh-li-zhenitsja-na-razvedjonnoj/",
+      "group": "ethics",
+      "refs": [
+        "Matt.5.32",
+        "Matt.19.9"
+      ]
+    },
+    {
+      "query": "Нужно ли просить прощения за греховные помыслы?",
+      "source": "https://azbyka.ru/vopros/nuzhno-li-prosit-proshhenija-za-grehovnye-pomysly/",
+      "group": "ethics",
+      "refs": [
+        "Matt.5.28",
+        "Mark.7.21"
+      ]
+    },
+    {
+      "query": "Одному ли Богу молятся христиане и мусульмане?",
+      "source": "https://azbyka.ru/vopros/odnomu-li-bogu-moljatsja-hristiane-i-musulmane/",
+      "group": "comparison",
+      "refs": [
+        "Deut.6.4",
+        "John.17.3",
+        "1John.2.23"
+      ]
+    },
+    {
+      "query": "Какие дела милосердия больше нужны в настоящее время?",
+      "source": "https://azbyka.ru/vopros/kakie-dela-miloserdija-bolshe-nuzhny-v-nastojashhee-vremja/",
+      "group": "implicit",
+      "refs": [
+        "Matt.25.35",
+        "Matt.25.36",
+        "Jas.2.16"
+      ]
+    },
+    {
+      "query": "Как долго можно прощать и снова доверять мужу?",
+      "source": "https://azbyka.ru/vopros/kak-dolgo-mozhno-proshhat-i-snova-doveryat-muzhu/",
+      "group": "compound",
+      "refs": [
+        "Matt.18.22",
+        "Luke.17.3",
+        "Prov.14.15"
+      ]
+    },
+    {
+      "query": "Нарушает ли 3-ю заповедь упоминание Бога в песнях?",
+      "source": "https://azbyka.ru/vopros/narushaet-li-3-ju-zapoved-upominanie-boga-v-pesnjah/",
+      "group": "verse",
+      "refs": [
+        "Exod.20.7",
+        "Deut.5.11"
+      ]
+    },
+    {
+      "query": "Зачем нужны священники, если можно молиться самому?",
+      "source": "https://azbyka.ru/vopros/zachem-nuzhny-svjashhenniki-esli-mozhno-molitsja-samomu/",
+      "group": "compound",
+      "refs": [
+        "John.20.23",
+        "Jas.5.16",
+        "Matt.6.6"
+      ]
+    },
+    {
+      "query": "Можно ли верить в Иисуса Христа без принятия Христианства?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-verit-v-iisusa-hrista-bez-prinjatija-hristianstva/",
+      "group": "faith",
+      "refs": [
+        "John.14.15",
+        "Acts.2.42"
+      ]
+    },
+    {
+      "query": "Почему христиане являются атеистами в отношении всех богов, кроме одного?",
+      "source": "https://azbyka.ru/vopros/pochemu-hristiane-javljajutsja-ateistami-v-otnoshenii-vseh-bogov-krome-odnogo/",
+      "group": "comparison",
+      "refs": [
+        "1Cor.8.4",
+        "1Cor.8.6",
+        "Deut.6.4"
+      ]
+    },
+    {
+      "query": "Как Бог мог умереть на кресте?",
+      "source": "https://azbyka.ru/vopros/kak-bog-mog-umeret-na-kreste/",
+      "group": "apologetics",
+      "refs": [
+        "John.1.14",
+        "Phil.2.8",
+        "Heb.2.14"
+      ]
+    },
+    {
+      "query": "Почему апостол Павел не говорил об аморальности рабства?",
+      "source": "https://azbyka.ru/vopros/pochemu-apostol-pavel-ne-govoril-ob-amoralnosti-rabstva/",
+      "group": "apologetics",
+      "refs": [
+        "Phlm.1.16",
+        "Gal.3.28",
+        "1Cor.7.21"
+      ]
+    },
+    {
+      "query": "Не могла ли жизнь Иисуса Христа обрасти легендами?",
+      "source": "https://azbyka.ru/vopros/ne-mogla-li-zhizn-iisusa-hrista-obrasti-legendami/",
+      "group": "apologetics",
+      "refs": [
+        "Luke.1.2",
+        "2Pet.1.16",
+        "1Cor.15.6"
+      ]
+    },
+    {
+      "query": "Какой смысл молиться, если Бог всегда лучше знает, что нам надо?",
+      "source": "https://azbyka.ru/vopros/kakoj-smysl-molitsja-esli-bog-vsegda-luchshe-znaet-chto-nam-nado/",
+      "group": "compound",
+      "refs": [
+        "Matt.6.8",
+        "Matt.6.9",
+        "Phil.4.6"
+      ]
+    },
+    {
+      "query": "Спасётся ли не верующий во Христа не по злой воле, а по искреннему заблуждению?",
+      "source": "https://azbyka.ru/vopros/spasjotsja-li-ne-verujushhij-vo-hrista-ne-po-zloj-vole-a-po-iskrennemu-zabluzhdeniju/",
+      "group": "philosophy",
+      "refs": [
+        "Rom.2.14",
+        "Rom.2.15",
+        "Luke.12.48"
+      ]
+    },
+    {
+      "query": "Если Бог заботится о мире, то почему в Африке дети голодают?",
+      "source": "https://azbyka.ru/vopros/esli-bog-zabotitsja-o-mire-to-pochemu-v-afrike-deti-golodajut/",
+      "group": "compound",
+      "refs": [
+        "Matt.25.35",
+        "Jas.2.16",
+        "Matt.14.16"
+      ]
+    },
+    {
+      "query": "Если Христос отправит неверующих на вечную муку, то как можно называть Его любящим?",
+      "source": "https://azbyka.ru/vopros/esli-hristos-otpravit-neverujushhih-na-vechnuju-muku-to-kak-mozhno-nazyvat-ego-ljubjashhim/",
+      "group": "apologetics",
+      "refs": [
+        "John.3.17",
+        "John.3.19",
+        "Matt.25.46"
+      ]
+    },
+    {
+      "query": "Как можно в наше время буквально верить в то, что Христос воскрес из мертвых?",
+      "source": "https://azbyka.ru/vopros/kak-mozhno-v-nashe-vremja-bukvalno-verit-v-to-chto-hristos-voskres-iz-mertvyh/",
+      "group": "apologetics",
+      "refs": [
+        "1Cor.15.6",
+        "1Cor.15.14",
+        "John.20.27"
+      ]
+    },
+    {
+      "query": "Можно ли христианину бросать жребий?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-hristianinu-brosat-zhrebij/",
+      "group": "ethics",
+      "refs": [
+        "Acts.1.26",
+        "Prov.16.33"
+      ]
+    },
+    {
+      "query": "Можно ли христианину верить Новому Завету, но не верить в Ветхому?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-hristianinu-verit-novomu-zavetu-no-ne-verit-v-vethomu/",
+      "group": "apologetics",
+      "refs": [
+        "Matt.5.17",
+        "Luke.24.27",
+        "John.5.46"
+      ]
+    },
+    {
+      "query": "Зачем распятым вместе со Христом переламывали ноги?",
+      "source": "https://azbyka.ru/vopros/zachem-raspjatym-vmeste-so-hristom-perelamyvali-nogi/",
+      "group": "verse",
+      "refs": [
+        "John.19.31",
+        "John.19.32",
+        "John.19.33"
+      ]
+    },
+    {
+      "query": "Грех ли отравить бездомных собак?",
+      "source": "https://azbyka.ru/vopros/greh-li-otravit-bezdomnyh-sobak/",
+      "group": "ethics",
+      "refs": [
+        "Prov.12.10"
+      ]
+    },
+    {
+      "query": "Как обратиться в христианскую веру?",
+      "source": "https://azbyka.ru/vopros/kak-obratitsja-v-hristianskuju-veru/",
+      "group": "life",
+      "refs": [
+        "Acts.2.38",
+        "Rom.10.9"
+      ]
+    },
+    {
+      "query": "Знал ли Бог до создания мира о будущем падении Адама и Евы?",
+      "source": "https://azbyka.ru/vopros/znal-li-bog-do-sozdanija-mira-o-budushhem-padenii-adama-i-evy/",
+      "group": "philosophy",
+      "refs": [
+        "1Pet.1.20",
+        "Eph.1.4"
+      ]
+    },
+    {
+      "query": "Где пребывали души праведников до распятия Христа?",
+      "source": "https://azbyka.ru/vopros/gde-prebyvali-dushi-pravednikov-do-raspjatija-hrista/",
+      "group": "faith",
+      "refs": [
+        "Luke.16.22",
+        "Luke.16.26"
+      ]
+    },
+    {
+      "query": "Почему христиане едят свинину?",
+      "source": "https://azbyka.ru/vopros/pochemu-hristiane-edjat-svininu/",
+      "group": "comparison",
+      "refs": [
+        "Mark.7.19",
+        "Acts.10.15",
+        "1Tim.4.4"
+      ]
+    },
+    {
+      "query": "Как доказать веру?",
+      "source": "https://azbyka.ru/vopros/kak-dokazat-veru/",
+      "group": "faith",
+      "refs": [
+        "Jas.2.18",
+        "Jas.2.26"
+      ]
+    },
+    {
+      "query": "Почему Христос называет зерно горчичное меньшим из всех семян на земле?",
+      "source": "https://azbyka.ru/vopros/pochemu-hristos-nazyvaet-zerno-gorchichnoe-menshim-iz-vseh-semjan-na-zemle/",
+      "group": "verse",
+      "refs": [
+        "Matt.13.32",
+        "Mark.4.31"
+      ]
+    },
+    {
+      "query": "Можно ли принять Крещение будучи неверующим?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-prinjat-kreshhenie-buduchi-neverujushhim/",
+      "group": "faith",
+      "refs": [
+        "Mark.16.16",
+        "Acts.8.37"
+      ]
+    },
+    {
+      "query": "Как совместить «Бог есть любовь» и Ветхий Завет?",
+      "source": "https://azbyka.ru/vopros/kak-sovmestit-bog-est-ljubov-i-vethij-zavet/",
+      "group": "apologetics",
+      "refs": [
+        "1John.4.8",
+        "Exod.34.6",
+        "Ps.102.8"
+      ]
+    },
+    {
+      "query": "Производит ли Бог бедствия?",
+      "source": "https://azbyka.ru/vopros/proizvodit-li-bog-bedstvija/",
+      "group": "philosophy",
+      "refs": [
+        "Amos.3.6",
+        "Isa.45.7",
+        "Jas.1.13"
+      ]
+    },
+    {
+      "query": "Есть ли случаи, когда Библия разрешает разводиться?",
+      "source": "https://azbyka.ru/vopros/est-li-sluchai-kogda-biblija-razreshaet-razvoditsja/",
+      "group": "ethics",
+      "refs": [
+        "Matt.19.9",
+        "Matt.5.32",
+        "1Cor.7.15"
+      ]
+    },
+    {
+      "query": "Грех ли держать дома денежную жабу и снимать порчу?",
+      "source": "https://azbyka.ru/vopros/greh-li-derzhat-doma-denezhnuju-zhabu-i-snimat-porchu/",
+      "group": "ethics",
+      "refs": [
+        "Deut.18.10",
+        "Deut.18.11"
+      ]
+    },
+    {
+      "query": "Можно ли отменить обет Богу?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-otmenit-obet-bogu/",
+      "group": "ethics",
+      "refs": [
+        "Num.30.3",
+        "Deut.23.21"
+      ]
+    },
+    {
+      "query": "Как молиться за некрещёного?",
+      "source": "https://azbyka.ru/vopros/kak-molitsja-za-nekreshhjonogo/",
+      "group": "life",
+      "refs": [
+        "1Tim.2.1",
+        "1Tim.2.4"
+      ]
+    },
+    {
+      "query": "Правда ли, что если искупаться на Чистый четверг, то прощаются грехи?",
+      "source": "https://azbyka.ru/vopros/pravda-li-chto-esli-iskupatsja-na-chistyj-chetverg-to-proshhajutsja-grehi/",
+      "group": "faith",
+      "refs": [
+        "1John.1.9",
+        "Acts.3.19"
+      ]
+    },
+    {
+      "query": "Грех ли наказывать детей?",
+      "source": "https://azbyka.ru/vopros/greh-li-nakazyvat-detej/",
+      "group": "ethics",
+      "refs": [
+        "Eph.6.4",
+        "Col.3.21"
+      ]
+    },
+    {
+      "query": "Молиться ли дома в платке?",
+      "source": "https://azbyka.ru/vopros/molitsya-li-doma-v-platke/",
+      "group": "verse",
+      "refs": [
+        "1Cor.11.5",
+        "1Cor.11.13"
+      ]
+    },
+    {
+      "query": "Как читать Библию дома?",
+      "source": "https://azbyka.ru/vopros/kak-chitat-bibliju-doma/",
+      "group": "life",
+      "refs": [
+        "Acts.17.11",
+        "2Tim.3.16"
+      ]
+    },
+    {
+      "query": "Можно ли молиться о деньгах?",
+      "source": "https://azbyka.ru/vopros/mozhno-li-molitsja-o-dengah/",
+      "group": "life",
+      "refs": [
+        "Matt.6.11",
+        "Jas.4.3",
+        "Matt.6.33"
+      ]
+    },
+    {
+      "query": "Почему верующие не двигают горы?",
+      "source": "https://azbyka.ru/vopros/pochemu-verujushhie-ne-dvigajut-gory/",
+      "group": "verse",
+      "refs": [
+        "Matt.17.20",
+        "Mark.11.23"
+      ]
+    },
+    {
+      "query": "Откуда взялось зло, если Бог его не творил?",
+      "source": "https://azbyka.ru/vopros/otkuda-vzyalos-zlo-esli-bog-ego-ne-tvoril/",
+      "group": "philosophy",
+      "refs": [
+        "Jas.1.13",
+        "Jas.1.14",
+        "John.8.44"
+      ]
+    },
+    {
+      "query": "Почему Бог не запретит зло?",
+      "source": "https://azbyka.ru/vopros/pochemu-bog-ne-zapretit-zlo/",
+      "group": "philosophy",
+      "refs": [
+        "Matt.13.29",
+        "Matt.13.30",
+        "2Pet.3.9"
+      ]
+    },
+    {
+      "query": "Зачем Бог сотворил людей, с какой целью?",
+      "source": "https://azbyka.ru/vopros/zachem-bog-sotvoril-ljudej-s-kakoj-celju/",
+      "group": "philosophy",
+      "refs": [
+        "Gen.1.26",
+        "Gen.1.27",
+        "Isa.43.7"
+      ]
+    },
+    {
+      "query": "Крестил ли Иисус Христос?",
+      "source": "https://azbyka.ru/vopros/krestil-li-iisus-hristos/",
+      "group": "verse",
+      "refs": [
+        "John.4.2",
+        "John.3.22"
+      ]
+    },
+    {
+      "query": "Почему в Евангелиях иногда по-разному передаются слова Христа?",
+      "source": "https://azbyka.ru/vopros/pochemu-v-evangeliyah-inogda-po-raznomu-peredayutsya-slova-hrista/",
+      "group": "apologetics",
+      "refs": [
+        "Luke.1.3",
+        "John.20.30"
+      ]
+    },
+    {
+      "query": "Из чего Бог сотворил мир?",
+      "source": "https://azbyka.ru/vopros/iz-chego-bog-sotvoril-mir/",
+      "group": "faith",
+      "refs": [
+        "Heb.11.3",
+        "Gen.1.1"
+      ]
+    },
+    {
+      "query": "Если Христос принес свободу, то зачем столько запретов?",
+      "source": "https://azbyka.ru/vopros/esli-hristos-prines-svobodu-to-zachem-stolko-zapretov/",
+      "group": "philosophy",
+      "refs": [
+        "Gal.5.13",
+        "John.8.34",
+        "John.8.36"
+      ]
+    },
+    {
+      "query": "Как Бог мог повелеть принести в жертву человека?",
+      "source": "https://azbyka.ru/vopros/kak-bog-mog-povelet-prinesti-v-zhertvu-cheloveka/",
+      "group": "verse",
+      "refs": [
+        "Gen.22.1",
+        "Gen.22.12"
+      ]
+    },
+    {
+      "query": "Правда ли, что дети расплачиваются за грехи своих родителей?",
+      "source": "https://azbyka.ru/vopros/pravda-li-chto-deti-rasplachivajutsja-za-grehi-svoih-roditelej/",
+      "group": "ethics",
+      "refs": [
+        "Ezek.18.20",
+        "John.9.3",
+        "Deut.24.16"
+      ]
+    },
+    {
+      "query": "Если Иисус – Бог, то как Бог превознес Его?",
+      "source": "https://azbyka.ru/vopros/esli-iisus-bog-to-kak-bog-prevoznes-ego/",
+      "group": "verse",
+      "refs": [
+        "Phil.2.6",
+        "Phil.2.8",
+        "Phil.2.9"
+      ]
+    },
+    {
+      "query": "Если верить в Бога, но не быть крещённым, можно ли спастись?",
+      "source": "https://azbyka.ru/vopros/esli-verit-v-boga-no-ne-byt-kreshhyonnym-mozhno-li-spastis/",
+      "group": "compound",
+      "refs": [
+        "John.3.5",
+        "Mark.16.16",
+        "Luke.23.43"
+      ]
+    },
+    {
+      "query": "Разве пугать людей адом – это проявление любви и милосердия?",
+      "source": "https://azbyka.ru/vopros/razve-pugat-lyudej-adom-eto-proyavlenie-lyubvi-i-miloserdiya/",
+      "group": "implicit",
+      "refs": [
+        "1John.4.18",
+        "Rom.2.4"
+      ]
+    },
+    {
+      "query": "Почему апостолы собирали подаяния со всех церквей и отправляли их только в Иерусалим?",
+      "source": "https://azbyka.ru/vopros/pochemu-apostoly-sobirali-podayaniya-so-vseh-czerkvej-i-otpravlyali-ih-tolko-v-ierusalim/",
+      "group": "verse",
+      "refs": [
+        "Rom.15.26",
+        "Rom.15.27",
+        "1Cor.16.3"
+      ]
+    },
+    {
+      "query": "Мера страдания от скорбей определяется мерой личного греха?",
+      "source": "https://azbyka.ru/vopros/mera-stradaniya-ot-skorbej-opredelyaetsya-meroj-lichnogo-greha/",
+      "group": "philosophy",
+      "refs": [
+        "John.9.3",
+        "Luke.13.2",
+        "Job.1.8"
+      ]
+    },
+    {
+      "query": "Как помочь людям с глубокой обидой на Бога?",
+      "source": "https://azbyka.ru/vopros/kak-pomoch-lyudyam-s-glubokoj-obidoj-na-boga/",
+      "group": "life",
+      "refs": [
+        "Ps.21.2",
+        "Rom.12.15"
+      ]
+    },
+    {
+      "query": "Почему Бог допускает гибель невинных детей?",
+      "source": "https://azbyka.ru/vopros/pochemu-bog-dopuskaet-gibel-nevinnyh-detej/",
+      "group": "life",
+      "refs": [
+        "Luke.13.4",
+        "John.9.3"
+      ]
+    },
+    {
+      "query": "Как понять слова Господа: «Возьми свой Крест и следуй за Мной»?",
+      "source": "https://azbyka.ru/vopros/kak-ponyat-slova-gospoda-vozmi-svoj-krest-i-sleduj-za-mnoj/",
+      "group": "verse",
+      "refs": [
+        "Matt.16.24",
+        "Luke.9.23",
+        "Mark.8.34"
+      ]
+    },
+    {
+      "query": "Если Бог есть Любовь, то почему Он устроил Всемирный Потоп?",
+      "source": "https://azbyka.ru/vopros/esli-bog-est-ljubov-to-pochemu-on-ustroil-vsemirnyj-potop/",
+      "group": "compound",
+      "refs": [
+        "Gen.6.5",
+        "Gen.6.6",
+        "1John.4.8"
+      ]
+    },
+    {
+      "query": "В соцсетях читаю, что Бог судит строго. Страх ада. Что делать?",
+      "source": "https://foma.ru/v-soczsetyah-chitayu-chto-bog-sudit-strogo-strah-ada-chto-delat.html",
+      "group": "life",
+      "refs": [
+        "1John.4.18",
+        "John.3.17"
+      ]
+    },
+    {
+      "query": "Как Церковь понимает состояние душ после смерти?",
+      "source": "https://foma.ru/kak-czerkov-ponimaet-sostoyanie-dush-posle-smerti.html",
+      "group": "faith",
+      "refs": [
+        "Luke.16.22",
+        "Phil.1.23"
+      ]
+    },
+    {
+      "query": "Бог - важнее родных детей?",
+      "source": "https://foma.ru/bog-vazhnee-rodnyix-detej.html",
+      "group": "life",
+      "refs": [
+        "Matt.10.37",
+        "1Tim.5.8"
+      ]
+    },
+    {
+      "query": "Как правильно понимать заповедь о любви к врагам?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-pravilno-ponimat-zapoved-o-lyubvi-k-vragam/",
+      "group": "ethics",
+      "refs": [
+        "Matt.5.44",
+        "Luke.6.27",
+        "Rom.12.20"
+      ]
+    },
+    {
+      "query": "Может ли Бог стать плохим?",
+      "source": "https://www.pravmir.ru/vopros-otvet/mozhet-li-bog-stat-plohim/",
+      "group": "philosophy",
+      "refs": [
+        "Jas.1.17",
+        "Num.23.19"
+      ]
+    },
+    {
+      "query": "Наказывает ли Бог детей за грехи родителей?",
+      "source": "https://www.pravmir.ru/vopros-otvet/nakazyivaet-li-bog-detey-za-grehi-roditeley/",
+      "group": "ethics",
+      "refs": [
+        "Ezek.18.20",
+        "Deut.24.16",
+        "John.9.3"
+      ]
+    },
+    {
+      "query": "Какова позиция Церкви о душе животных?",
+      "source": "https://foma.ru/kakova-pozicziya-czerkvi-o-dushe-zhivotnyh.html",
+      "group": "faith",
+      "refs": [
+        "Eccl.3.21",
+        "Gen.1.24"
+      ]
+    },
+    {
+      "query": "Почему христиане должны мало говорить?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-hristiane-dolzhnyi-malo-govorit/",
+      "group": "ethics",
+      "refs": [
+        "Jas.1.19",
+        "Prov.10.19",
+        "Matt.12.36"
+      ]
+    },
+    {
+      "query": "Христос разрушил ад или только спустился туда, чтобы вывести праведников?",
+      "source": "https://www.pravmir.ru/vopros-otvet/hristos-razrushil-ad-ili-tolko-spustilsya-tuda-chtobyi-vyivesti-pravednikov/",
+      "group": "faith",
+      "refs": [
+        "1Pet.3.19",
+        "Heb.2.14",
+        "Rev.1.18"
+      ]
+    },
+    {
+      "query": "Почему у тела воскресшего Христа остались раны?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-u-tela-voskresshego-hrista-ostalis-ranyi/",
+      "group": "verse",
+      "refs": [
+        "John.20.27",
+        "Luke.24.39"
+      ]
+    },
+    {
+      "query": "В чем смысл исповеди?",
+      "source": "https://www.pravmir.ru/vopros-otvet/v-chem-smyisl-ispovedi/",
+      "group": "faith",
+      "refs": [
+        "1John.1.9",
+        "Jas.5.16",
+        "John.20.23"
+      ]
+    },
+    {
+      "query": "Где заканчивается воля человека и начинается воля Господа Бога?",
+      "source": "https://www.pravmir.ru/vopros-otvet/gde-zakanchivaetsya-volya-cheloveka-i-nachinaetsya-volya-gospoda-boga/",
+      "group": "philosophy",
+      "refs": [
+        "Phil.2.13",
+        "Deut.30.19"
+      ]
+    },
+    {
+      "query": "Почему неверующие люди лучше тех, кто ходит в храм?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-neveruyushhie-lyudi-luchshe-teh-kto-hodit-v-hram/",
+      "group": "life",
+      "refs": [
+        "Rom.2.14",
+        "Matt.7.21"
+      ]
+    },
+    {
+      "query": "Чем отличаются друг от друга заповеди Бога, Моисея, Христа?",
+      "source": "https://www.pravmir.ru/vopros-otvet/chem-otlichayutsya-drug-ot-druga-zapovedi-boga-moiseya-hrista/",
+      "group": "compound",
+      "refs": [
+        "Matt.5.17",
+        "Matt.22.40",
+        "John.13.34"
+      ]
+    },
+    {
+      "query": "В чем справедливость, если достаточно покаяться — и совершенное тобой зло будет прощено?",
+      "source": "https://www.pravmir.ru/vopros-otvet/v-chem-spravedlivost-esli-dostatochno-pokayatsya-i-sovershennoe-toboy-zlo-budet-proshheno/",
+      "group": "philosophy",
+      "refs": [
+        "Luke.19.8",
+        "Luke.19.9",
+        "Ezek.18.21"
+      ]
+    },
+    {
+      "query": "Что такое «достойные плоды покаяния»?",
+      "source": "https://www.pravmir.ru/vopros-otvet/chto-takoe-dostoynyie-plodyi-pokayaniya/",
+      "group": "verse",
+      "refs": [
+        "Matt.3.8",
+        "Luke.3.8",
+        "Luke.3.11"
+      ]
+    },
+    {
+      "query": "Почему Бог допускает войны и терроризм?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-bog-dopuskaet-voynyi-i-terrorizm/",
+      "group": "philosophy",
+      "refs": [
+        "Jas.4.1",
+        "Matt.24.6"
+      ]
+    },
+    {
+      "query": "Возможен ли брак между христианином и мусульманкой?",
+      "source": "https://www.pravmir.ru/vopros-otvet/vozmozhen-li-brak-mezhdu-xristianinom-i-musulmankoj/",
+      "group": "comparison",
+      "refs": [
+        "1Cor.7.39",
+        "2Cor.6.14",
+        "1Cor.7.12"
+      ]
+    },
+    {
+      "query": "Если Бог не может «насильно» спасти душу человека и отвратить его от зла, значит Он не всемогущ?",
+      "source": "https://www.pravmir.ru/vopros-otvet/esli-bog-ne-mozhet-nasilno-spasti-dushu-cheloveka-i-otvratit-ego-ot-zla-znachit-on-ne-vsemogushh/",
+      "group": "philosophy",
+      "refs": [
+        "Matt.23.37",
+        "Rev.3.20"
+      ]
+    },
+    {
+      "query": "Боюсь доверить жизнь Богу. Как быть?",
+      "source": "https://foma.ru/boyus-doverit-zhizn-bogu-kak-byt.html",
+      "group": "life",
+      "refs": [
+        "Prov.3.5",
+        "1Pet.5.7"
+      ]
+    },
+    {
+      "query": "Как правильно общаться с родственниками — неверующими и мусульманами?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-pravilno-obshhatsya-s-rodstvennikami-neveruyushhimi-i-musulmanami/",
+      "group": "comparison",
+      "refs": [
+        "1Pet.3.15",
+        "Col.4.6",
+        "Rom.12.18"
+      ]
+    },
+    {
+      "query": "Как выражать свою точку зрения в беседе с неверующими?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-vyrazhat-svoyu-tochku-zreniya-v-besede-s-neveruyushhimi/",
+      "group": "life",
+      "refs": [
+        "1Pet.3.15",
+        "Col.4.6",
+        "2Tim.2.24"
+      ]
+    },
+    {
+      "query": "Правда ли, что верующий человек должен либо создать семью, либо уйти в монастырь?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pravda-li-chto-chelovek-dolzhen-libo-sozdat-semyu-libo-uyti-v-monastyir/",
+      "group": "life",
+      "refs": [
+        "1Cor.7.7",
+        "1Cor.7.8",
+        "Matt.19.12"
+      ]
+    },
+    {
+      "query": "Как правильно исповедовать Христа перед людьми, чтобы быть неназойливым и не делать это напоказ?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-pravilno-ispovedovat-hrista-pered-lyudmi-chtobyi-byit-nenazoylivyim-i-ne-delat-eto-napokaz/",
+      "group": "compound",
+      "refs": [
+        "Matt.10.32",
+        "Matt.6.1",
+        "1Pet.3.15"
+      ]
+    },
+    {
+      "query": "Для чего человеку ангел-хранитель, если с ним Сам Господь во все дни?",
+      "source": "https://www.pravmir.ru/vopros-otvet/dlya-chego-cheloveku-angel-hranitel-esli-s-nim-sam-gospod-vo-vse-dni/",
+      "group": "faith",
+      "refs": [
+        "Matt.18.10",
+        "Heb.1.14"
+      ]
+    },
+    {
+      "query": "Почему иконы не являются идолопоклонством?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-ikonyi-ne-yavlyayutsya-idolopoklonstvom/",
+      "group": "apologetics",
+      "refs": [
+        "Exod.25.18",
+        "John.1.14",
+        "Exod.20.4",
+        "Matt.4.10"
+      ]
+    },
+    {
+      "query": "Как дается обет Богу?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-daetsya-obet-bogu/",
+      "group": "ethics",
+      "refs": [
+        "Deut.23.21",
+        "Eccl.5.3"
+      ]
+    },
+    {
+      "query": "Можно ли молиться за других людей?",
+      "source": "https://www.pravmir.ru/vopros-otvet/mozhno-li-molitsya-za-drugih-lyudey/",
+      "group": "life",
+      "refs": [
+        "1Tim.2.1",
+        "Jas.5.16"
+      ]
+    },
+    {
+      "query": "Почему Господь называет Иоанна Крестителя Илией?",
+      "source": "https://www.pravmir.ru/vopros-otvet/pochemu-gospod-nazyivaet-ioanna-krestitelya-iliey/",
+      "group": "verse",
+      "refs": [
+        "Matt.11.14",
+        "Matt.17.12",
+        "Luke.1.17"
+      ]
+    },
+    {
+      "query": "Каким образом жёны-мироносицы собирались умащивать тело Христа, если оно было обвито плащаницей?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kakim-obrazom-zhyonyi-mironositsyi-sobiralis-umashhivat-telo-hrista-esli-ono-byilo-obvito-plashhanitsey/",
+      "group": "verse",
+      "refs": [
+        "Mark.16.1",
+        "John.19.40",
+        "Luke.23.56"
+      ]
+    },
+    {
+      "query": "Как видеть образ Христа в людях?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kak-videt-obraz-hrista-v-lyudyah/",
+      "group": "life",
+      "refs": [
+        "Matt.25.40",
+        "Matt.25.45"
+      ]
+    },
+    {
+      "query": "Когда появилось христианство?",
+      "source": "https://www.pravmir.ru/vopros-otvet/kogda-poyavilos-hristianstvo/",
+      "group": "verse",
+      "refs": [
+        "Acts.11.26",
+        "Acts.2.41"
+      ]
+    }
+  ]
+}

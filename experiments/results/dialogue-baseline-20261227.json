@@ -1,0 +1,51 @@
+{
+  "count": 124,
+  "k": 5,
+  "sha256": "21ca8c521386d6e03e1cb8385dfc96772dd1dcce39e9f14020f8e1e465d6452d",
+  "results": {
+    "bm25": {
+      "hit": 0.1371,
+      "precision": 0.0371,
+      "recall": 0.07527,
+      "mrr": 0.11559,
+      "ndcg": 0.07844,
+      "p50ms": 0.46,
+      "p95ms": 6.4
+    },
+    "e5": {
+      "hit": 0.09677,
+      "precision": 0.02258,
+      "recall": 0.04435,
+      "mrr": 0.05901,
+      "ndcg": 0.03925,
+      "p50ms": 93.5,
+      "p95ms": 197.8
+    },
+    "local": {
+      "hit": 0.20161,
+      "precision": 0.05806,
+      "recall": 0.11223,
+      "mrr": 0.14812,
+      "ndcg": 0.10726,
+      "p50ms": 24.59,
+      "p95ms": 45.96,
+      "answers": 0,
+      "verses": 844,
+      "exact": 844,
+      "linkedCommentaryHits": 13
+    },
+    "v3": {
+      "hit": 0.30645,
+      "precision": 0.09677,
+      "recall": 0.19892,
+      "mrr": 0.2297,
+      "ndcg": 0.18147,
+      "p50ms": 135.24,
+      "p95ms": 233.76,
+      "answers": 0,
+      "verses": 575,
+      "exact": 575,
+      "linkedCommentaryHits": 21
+    }
+  }
+}
