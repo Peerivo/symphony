@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "azbyka-qa",
+      "url": "https://azbyka.ru/vopros/",
+      "host": "azbyka.ru",
+      "pathPattern": "^/vopros/[^/]+/$"
+    },
+    {
+      "id": "foma-qa",
+      "url": "https://foma.ru/prostyie-voprosyi",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$",
+      "discoverPattern": "^/prostyie-voprosyi/voprosyi?-svya(?:sch|shh)enniku-[a-z0-9-]+$"
+    },
+    {
+      "id": "foma-faith",
+      "url": "https://foma.ru/prostyie-voprosyi/voprosy-svyaschenniku-o-vere-i-blagochestii",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    },
+    {
+      "id": "foma-conflict",
+      "url": "https://foma.ru/prostyie-voprosyi/voprosy-svyaschenniku-o-konfliktah",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    },
+    {
+      "id": "foma-answers",
+      "url": "https://foma.ru/prostyie-voprosyi/vopros-otvet",
+      "host": "foma.ru",
+      "pathPattern": "^/[^/]+\\.html$"
+    },
+    {
+      "id": "pravmir-qa",
+      "host": "www.pravmir.ru",
+      "url": "https://www.pravmir.ru/vopros-otvet/",
+      "pathPattern": "^/vopros-otvet/[a-z0-9-]+/$",
+      "discoverPattern": "^/vopros-otvet/category/(?:uchenie-cerkvi|chelovek)/(?:[a-z0-9-]+/){0,3}$"
+    }
+  ]
+}

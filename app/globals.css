@@ -147,3 +147,55 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .ps-feedback{flex-basis:100%;text-align:center;line-height:1.6}.ps-feedback a{font-weight:600;overflow-wrap:anywhere}
 
 .ps-candidate-notice{margin:12px 0 6px;color:var(--muted);font:13px/1.5 system-ui}
+
+/* Search v1. Keep the text and primary touch targets at reading size. */
+.public-symphony{padding-block:12px 14px}
+.public-symphony .ps-header{padding-bottom:10px}
+.ps-hero{padding:26px 0 18px}
+.public-symphony .ps-kicker{margin:0 0 6px}
+.public-symphony .ps-hero h1{margin:5px 0 8px}
+.public-symphony .ps-lead{margin-bottom:13px;line-height:1.4}
+.public-symphony .ps-search{margin-bottom:7px}
+.public-symphony .ps-hint{margin-bottom:9px}
+.ps-examples{gap:6px}
+.ps-message:empty,.ps-results:empty{margin:0;min-height:0}
+.ps-intro{margin:0 auto;padding:12px 0}
+.ps-intro>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 10px;padding:3px 10px}
+.public-symphony .ps-intro h2{margin:0}
+.ps-intro p{grid-column:2}
+.ps-footer{padding:12px 0 0;gap:6px 16px}
+.ps-has-results .ps-hero{padding:12px 0}
+.ps-has-results .ps-hero h1,.ps-has-results .ps-examples{display:none}
+.ps-has-results .ps-search{margin-bottom:0}
+.ps-result-head h2{overflow-wrap:anywhere;margin:3px 0 8px}
+.ps-panel{padding:11px 15px;margin:6px 0}
+.ps-results{margin-bottom:14px}
+.ps-tabs{margin-top:10px;padding-bottom:5px}
+.ps-result-section>h3{margin:10px 0 6px}
+.public-symphony .ps-verse blockquote{margin:5px 0;line-height:1.5}
+.ps-answer-refs a.ps-inline{border-radius:6px;text-decoration:none}
+.ps-answer-refs a.ps-inline:hover{text-decoration:underline}
+@media(max-width:650px){
+ .public-symphony{padding:10px 13px 14px}
+ .public-symphony .ps-header{gap:6px}
+ .ps-brand{gap:6px}
+ .ps-hero{padding:18px 0 14px}
+ .public-symphony .ps-lead{font-size:16px}
+ .ps-intro{padding:0;gap:0}
+ .ps-intro>div{padding:9px 2px;row-gap:2px}
+ .ps-panel{padding:10px 11px}
+ .ps-verse-tools>span{width:auto}
+ .public-symphony .ps-tabs button{padding:6px 7px}
+ .ps-tabs{gap:3px}
+ .ps-tabs span{margin-left:4px}
+ .ps-footer{gap:5px 12px}
+ .ps-link-row{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:360px){
+ .ps-brand small{letter-spacing:.07em}
+ .ps-header nav{gap:6px}
+ .public-symphony .ps-kicker{letter-spacing:.12em;font-size:10px}
+ .public-symphony .ps-search button{padding:0 10px}
+ .public-symphony .ps-search button span{display:none}
+ .public-symphony .ps-tabs button{padding-inline:4px;font-size:11px}
+}

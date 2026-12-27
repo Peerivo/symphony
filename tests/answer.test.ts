@@ -39,3 +39,10 @@ test("configured provider is disabled by default, bounded and never accepts visi
  });
  assert.ok(model);assert.equal((await synthesize("question",[base],model)).status,"DRAFT_AI");
 });
+
+test("typographic space equivalence restores the original citation without accepting changed words",()=>{
+ const e={...base,text:"Любите\u00a0врагов\u202fваших."};
+ const make=(quote:string)=>({statements:[{text:"Test",citations:[{evidenceId:e.id,quote}]}]});
+ assert.equal(validateSynthesis(make("Любите врагов ваших."),[e])?.[0].citations[0].quote,e.text);
+ for(const quote of ["Любите друзей ваших.","Любите  врагов ваших.","Любите врагов ваших!"])assert.equal(validateSynthesis(make(quote),[e]),null);
+});

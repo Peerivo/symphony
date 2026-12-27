@@ -1,3 +1,4 @@
+import summaries from "../fixtures/patristic/section-summaries-v1.json";
 import daily from "../fixtures/patristic/feofan-1881/sections.json";
 import dailyRights from "../fixtures/patristic/feofan-1881/grants.json";
 import type {Evidence} from "./research";
@@ -14,6 +15,40 @@ const grantById=new Map([...sermonRights.grants,...dailyRights.grants].map(g=>[g
 function allowed(s:Section){
  const g=grantById.get(s.id);
  return !!g&&g.status==="PUBLIC_DOMAIN"&&g.store&&g.index&&g.display&&g.model&&g.author===s.author&&g.work===s.work&&g.edition===s.edition&&g.url===s.url&&g.sha256===s.sha256&&sha(s.text)===s.sha256;
+}
+const summaryById=new Map(summaries.records.map(r=>[r.sectionId,r]));
+/** Derived draft only; never use as a verbatim quotation or evidence. */
+export function patristicSectionSummary(id:string){
+ const s=sections.find(x=>x.id===id),r=summaryById.get(id);
+ if(!s||!r||!allowed(s)||r.sourceSha256!==s.sha256||r.status!=="DRAFT"||!r.summary.trim()||r.summary.length>400)return null;
+ return {text:r.summary,status:"DRAFT" as const,sourceSha256:r.sourceSha256,method:r.method};
+}
+export function patristicSummaryCoverage(){
+ const eligible=sections.filter(allowed);
+ const ready=eligible.filter(s=>patristicSectionSummary(s.id)).length;
+ return {eligible:eligible.length,draftSummaries:ready,pending:eligible.length-ready};
+}
+/** Offline editorial jobs only; rights and checksums are checked before model input. */
+export function patristicSummarySources(){
+ return sections.filter(allowed).map(s=>({sectionId:s.id,sourceSha256:s.sha256,author:s.author,work:s.work,locator:s.locator,text:s.text}));
+}
+/** Search cached editorial thoughts; matches are navigation candidates, never quotations. */
+export function searchPatristicSummaries(queries:readonly string[],excluded:readonly string[]=[],limit=3){
+ const skip=new Set(excluded);
+ const docs=sections.flatMap(s=>{
+  if(skip.has(s.id))return [];
+  const summary=patristicSectionSummary(s.id);
+  return summary?[{section:s,summary,words:new Set(tokens(summary.text))}]:[];
+ });
+ const terms=[...new Set(queries.slice(0,7).flatMap(q=>{const parsed=prepareSearchQuery(q);return parsed&&!parsed.reference?parsed.terms.map(stem):[]}))];
+ if(terms.length<2||!docs.length)return [];
+ const idf=new Map(terms.map(t=>[t,Math.log(1+(docs.length+1)/(docs.filter(d=>d.words.has(t)).length+1))]));
+ const ranked=docs.flatMap(d=>{
+  const hits=terms.filter(t=>d.words.has(t));
+  if(hits.length<2)return [];
+  return [{...d,score:hits.reduce((n,t)=>n+(idf.get(t)??0),0)}];
+ }).sort((a,b)=>b.score-a.score||a.section.id.localeCompare(b.section.id));
+ return ranked.slice(0,Math.min(3,Math.max(0,Math.floor(limit)))).map(({section:s,summary})=>({id:s.id,author:s.author,work:s.work,locator:s.locator,url:s.url,text:s.text,summary,checksum:s.sha256,linkedLabels:[] as string[],relation:"SUMMARY_CANDIDATE" as const}));
 }
 function citationSequence(raw:string){
  let rest=raw,book="",chapter=0;const out:string[]=[];
@@ -94,7 +129,7 @@ export function patristicCitationRegistry(){
 
 export function patristicSection(id:string){
  const s=sections.find(x=>x.id===id);
- return s&&allowed(s)?{...s,reviewStatus:"DRAFT" as const}:null;
+ return s&&allowed(s)?{...s,summary:patristicSectionSummary(s.id),reviewStatus:"DRAFT" as const}:null;
 }
 type DailyLink={section:Section;citations:Map<string,number[]>;readings:Set<string>};
 let dailyByVerse:Map<string,DailyLink[]>|undefined;
@@ -119,7 +154,7 @@ export function directFeofanReadings(refs:readonly string[],limit=6){
  const matches=[...found.values()].map(l=>{
   const cited=wanted.filter(r=>l.citations.has(r)),reading=wanted.filter(r=>l.readings.has(r));
   const s=l.section;
-  return {id:s.id,author:s.author,work:s.work,edition:s.edition,url:s.url,locator:s.locator,text:s.text,checksum:s.sha256,matchedReferences:cited,matchedReadings:reading,citationParagraphs:[...new Set(cited.flatMap(r=>l.citations.get(r)??[]))].sort((a,b)=>a-b),relation:cited.length?"CITES" as const:"READING_CONTEXT" as const,mode:"DIRECT_ADDRESS" as const,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const};
+  return {id:s.id,author:s.author,work:s.work,edition:s.edition,url:s.url,locator:s.locator,text:s.text,summary:patristicSectionSummary(s.id),checksum:s.sha256,matchedReferences:cited,matchedReadings:reading,citationParagraphs:[...new Set(cited.flatMap(r=>l.citations.get(r)??[]))].sort((a,b)=>a-b),relation:cited.length?"CITES" as const:"READING_CONTEXT" as const,mode:"DIRECT_ADDRESS" as const,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const};
  }).sort((a,b)=>Number(b.matchedReferences.length>0)-Number(a.matchedReferences.length>0)||wanted.findIndex(r=>a.matchedReferences.includes(r)||a.matchedReadings.includes(r))-wanted.findIndex(r=>b.matchedReferences.includes(r)||b.matchedReadings.includes(r))||a.id.localeCompare(b.id));
  return {mode:"DIRECT_ADDRESS" as const,requested:wanted,covered:wanted.filter(r=>index.has(r)),uncovered:wanted.filter(r=>!index.has(r)),totalSections:matches.length,sections:matches.slice(0,Math.min(20,Math.max(1,limit)))};
 }
@@ -162,7 +197,7 @@ export function searchPatristicTexts(query:string,refs:readonly string[]=[],limi
  for(const {p,matched,matchedReadings,score} of ranked){
   if(seen.has(p.section.id)||chars+p.text.length>12000)continue;
   seen.add(p.section.id);chars+=p.text.length;
-  out.push({id:p.section.id+":p"+(p.index+1),parent:p.section.id,paragraph:p.index+1,start:p.start,end:p.end,text:p.text,checksum:sha(p.text),author:p.section.author,work:p.section.work,edition:p.section.edition,url:p.section.url,locator:p.section.locator+"; абзац "+(p.index+1),references:p.references,matchedReferences:matched,readingReferences:p.readingReferences,matchedReadings,relation:matched.length?"CITES" as const:matchedReadings.length?"READING_CONTEXT" as const:"THEMATIC_CANDIDATE" as const,score,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const});
+  out.push({id:p.section.id+":p"+(p.index+1),parent:p.section.id,paragraph:p.index+1,start:p.start,end:p.end,text:p.text,checksum:sha(p.text),author:p.section.author,work:p.section.work,edition:p.section.edition,url:p.section.url,locator:p.section.locator+"; абзац "+(p.index+1),summary:patristicSectionSummary(p.section.id),references:p.references,matchedReferences:matched,readingReferences:p.readingReferences,matchedReadings,relation:matched.length?"CITES" as const:matchedReadings.length?"READING_CONTEXT" as const:"THEMATIC_CANDIDATE" as const,score,reviewStatus:"DRAFT" as const,rights:"PUBLIC_DOMAIN" as const});
   if(out.length>=Math.min(6,Math.max(1,limit)))break;
  }
  return out;
