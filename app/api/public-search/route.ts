@@ -1,3 +1,4 @@
+import {semanticPublicSearch} from "../../../lib/semantic-search";
 import {configuredCompactModel,configuredPublicPlanner,configuredCompactSearchPlanner} from "../../../lib/model-provider";
 import {publicSearch,modelFirstPublicSearch,publicSearchByModelAddresses,compactPublicAnswer} from "../../../lib/public-search";
 import {indexedVerse} from "../../../lib/scripture-index";
@@ -39,7 +40,7 @@ export async function POST(request:Request){
    if(!response)throw new IntakeError(400,"query_invalid");
    return Response.json(response,{headers:{"cache-control":"no-store"}});
   }
-  const result=publicSearch(body.query);
+  const result=await semanticPublicSearch(body.query);
   if(!result)throw new IntakeError(400,"query_invalid");
   return Response.json({...result,aiAnswer:null,aiStatus:available?(body.consent===true?"RATE_LIMITED":"AVAILABLE"):"NOT_CONFIGURED"},{headers:{"cache-control":"no-store"}});
  }catch(e){return intakeFailure(e)}
