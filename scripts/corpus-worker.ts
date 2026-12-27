@@ -1,3 +1,4 @@
+import {selectionWriter} from "./selection-writer";
 import {readFileSync,writeFileSync,renameSync,mkdirSync,existsSync} from "node:fs";
 import {join} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
@@ -84,6 +85,11 @@ async function main(){
  if(!summarizer||!planner||!answerer){report.status="MODEL_NOT_CONFIGURED";checkpoint();return}
  // Alternate question and commentary batches. Persist every accepted result.
  if(cooldown.nextAt>deadline){report.status="COOLDOWN";checkpoint();return}
+ const writer=join(process.env.CREDENTIALS_DIRECTORY??"/nonexistent","writer-key");
+ if(process.env.SYMPHONY_CHANNEL_WRITER==="true"&&existsSync(writer)){
+  try{await selectionWriter(readFileSync(writer,"utf8").trim(),planner,answerer,ready)}
+  catch{report.failures.push("selection_unavailable")}
+ }
  const qs=queue.items.filter(q=>q.status==="PENDING"&&(!q.nextAt||q.nextAt<=Date.now())).slice(0,limit);
  let i=0;
  while(!rateLimited&&Math.max(Date.now(),cooldown.nextAt)+65000<deadline&&report.summaryAdded+report.questionAdded<limit&&(i<qs.length||b<batches.length)){

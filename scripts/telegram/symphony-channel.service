@@ -1,0 +1,29 @@
+[Unit]
+Description=Symphony owner selection and reviewed Telegram publication
+After=network-online.target
+ConditionPathExists=/etc/peerivo/credentials/symphony-channel/enabled
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=symphony-selection
+StateDirectoryMode=0700
+WorkingDirectory=/opt/peerivo/symphony-channel
+ExecStart=/opt/peerivo/symphony-public-preview/node /opt/peerivo/symphony-channel/scripts/telegram/bot.mjs
+LoadCredential=bot-token:/etc/peerivo/credentials/symphony-channel/bot-token
+LoadCredential=owner-id:/etc/peerivo/credentials/symphony-channel/owner-id
+LoadCredential=channel-id:/etc/peerivo/credentials/symphony-channel/channel-id
+LoadCredential=selection-key:/etc/peerivo/credentials/symphony-channel/selection-key
+LoadCredential=writer-key:/etc/peerivo/credentials/symphony-channel/writer-key
+Environment=SYMPHONY_CHANNEL_LIVE=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+MemoryMax=300M
+Restart=on-failure
+RestartSec=45
+[Install]
+WantedBy=multi-user.target

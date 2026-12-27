@@ -199,3 +199,38 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
  .public-symphony .ps-search button span{display:none}
  .public-symphony .ps-tabs button{padding-inline:4px;font-size:11px}
 }
+
+.public-symphony .ps-channel{margin:8px 0 14px;font-size:14px;line-height:1.55}
+.ps-channel summary{cursor:pointer;color:#39594a;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.ps-channel .ps-mock{max-width:510px;margin:10px auto 12px;border-radius:16px;overflow:hidden;background:#fffcf5;border:1px solid #dedacc;box-shadow:0 6px 20px #342f2010}
+.ps-channel .ps-cover{display:flex;flex-direction:column;justify-content:center;position:relative;container-type:inline-size;aspect-ratio:3/2;padding:0 38% 0 6%;background:linear-gradient(90deg,#0d2928bb,transparent 82%),url('../scripts/telegram/lake.webp') center/cover;color:#fffbef}
+.ps-channel .ps-cover strong{font:normal clamp(17px,3vw,27px)/1.14 Georgia,serif;text-wrap:balance;overflow-wrap:anywhere;padding-block:36px}
+.ps-channel .ps-cover small{position:absolute;bottom:7%;letter-spacing:.22em;font:11px system-ui;color:#fff4ce}
+.ps-channel .ps-caption{padding:16px;overflow-wrap:anywhere}
+.ps-channel .ps-caption p{margin:0 0 12px;white-space:pre-line}
+.ps-channel .ps-caption b{display:block;margin-top:8px}
+.ps-channel .ps-caption a{display:inline-block;margin-right:10px;color:#2e6958;text-decoration:underline}
+.ps-channel textarea{width:100%;display:block;border:1px solid #aca994;border-radius:10px;margin-top:8px;padding:10px;background:#fff;color:#203a2e;font:inherit}
+.ps-channel button:disabled{opacity:.55}
+.sc-demo{font:16px/1.48 system-ui,sans-serif;color:#222f27;max-width:530px;margin:auto;padding:16px 14px 52px}
+.sc-demo nav,.sc-demo ol{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;gap:6px}
+.sc-demo ol{list-style:none;font-size:clamp(11px,3vw,14px);margin:14px 0;color:#586454}
+.sc-demo li[aria-current]{color:#284b39;font-weight:650;text-decoration:underline;text-underline-offset:5px}
+.sc-demo nav a{font:22px Georgia,serif;text-decoration:none;color:#254838}
+.sc-demo a{color:#196350;text-underline-offset:3px}
+.sc-demo button{font:inherit;font-weight:550;cursor:pointer;border:1px solid #d5dccf;padding:10px 12px;color:#294a3d;border-radius:12px;background:#fffef9}
+.sc-demo nav button{border:0;background:transparent;font-size:14px}
+.sc-demo .primary{background:#2c4d40;color:white;border:1px solid #2c4d40}
+.sc-demo button:disabled{opacity:.5}
+.sc-demo button:hover{filter:brightness(.94)}
+.sc-demo .sc-tip{margin:12px 0;color:#43533f;background:#e6eadf;padding:10px 12px;border-radius:10px;text-align:center;font-size:14px}
+.sc-demo .sc-box{border-radius:18px;border:1px solid #d9dece;overflow:hidden;background:#fffef9;box-shadow:0 6px 21px #24372d0d;overflow-wrap:anywhere}
+.sc-demo .sc-box:not(:has(article)),.sc-demo article{padding:18px 20px}
+.sc-demo .sc-box img{display:block;width:100%;height:auto}
+.sc-demo h1{font:normal clamp(23px,6vw,29px)/1.16 Georgia,serif;margin:6px 0 14px;text-align:left;letter-spacing:-.02em;color:#233c30}
+.sc-demo small{color:#746439;font:600 12px system-ui;letter-spacing:.04em}
+.sc-demo article p{margin:0 0 14px;white-space:pre-line}
+.sc-demo .sc-links{font-size:15px;margin-top:3px}
+.sc-demo .sc-buttons{margin:12px 0;display:grid;gap:7px}
+.sc-demo textarea{display:block;font:inherit;width:100%;min-height:180px;padding:12px;border-radius:12px;color:#1c342b;background:#fffef9;border:1px solid #9fa899}
+@media(min-width:440px){.sc-demo .sc-buttons{grid-template-columns:1fr 1fr}.sc-demo .sc-buttons label{grid-column:span 2}}

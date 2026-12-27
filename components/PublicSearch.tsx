@@ -1,11 +1,14 @@
 "use client";
+import ChannelDemo from "./ChannelDemo";
+import ChannelProposal,{type ChannelView} from "./ChannelProposal";
 import {useState,useRef,useEffect,useId} from "react";
 import {readingPreview} from "../lib/reading-preview";
 import type {publicSearch,compactPublicAnswer} from "../lib/public-search";
-type Result=NonNullable<ReturnType<typeof publicSearch>>&{aiAnswer?:Awaited<ReturnType<typeof compactPublicAnswer>>;aiStatus?:string};
+type Result=NonNullable<ReturnType<typeof publicSearch>>&{channelEnabled?:boolean;channelCard?:ChannelView|null;aiAnswer?:Awaited<ReturnType<typeof compactPublicAnswer>>;aiStatus?:string};
 const examples=["Как простить обидчика","Зачем молиться если Бог всё знает?","Притч. 3:7","Пс. 1:1"];
 export default function PublicSearch(){
  const [query,setQuery]=useState(""),[result,setResult]=useState<Result|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("all");
+ const [demo,setDemo]=useState(false);
  const running=useRef(false),results=useRef<HTMLElement>(null);
  async function search(value:string,consent=false,references?:string[]){
   const q=value.trim();if(!q||running.current)return;
@@ -17,7 +20,8 @@ export default function PublicSearch(){
    setResult(previous=>references&&previous?.query===q?{...previous,aiAnswer:data.aiAnswer,aiStatus:data.aiStatus}:data);requestAnimationFrame(()=>results.current?.scrollIntoView({behavior:"smooth",block:"start"}));
   }catch{setError("Поиск временно недоступен. Повторите запрос.")}finally{running.current=false;setBusy(false)}
  }
- useEffect(()=>{const verse=new URLSearchParams(location.search).get("verse");if(verse&&/^[1-3]?[A-Za-z]+\.\d{1,3}\.\d{1,3}$/.test(verse))void search(verse)},[]);
+ useEffect(()=>{if(new URLSearchParams(location.search).get("demo")==="telegram"){setDemo(true);return}const verse=new URLSearchParams(location.search).get("verse");if(verse&&/^[1-3]?[A-Za-z]+\.\d{1,3}\.\d{1,3}$/.test(verse))void search(verse)},[]);
+ if(demo)return <ChannelDemo/>;
  return <main className={"public-symphony"+(result?" ps-has-results":"")}>
  <header className="ps-header"><a className="ps-brand" href="/"><img src="/symphony-icon.webp" width={34} height={34} alt=""/><span>Симфония<small>ПИСАНИЕ И ПРЕДАНИЕ</small></span></a><nav aria-label="Основное меню"><a href="/scripture">Библия</a><a href="/sources">Источники</a></nav></header>
  <section className="ps-hero">
@@ -35,7 +39,7 @@ export default function PublicSearch(){
  {result&&<Results key={result.query} result={result} tab={tab} setTab={setTab} search={search}/>}
  </section>
  {!result&&!busy&&<section className="ps-intro"><div><span>01</span><h2>Писание</h2><p>66 канонических книг. Поиск по стихам и цитатам.</p></div><div><span>02</span><h2>Толкования</h2><p>Связанные со стихами труды святых отцов.</p></div><div><span>03</span><h2>Понимание</h2><p>Вопросы о вере и жизни с указанием первоисточников.</p></div></section>}
- <footer className="ps-footer"><span>Симфония · версия 2.0</span><a href="/privacy">О приватности</a><a href="/sources">О текстах и источниках</a><div className="ps-feedback">Обратная связь: <a href="mailto:triombus@gmail.com?subject=%D0%A1%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%8F">triombus@gmail.com</a></div></footer>
+ <footer className="ps-footer"><span>Симфония · версия 3.0</span><a href="/privacy">О приватности</a><a href="/sources">О текстах и источниках</a><div className="ps-feedback">Обратная связь: <a href="mailto:triombus@gmail.com?subject=%D0%A1%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%8F">triombus@gmail.com</a></div></footer>
  </main>
 }
 
@@ -46,6 +50,7 @@ function Results({result:r,tab,setTab,search}:{result:Result;tab:string;setTab:(
  <div className="ps-result-head"><p className="ps-kicker">РЕЗУЛЬТАТЫ ПОИСКА</p><h2>{r.mode==="REFERENCE"?r.scripture[0]?.label??r.query:r.query}</h2></div>
  {r.status==="NO_MATCH"&&<div className="ps-panel"><h3>Точного совпадения пока нет</h3><p>Попробуйте короткую цитату или библейский адрес. Мы не будем придумывать ответ без источника.</p></div>}
  {r.answer&&<article className="ps-panel ps-answer"><span className="ps-label">Редакционный черновик</span><h3>Краткий ответ</h3><p>{r.answer.text}</p><small>Требуется богословская проверка.</small>{r.focus?.sources.map(s=><p className="ps-context" key={s.url}><a href={s.url} rel="noreferrer">{s.author}: {s.note} ↗</a></p>)}<div className="ps-answer-refs">{r.scripture.map(e=><a className="ps-inline" href={e.verseUrl} rel="noreferrer" key={e.id}>{e.label} ↗</a>)}</div></article>}
+ {r.mode==="TOPIC"&&r.retrievalStatus!=="EXACT_QUOTE"&&<ChannelProposal item={r.channelCard??null} enabled={!!r.channelEnabled}/>}
  {r.relatedQuestion&&<div className="ps-panel"><p className="ps-context">Похожий вопрос с кратким ответом</p><button className="ps-choice" onClick={()=>void search(r.relatedQuestion!.question)}>{r.relatedQuestion.question} →</button></div>}
  {r.choices.some(c=>c.id!==r.relatedQuestion?.id)&&<div className="ps-panel"><h3>Уточните смысл вопроса</h3>{r.choices.filter(c=>c.id!==r.relatedQuestion?.id).map(c=><button className="ps-choice" key={c.id} onClick={()=>void search(c.question)}>{c.question} →</button>)}</div>}
 {(r.aiStatus==="AVAILABLE"||r.aiAnswer?.status==="DRAFT_AI"||r.status==="FOUND"&&r.aiStatus!=="NOT_CONFIGURED"&&r.aiStatus!==undefined)&&(!r.answer||r.aiStatus==="AVAILABLE")&&<article className="ps-panel ps-answer">
