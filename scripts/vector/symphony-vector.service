@@ -1,0 +1,22 @@
+[Unit]
+Description=Symphony offline vector retrieval
+After=local-fs.target
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/peerivo/symphony-vector-v2
+ExecStart=/opt/peerivo/symphony-vector-v2/venv/bin/python -B /opt/peerivo/symphony-vector-v2/runtime/service.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=1150M
+CPUQuota=95%
+[Install]
+WantedBy=multi-user.target

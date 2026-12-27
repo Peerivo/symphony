@@ -50,3 +50,9 @@ export function knownAnswer(query:string,context:ResearchContext={purpose:"auto"
  if(evidence.some(e=>!e))return null;
  return {status:"KNOWN_EDITORIAL_DRAFT" as const,id:c.id,question:c.question,response:c.response,source:c.source,references:[...new Set(c.references)],evidence:evidence.flatMap(e=>e?[e]:[]),match:exact.length?"EXACT" as const:"SEMANTIC_RULE" as const};
 }
+
+/** Public navigation only. No draft text or external source is returned by id. */
+export function editorialSuggestion(id:string){
+ const row=[...cards,...reviewedCards].find(c=>c.id===id);
+ return row?{id:row.id,question:row.question,references:row.references.filter(r=>indexedEvidence(r))}:null;
+}
