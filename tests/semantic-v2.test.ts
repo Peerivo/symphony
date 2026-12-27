@@ -63,3 +63,14 @@ test("an exact archive match keeps all six confirmed citations ahead of lexical 
  assert.deepEqual(merged.scripture.slice(0,6).map(v=>v.osis),refs);
  assert.equal(merged.answer,null);
 });
+test("weak single-model matches cannot dilute a sourced answer; corroborated verses survive",()=>{
+ const base=publicSearch("Когда нужна исповедь?")!;
+ const r=mergeSemantic(base,{...rank(null,["Jas.5.16","1John.1.9"],true),
+   contextual:[["2Chr.8.13",.844],["Ps.31.5",.84]],verses:[["Ps.31.5",.67]]});
+ assert.deepEqual(r.scripture.map(v=>v.osis),["Jas.5.16","1John.1.9","Ps.31.5"]);
+});
+test("unsupported fare questions do not return a verse about buying property",()=>{
+ const q="Сколько стоит билет на поезд?";
+ const r=mergeSemantic(publicSearch(q)!,{...rank(null),questions:[],contextual:[["Num.31.45",.79]]});
+ assert.equal(r.status,"NO_MATCH");
+});

@@ -41,6 +41,11 @@ export function mergeSemantic(base:PublicResult,raw:unknown):PublicResult{
  const refs=(hits:Hit[],min:number)=>hits.filter(([ref,s])=>s>=min&&!!indexedVerse(ref)).slice(0,5).map(h=>h[0]);
  const dense=refs(raw.verses,.64);
  const contextual=refs(raw.contextual,.82);
+ // Transactional queries sometimes match a single word about money in the lexical index.
+ if(/^(?:где (?:купить|заказать)|сколько стоит|цена на|купить )/u.test(q.toLowerCase())&&
+   !base.relatedQuestion&&!base.choices.length&&!base.directFeofan.length&&!dense.length&&
+   !/библ|писани|евангел|храм|церк|молит|исус|свят|грех|бог|притч|серебр|талант|динар/u.test(q.toLowerCase())&&
+   !raw.questions.some(h=>h.exact||h.score>.87)&&!contextual.length)return assemblePublicResult(q,[],{addressOnly:true});
  const weakDomain=!local.length&&!dense.length&&!raw.contextual.some(([,s])=>s>=.885)&&!raw.questions.some(h=>h.exact||h.score>.87);
  if(weakDomain)return base;
  const proposals=raw.questions.flatMap(hit=>{
@@ -62,7 +67,13 @@ export function mergeSemantic(base:PublicResult,raw:unknown):PublicResult{
  const hasSignal=anchors.length||local.length||dense.length||contextual.length;
  if(!hasSignal)return base;
  const ranked=fuseReferences([local,anchors,contextual,dense,cited===anchors?[]:cited],12);
- const ordered=[...new Set([...anchors.slice(0,archived?.exact?6:4),...local.slice(0,2),...ranked])].slice(0,12);
+ // E5 and Navec scores are not probabilities. A second source must support
+ // additional results when a known question already supplies trusted addresses.
+ const strong=new Set(refs(raw.contextual,.885));
+ const supported=(ref:string)=>[local,dense,contextual,cited].filter(list=>list.includes(ref)).length>=2;
+ const additions=ranked.filter(ref=>supported(ref)||(!anchors.length&&(local.includes(ref)||strong.has(ref))));
+ const ordered=[...new Set([...anchors,...additions])].slice(0,12);
+ if(!ordered.length)return base;
  const extra=raw.fathers.filter(([k,s])=>/^feofan(?:1863|1881)-\d+$/.test(k)&&s>=.61).map(([k])=>k);
  if(!extra.length&&!choice&&!confirmed&&!cited.length&&!dense.length&&!contextual.length)return base;
  const out=assemblePublicResult(q,ordered,{summaryQueries:[q],semanticSections:extra});
