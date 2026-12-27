@@ -1,0 +1,159 @@
+{
+  "count": 124,
+  "k": 5,
+  "sha256": "21ca8c521386d6e03e1cb8385dfc96772dd1dcce39e9f14020f8e1e465d6452d",
+  "gains": 3,
+  "losses": 0,
+  "answered": [
+    9,
+    39,
+    47,
+    96,
+    118
+  ],
+  "development": [
+    {
+      "id": "F01",
+      "expected": 1,
+      "hit": 1,
+      "returned": 8
+    },
+    {
+      "id": "F02",
+      "expected": 1,
+      "hit": 0,
+      "returned": 11
+    },
+    {
+      "id": "F03",
+      "expected": 1,
+      "hit": 0,
+      "returned": 4
+    },
+    {
+      "id": "F04",
+      "expected": 1,
+      "hit": 0,
+      "returned": 10
+    },
+    {
+      "id": "F05",
+      "expected": 1,
+      "hit": 0,
+      "returned": 9
+    },
+    {
+      "id": "F06",
+      "expected": 1,
+      "hit": 0,
+      "returned": 9
+    },
+    {
+      "id": "F07",
+      "expected": 1,
+      "hit": 0,
+      "returned": 4
+    },
+    {
+      "id": "F08",
+      "expected": 1,
+      "hit": 1,
+      "returned": 4
+    },
+    {
+      "id": "F09",
+      "expected": 2,
+      "hit": 1,
+      "returned": 8
+    },
+    {
+      "id": "F10",
+      "expected": 1,
+      "hit": 0,
+      "returned": 9
+    },
+    {
+      "id": "F11",
+      "expected": 1,
+      "hit": 0,
+      "returned": 1
+    },
+    {
+      "id": "F12",
+      "expected": 0,
+      "hit": null,
+      "returned": 0
+    },
+    {
+      "id": "F13",
+      "expected": 0,
+      "hit": null,
+      "returned": 0
+    },
+    {
+      "id": "F14",
+      "expected": 0,
+      "hit": null,
+      "returned": 0
+    }
+  ],
+  "results": {
+    "bm25": {
+      "hit": 0.1371,
+      "precision": 0.0371,
+      "recall": 0.07527,
+      "mrr": 0.11559,
+      "ndcg": 0.07844,
+      "p50ms": 1.03,
+      "p95ms": 11.45
+    },
+    "e5": {
+      "hit": 0.09677,
+      "precision": 0.02258,
+      "recall": 0.04435,
+      "mrr": 0.05901,
+      "ndcg": 0.03925,
+      "p50ms": 93.5,
+      "p95ms": 197.8
+    },
+    "local": {
+      "hit": 0.20161,
+      "precision": 0.05806,
+      "recall": 0.11223,
+      "mrr": 0.14812,
+      "ndcg": 0.10726,
+      "p50ms": 41.53,
+      "p95ms": 119.31,
+      "answers": 0,
+      "verses": 844,
+      "exact": 844,
+      "linkedCommentaryHits": 13
+    },
+    "dialogue": {
+      "hit": 0.33065,
+      "precision": 0.10645,
+      "recall": 0.21505,
+      "mrr": 0.24785,
+      "ndcg": 0.19795,
+      "p50ms": 171.35,
+      "p95ms": 349.56,
+      "answers": 5,
+      "verses": 618,
+      "exact": 618,
+      "linkedCommentaryHits": 22
+    },
+    "v3": {
+      "hit": 0.30645,
+      "precision": 0.09677,
+      "recall": 0.19892,
+      "mrr": 0.2297,
+      "ndcg": 0.18147,
+      "p50ms": 163.79,
+      "p95ms": 340.67,
+      "answers": 0,
+      "verses": 575,
+      "exact": 575,
+      "linkedCommentaryHits": 21
+    }
+  }
+}

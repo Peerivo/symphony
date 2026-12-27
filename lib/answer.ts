@@ -26,6 +26,9 @@ export function validateSynthesis(value:unknown,evidence:readonly Evidence[]):St
    const quote=originalQuote(e.text,c.quote);if(quote===null)return null;
    citations.push({evidenceId:c.evidenceId,quote});
   }
+  // A genuine supporting span must not mask a second, invented quotation in prose.
+  const quoted=[...raw.text.matchAll(/«([^»]+)»|“([^”]+)”|"([^"]+)"/gu)];
+  if(quoted.some(m=>!citations.some(c=>originalQuote(byId.get(c.evidenceId)!.text,m[1]??m[2]??m[3]))))return null;
   out.push({text:raw.text,citations});
  }
  return out;

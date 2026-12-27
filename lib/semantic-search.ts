@@ -8,7 +8,7 @@ type Suggestion={editorial:string|null;score:number;refs:string[];exact:boolean}
 type Ranking={verses:Hit[];contextual:Hit[];fathers:Hit[];questions:Suggestion[]};
 const score=(x:unknown)=>typeof x==="number"&&Number.isFinite(x)&&x>=-1.00001&&x<=1.00001;
 const id=(x:unknown)=>typeof x==="string"&&x.length<64;
-function valid(x:unknown):x is Ranking{
+export function validRanking(x:unknown):x is Ranking{
  if(!x||typeof x!=="object")return false;
  const r=x as Ranking;
  return [r.verses,r.fathers,r.contextual].every(list=>Array.isArray(list)&&list.length<=12&&
@@ -35,7 +35,7 @@ function compatible(q:string,candidate:string){
 }
 
 export function mergeSemantic(base:PublicResult,raw:unknown):PublicResult{
- if(!valid(raw)||base.answer||base.mode==="REFERENCE"||base.retrievalStatus==="EXACT_QUOTE"||base.focus)return base;
+ if(!validRanking(raw)||base.answer||base.mode==="REFERENCE"||base.retrievalStatus==="EXACT_QUOTE"||base.focus)return base;
  const q=base.query;
  const local=base.scripture.flatMap(v=>v.osis?[v.osis]:[]);
  const refs=(hits:Hit[],min:number)=>hits.filter(([ref,s])=>s>=min&&!!indexedVerse(ref)).slice(0,5).map(h=>h[0]);
@@ -86,10 +86,14 @@ export async function semanticPublicSearch(query:string,env:Record<string,string
  if(env.SYMPHONY_LOCAL_VECTORS!=="true"||!base||base.answer||base.focus||
    base.mode==="REFERENCE"||base.retrievalStatus==="EXACT_QUOTE"||explicitReferences(query).length||
    (query.match(/\?/g)?.length??0)>1)return base;
+ return mergeSemantic(base,await readRanking(base.query,fetcher));
+}
+
+export async function readRanking(query:string,fetcher:typeof fetch=fetch):Promise<unknown>{
  try{
   const res=await fetcher("http://127.0.0.1:3567/rank",{method:"POST",headers:{"content-type":"application/json"},
-    body:JSON.stringify({q:base.query}),signal:AbortSignal.timeout(1800),redirect:"error",cache:"no-store"});
-  if(!res.ok)return base;
-  return mergeSemantic(base,await res.json());
- }catch{return base}
+    body:JSON.stringify({q:query}),signal:AbortSignal.timeout(1800),redirect:"error",cache:"no-store"});
+  if(!res.ok)return null;
+  return await res.json();
+ }catch{return null}
 }

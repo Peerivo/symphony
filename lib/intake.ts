@@ -33,9 +33,11 @@ export async function readIntake(request: Request): Promise<Record<string, unkno
 }
 export async function takeBudget(key: "questions" | "views" | "research" | "answer" | "azbyka", limit: number) {
   // Database-wide cap works across replicas without identifying visitors.
-  const bucket = new Date(Math.floor(Date.now() / 60_000) * 60_000);
+  // Prisma DateTime maps to timestamp without time zone. Bind a UTC wall-clock
+  // literal, so PostgreSQL's session zone cannot shift the comparison bucket.
+  const bucket = new Date(Math.floor(Date.now() / 60_000) * 60_000).toISOString().slice(0,23);
   const rows = await db.$queryRaw<Array<{ count: number }>>`
-    INSERT INTO "IntakeBudget" ("key", "bucket", "count") VALUES (${key}, ${bucket}, 1)
+    INSERT INTO "IntakeBudget" ("key", "bucket", "count") VALUES (${key}, ${bucket}::timestamp, 1)
     ON CONFLICT ("key") DO UPDATE SET
       "bucket" = EXCLUDED."bucket",
       "count" = CASE WHEN "IntakeBudget"."bucket" = EXCLUDED."bucket"

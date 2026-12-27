@@ -234,3 +234,10 @@ nav{margin-top:18px;font:15px system-ui}.checksum{font:12px/1.6 monospace;overfl
 .sc-demo .sc-buttons{margin:12px 0;display:grid;gap:7px}
 .sc-demo textarea{display:block;font:inherit;width:100%;min-height:180px;padding:12px;border-radius:12px;color:#1c342b;background:#fffef9;border:1px solid #9fa899}
 @media(min-width:440px){.sc-demo .sc-buttons{grid-template-columns:1fr 1fr}.sc-demo .sc-buttons label{grid-column:span 2}}
+
+.public-symphony .ps-follow { margin: 20px 0; display: grid; gap: 8px; font: 500 14px/1.5 system-ui; }
+.ps-follow > div { display:flex; flex-wrap:wrap; gap:8px; }
+.ps-follow input { flex:1 1 220px; min-width:0; width:100%; font-size:16px; }
+.ps-follow button { justify-self:start; }
+.ps-answer a { overflow-wrap:anywhere; }
+.public-symphony .ps-paths { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 28px; margin:18px auto; font:14px/1.5 system-ui; }

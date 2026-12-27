@@ -73,7 +73,7 @@ export async function compactPublicAnswer(result:PublicResult,model:AnswerModel)
  if(answer.statements.length>3||answer.statements.reduce((n,s)=>n+s.text.length,0)>1000)return {status:"CITATION_VALIDATION_FAILED" as const,statements:[]};
  return {status:answer.status,statements:answer.statements.map(s=>({text:s.text,sources:[...new Set(s.citations.map(c=>c.evidenceId))].map(id=>{
   const e=sources.find(e=>e.id===id)!;
-  return {id,label:e.osis?verseLabel(e.osis):e.attribution+" · "+e.locator,url:e.osis?externalCommentaryForVerse(e.osis)?.url??e.url:e.url};
+  return {id,quote:s.citations.find(c=>c.evidenceId===id)!.quote,label:e.osis?verseLabel(e.osis):e.attribution+" · "+e.locator,url:e.osis?externalCommentaryForVerse(e.osis)?.url??e.url:e.url};
  })}))};
 }
 

@@ -1,3 +1,4 @@
+import {dialogueSearch} from "../lib/dialogue-search";
 import {searchPatristicDenseIndex} from "../lib/patristic-dense-index";
 import {parseReference} from "../lib/search-query";
 import {contrastQuestions} from "../lib/question-contrast";
@@ -13,6 +14,13 @@ async function main(){
  if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("invalid_input");
  const {queryEmbedding,questionEmbedding,patristicEmbedding,answer,...rest}=raw,input=readSkillInput(rest);
  if(!input)throw Error("invalid_input");
+ if(process.argv[2]==="--dialogue"){
+  if(Object.keys(raw).some(k=>!["query","context"].includes(k)))throw Error("unsupported_dialogue_field");
+  const result=await dialogueSearch(input.query,input.context?.previousReferences);
+  if(!result)throw Error("invalid_dialogue_query");
+  console.log(JSON.stringify(result));
+  return;
+ }
  let rank:unknown;
  if(queryEmbedding!==undefined){
   if(!process.env.SYMPHONY_VECTOR_DIR)throw Error("dense_index_not_configured");
