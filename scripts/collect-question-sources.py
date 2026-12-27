@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Collect public question headings only. Never fetch post bodies or profiles."""
+import urllib.error
 import hashlib, json, os, re, sys, time, urllib.request, urllib.parse, urllib.robotparser
 from html.parser import HTMLParser
 from pathlib import Path
@@ -34,6 +35,19 @@ def save(p,data):
     with temp.open("w",encoding="utf-8") as f:json.dump(data,f,ensure_ascii=False,indent=2);f.write("\n");f.flush();os.fsync(f.fileno())
     os.chmod(temp,0o600);os.replace(temp,p)
 def load(p,default):return json.loads(p.read_text()) if p.exists() else default
+def section(source, href):
+    """Only public archive paths on the configured origin may become new sources."""
+    rule=source.get("discoverPattern")
+    if not rule or len(href)>300:return None
+    try:u=urllib.parse.urlsplit(urllib.parse.urljoin(source["url"],href))
+    except ValueError:return None
+    if u.scheme!="https" or u.netloc!=source["host"] or u.query or u.fragment or not re.fullmatch(rule,u.path):return None
+    return "https://"+source["host"]+u.path
+
+def page_url(base,page):
+    if page==1:return base
+    return base.rstrip("/")+"/page/"+str(page)+("/" if base.endswith("/") else "")
+
 def main():
     ROOT.mkdir(mode=0o700,parents=True,exist_ok=True)
     state=ROOT/"questions.json"; queue=load(state,{"version":1,"items":[]})
@@ -53,11 +67,32 @@ def main():
                 if isinstance(x,dict):norms.update(normalize(s) for s in [x.get("question",""),*x.get("aliases",[])] if isinstance(s,str))
     sources=json.loads(CONFIG.read_text())["sources"]; robots={}; counts={}; added=0
     cursors=load(ROOT/"source-cursors.json",{})
+    archive=load(ROOT/"source-sections.json",{})
+    configured={x["url"] for x in sources}
+    # Revalidate stored paths against the checked-in host and section policies.
+    # Rotate one extra category per catalogue, independently of its main cursor.
+    for seed in list(sources):
+        if not seed.get("discoverPattern"):continue
+        key=seed["id"]
+        urls=sorted({url for url in archive.get(key,[]) if section(seed,url)==url and url not in configured})[:96]
+        archive[key]=urls
+        if not urls:continue
+        cursor="rotate:"+key
+        idx=cursors.get(cursor,0)%len(urls)
+        url=urls[idx]
+        sources.append(dict(seed,id=key+"-"+hashlib.sha256(url.encode()).hexdigest()[:12],url=url,discoverPattern=None))
+        cursors[cursor]=(idx+1)%len(urls)
+    start=time.monotonic()
     for source in sources:
+        if time.monotonic()-start>120:break
         base=source["url"]; host=source["host"]; count=0
         prefix=urllib.parse.urlsplit(base).path.rstrip("/")
         page=cursors.get(source["id"],1)
-        url_page=base if page==1 else "https://"+host+prefix+"/page/"+str(page)+("/" if host=="azbyka.ru" else "")
+        url_page=page_url(base,page)
+        sid=source["id"]
+        if page>1 and cursors.get("retry:"+sid,0)>time.time():
+            page=1
+            url_page=base
         try:
             if host not in robots:
                 rp=urllib.robotparser.RobotFileParser();rp.parse(fetch("https://"+host+"/robots.txt",200000).splitlines());robots[host]=rp
@@ -66,13 +101,32 @@ def main():
             pause=max(5,rp.crawl_delay(UA) or 0,rp.crawl_delay("*") or 0)
             if pause>30:counts[source["id"]]="CRAWL_DELAY_TOO_LONG";continue
             time.sleep(pause)
-            parser=Anchors();parser.feed(fetch(url_page,2000000))
+            try:
+                html=fetch(url_page,2000000)
+            except urllib.error.HTTPError as error:
+                if page==1 or error.code not in (404,410):
+                    counts[sid]="HTTP_"+str(error.code)
+                    continue
+                cursors[sid]=1
+                cursors["retry:"+sid]=int(time.time())+86400
+                counts[sid+":pagination"]="HTTP_"+str(error.code)
+                if not rp.can_fetch(UA,base):continue
+                time.sleep(pause)
+                page=1
+                url_page=base
+                html=fetch(base,2000000)
+            parser=Anchors();parser.feed(html)
+            if source.get("discoverPattern"):
+                candidates={section(source,href) for href,_ in parser.rows}
+                found={url for url in candidates if url and url not in configured and rp.can_fetch(UA,url)}
+                archive[sid]=sorted(set(archive[sid])|found)[:96]
             next_pages=set()
             for href,_ in parser.rows:
                 u=urllib.parse.urlsplit(urllib.parse.urljoin(url_page,href));m=re.fullmatch(re.escape(prefix)+r"/page/(\d+)/?",u.path)
                 if u.scheme=="https" and u.netloc==host and m and int(m.group(1))==page+1:next_pages.add(page+1)
             for href,title in parser.rows:
                 title=" ".join(title.split())
+                if host=="foma.ru":title=re.sub(r"^Новое\s+","",title)
                 u=urllib.parse.urlsplit(urllib.parse.urljoin(base,href))
                 if u.scheme!="https" or u.netloc!=host or not re.fullmatch(source["pathPattern"],u.path):continue
                 url=urllib.parse.urlunsplit(("https",host,u.path,"",""))
@@ -83,9 +137,11 @@ def main():
                 seen.add(uid);norms.add(norm);count+=1;added+=1
                 if count>=25 or added>=50:break
             counts[source["id"]]=count
-            if count<25 and added<50:cursors[source["id"]]=page+1 if next_pages else 1
+            if count<25 and added<50:
+                cursors[sid]=page+1 if next_pages else 1
             if added>=50:break
-        except Exception as e:counts[source["id"]]=type(e).__name__
+        except Exception as e:counts[sid]=type(e).__name__
+    save(ROOT/"source-sections.json",archive)
     save(state,queue);save(ROOT/"source-cursors.json",cursors)
-    print(json.dumps({"collected":added,"pending":sum(x["status"]=="PENDING" for x in queue["items"]),"sources":counts},ensure_ascii=False))
+    print(json.dumps({"collected":added,"pending":sum(x["status"]=="PENDING" for x in queue["items"]),"sections":sum(map(len,archive.values())),"sources":counts},ensure_ascii=False))
 if __name__=="__main__":main()

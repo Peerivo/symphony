@@ -1,3 +1,4 @@
+import fixture from "../fixtures/patristic/section-summaries-v1.json";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {configuredMeaningOnly,readMeaningOnly} from "../lib/model-provider";
@@ -12,7 +13,10 @@ test("meaning only forbids addresses and separate answer fields",async()=>{
  assert.ok(model);assert.ok(readMeaningOnly(await model({question:"Можно ли молиться за врагов?"})));assert.equal(calls,1);
 });
 test("source-linked draft summaries have explicit coverage and never invent missing records",()=>{
- assert.deepEqual(patristicSummaryCoverage(),{eligible:385,draftSummaries:260,pending:125});
+ const count=fixture.records.length;
+ assert.ok(count>=268);
+ assert.equal(new Set(fixture.records.map(r=>r.sectionId)).size,count);
+ assert.deepEqual(patristicSummaryCoverage(),{eligible:385,draftSummaries:count,pending:385-count});
  assert.equal(patristicSectionSummary("unknown"),null);
  assert.match(patristicSectionSummary("feofan1881-256")!.text,/молиться/);
  const row=directFeofanReadings(["Matt.5.44"],20).sections.find(x=>x.id==="feofan1881-256");
