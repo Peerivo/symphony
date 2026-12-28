@@ -1,19 +1,25 @@
 // Manual operator tool. No Telegram bot tokens. Only 'sync' contacts local Notify.
 import {join} from 'node:path';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {ownerPhoto,deliverPreview} from './photo.mjs';
 import {Queue} from '../telegram/queue.mjs';
 import {Desk,ownerNotify} from './desk.mjs';
 
 process.umask(0o077);
 const [cmd,id,arg,mid]=process.argv.slice(2);
 const dir=process.env.STATE_DIRECTORY;
-if(!dir||!dir.startsWith('/')||!['sync','design','preview','export'].includes(cmd))throw Error('usage');
+if(!dir||!dir.startsWith('/')||!['sync','design','preview','export','send-preview'].includes(cmd))throw Error('usage');
 if(cmd!=='sync'&&!/^[a-f0-9]{18}$/.test(id))throw Error('id');
 const notify=cmd==='sync'?ownerNotify(readFileSync(join(process.env.CREDENTIALS_DIRECTORY,'notify-service-token'),'utf8').trim()):null;
 const q=new Queue(join(dir,'selection.db'));
 try{
  const desk=new Desk(q,notify);
  if(cmd==='sync')await desk.sync();
+ else if(cmd==='send-preview'){
+  const credential=name=>readFileSync(join(process.env.CREDENTIALS_DIRECTORY,name),'utf8').trim();
+  const transport=ownerPhoto({key:credential('notify-photo-key'),owner:credential('owner-id'),bot:credential('notify-bot-id')});
+  await deliverPreview(desk,id,arg,transport);
+ }
  else if(cmd==='preview')desk.preview(id,{proof:arg,message_id:Number(mid)});
  else{
   if(cmd==='design')await desk.design(id,arg?readFileSync(arg):undefined);
