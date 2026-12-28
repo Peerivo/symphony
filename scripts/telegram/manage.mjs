@@ -10,11 +10,11 @@ try{
   const row=q.find(id);
   if(!row)throw Error("missing");
   if(action==="withdraw"&&!["published","publishing","unknown"].includes(row.state)){
-   q.move(row,"withdrawn",{item:null,html:null,text:null,source:null});
+   q.move(row,"withdrawn",{item:null,html:null,text:null,source:null,photo:null,proof:null,preview:null});
   }else if(action==="confirm"&&row.state==="unknown"&&Number.isSafeInteger(Number(remote))&&Number(remote)>0){
    q.move(row,"published",{sent:Number(remote)});
   }else if(action==="reopen"&&["hold","unknown"].includes(row.state)&&remote==="verified-absent"){
-   q.move(row,"ready",{rev:row.data.rev+1});
+   q.move(row,"ready",{rev:row.data.rev+1,photo:null,proof:null,preview:null,action:null,decision:null});
   }else throw Error("not permitted");
  }
 }finally{q.close()}

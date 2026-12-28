@@ -8,6 +8,7 @@ type Result=NonNullable<ReturnType<typeof publicSearch>>&{channelEnabled?:boolea
 const examples=["Как простить обидчика","Зачем молиться если Бог всё знает?","Притч. 3:7","Пс. 1:1"];
 export default function PublicSearch(){
  const [query,setQuery]=useState(""),[result,setResult]=useState<Result|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("all");
+ const [support,setSupport]=useState(false);
  const [demo,setDemo]=useState(false);
  const running=useRef(false),results=useRef<HTMLElement>(null);
  async function search(value:string,consent=false,references?:string[]){
@@ -17,7 +18,7 @@ export default function PublicSearch(){
    const res=await fetch("/api/public-search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:q,...(consent?{consent:true}:{}),...(references?{phase:"answer",references}:{})}),cache:"no-store"});
    const data=await res.json();
    if(!res.ok){setError(res.status===429?"Лимит запросов. Повторите через минуту.":"Не удалось выполнить поиск. Попробуйте указать стих.");return}
-   setResult(previous=>references&&previous?.query===q?{...previous,aiAnswer:data.aiAnswer,aiStatus:data.aiStatus}:data);requestAnimationFrame(()=>results.current?.scrollIntoView({behavior:"smooth",block:"start"}));
+   setResult(previous=>references&&previous?.query===q?{...previous,aiAnswer:data.aiAnswer,aiStatus:data.aiStatus}:data);requestAnimationFrame(()=>!results.current?.hidden&&results.current?.scrollIntoView({behavior:"smooth",block:"start"}));
   }catch{setError("Поиск временно недоступен. Повторите запрос.")}finally{running.current=false;setBusy(false)}
  }
  useEffect(()=>{if(new URLSearchParams(location.search).get("demo")==="telegram"){setDemo(true);return}const verse=new URLSearchParams(location.search).get("verse");if(verse&&/^[1-3]?[A-Za-z]+\.\d{1,3}\.\d{1,3}$/.test(verse))void search(verse)},[]);
@@ -25,8 +26,20 @@ export default function PublicSearch(){
  return <main className={"public-symphony"+(result?" ps-has-results":"")}>
  <header className="ps-header"><a className="ps-brand" href="/"><img src="/symphony-icon.webp" width={34} height={34} alt=""/><span>Симфония<small>ПИСАНИЕ И ПРЕДАНИЕ</small></span></a><nav aria-label="Основное меню"><a href="/scripture">Библия</a><a href="/sources">Источники</a></nav></header>
  <section className="ps-hero">
- <p className="ps-kicker">СВЯЩЕННОЕ ПИСАНИЕ · СВЯТЫЕ ОТЦЫ</p>
- <h1>В поисках истины</h1><p className="ps-lead">Задайте вопрос. Найдите слово Писания.<br className="ps-desktop"/> Откройте его смысл вместе со святыми отцами.</p>
+ <p className="ps-kicker">{support?"ФАБРИКА ДОБРЫХ МЫСЛЕЙ":"СВЯЩЕННОЕ ПИСАНИЕ · СВЯТЫЕ ОТЦЫ"}</p>
+ <h1>В поисках истины</h1>
+ <div role="group" aria-label="Какой ответ вы ищете?" className="truth-switch">
+  <button type="button" aria-pressed={!support} onClick={()=>setSupport(false)}>Духовный ответ</button>
+  <button type="button" aria-pressed={support} onClick={()=>setSupport(true)}>Добрая мысль</button>
+ </div>
+ {support&&<div className="truth-support">
+  <h2>Когда хочется, чтобы тебя услышали</h2>
+  <p>Расскажите, что вас тревожит. В «Фабрике добрых мыслей» можно попросить поддержки или взглянуть на ситуацию с другой стороны.</p>
+  <div><a data-dobro="" href="https://dobro.peerivo.net/#ask" target="_blank" rel="noreferrer">Написать на сайте ↗</a>
+  <a href="https://t.me/DobryeMysliFactoryBot" target="_blank" rel="noreferrer">Открыть Telegram ↗</a></div>
+  <small>Текст из поиска останется здесь. В новом окне вы сами решите, чем поделиться.</small>
+ </div>}
+ <div hidden={support}><p className="ps-lead">Задайте вопрос. Найдите слово Писания.<br className="ps-desktop"/> Откройте его смысл вместе со святыми отцами.</p>
  <form className="ps-search" onSubmit={e=>{e.preventDefault();void search(query)}}>
  <label className="ps-sr" htmlFor="truth-query">Вопрос, цитата или библейский стих</label>
  <input id="truth-query" name="query" maxLength={300} value={query} onChange={e=>setQuery(e.target.value)} placeholder="О чём вы хотите узнать?" required/>
@@ -34,11 +47,15 @@ export default function PublicSearch(){
  <p className="ps-hint">Обычный вопрос, приблизительная цитата или адрес стиха.</p>
  <div className="ps-examples">{examples.map(q=><button type="button" disabled={busy} key={q} onClick={()=>void search(q)}>{q} ↗</button>)}</div>
  <div className="ps-message" role="status">{busy?"Подбираем Писание и толкования…":error}</div>
- </section>
- <section ref={results} className="ps-results" aria-live="polite">
+ </div></section>
+ <section hidden={support} ref={results} className="ps-results" aria-live="polite">
  {result&&<Results key={result.query} result={result} tab={tab} setTab={setTab} search={search}/>}
  </section>
- {!result&&!busy&&<section className="ps-intro"><div><span>01</span><h2>Писание</h2><p>66 канонических книг. Поиск по стихам и цитатам.</p></div><div><span>02</span><h2>Толкования</h2><p>Связанные со стихами труды святых отцов.</p></div><div><span>03</span><h2>Понимание</h2><p>Вопросы о вере и жизни с указанием первоисточников.</p></div></section>}
+ {!support&&!result&&!busy&&<section className="ps-intro"><div><span>01</span><h2>Писание</h2><p>66 канонических книг. Поиск по стихам и цитатам.</p></div><div><span>02</span><h2>Толкования</h2><p>Связанные со стихами труды святых отцов.</p></div><div><span>03</span><h2>Понимание</h2><p>Вопросы о вере и жизни с указанием первоисточников.</p></div></section>}
+ {!result&&!busy&&<aside className="truth-reading" aria-label="Избранное">
+  <div><span>Из канала «На горах Кавказа»</span><a href="https://t.me/caucasus_mauntains/2567" rel="noreferrer" target="_blank">Как справиться с тревогой о будущем? ↗</a></div>
+  <a href="/path/transform-thinking">Как меняются мысли и сердце →</a>
+ </aside>}
  <footer className="ps-footer"><span>Симфония · версия 3.0</span><a href="/privacy">О приватности</a><a href="/sources">О текстах и источниках</a><div className="ps-feedback">Обратная связь: <a href="mailto:triombus@gmail.com?subject=%D0%A1%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%8F">triombus@gmail.com</a></div></footer>
  </main>
 }
