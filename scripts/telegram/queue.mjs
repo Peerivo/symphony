@@ -8,6 +8,10 @@ export class Queue{
   this.db.exec("PRAGMA busy_timeout=3000; PRAGMA synchronous=FULL; PRAGMA secure_delete=ON;"+
    "CREATE TABLE IF NOT EXISTS proposals(id TEXT PRIMARY KEY,hash TEXT UNIQUE,created INTEGER,state TEXT,seq INTEGER,data TEXT);"+
    "CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)");
+  // The old exporter left no trace. Quarantine pre-upgrade approvals before
+  // cleanup, export or publication, including those whose files are gone.
+  this.db.exec("update proposals set state='desk_exported',seq=seq+1 "+
+   "where state='desk_approved' and json_extract(data,'$.exportReady') is null");
  }
  close(){this.db.close()}
  get(k){return this.db.prepare("select v from settings where k=?").get(k)?.v}
@@ -58,16 +62,33 @@ export class Queue{
   this.move(r,"ready",{item});
  }
  clean(){
-  this.db.prepare("delete from proposals where created<? and state not in ('published','publishing','unknown')").run(Date.now()-30*day);
+  this.db.prepare("delete from proposals where created<? and state not in ('published','publishing','unknown','desk_exported')").run(Date.now()-30*day);
   for(const x of this.db.prepare("select * from proposals where state='writing'").all()){
    const row=this.read(x);
    if(row.data.since<Date.now()-15*60000)this.move(row,row.data.revision?"fallback":row.data.attempt>=3?"insufficient":"pending");
   }
  }
- recover(){
+ // An OS-backed lock outlives awaits but is released on process death. Use
+ // a separate SQLite file so intake/withdrawal can still write selection.db.
+ async withOfferLock(run){
+  if(this.offerBusy)return;
+  const file=this.db.location();
+  const lock=file?new DatabaseSync(file+'.offers'):null;
+  try{
+   try{lock?.exec('BEGIN IMMEDIATE')}
+   catch(e){if(e.errcode===5)return;throw e} // another live operator
+   this.offerBusy=true;
+   return await run();
+  }finally{this.offerBusy=false;lock?.close()}
+ }
+ recoverOffers(){
+  this.db.exec("update proposals set state='hold',seq=seq+1 where state='offering'");
+ }
+ recover({offers=true}={}){
   // Never send a second copy automatically after a crash or network ambiguity.
   this.db.exec("update proposals set state='unknown',seq=seq+1 where state='publishing';"+
-   "update proposals set state='hold',seq=seq+1 where state in ('offering','rendering','prompting')");
+   "update proposals set state='hold',seq=seq+1 where state in ('rendering','prompting')");
+  if(offers)this.recoverOffers();
   this.clean();
  }
 }

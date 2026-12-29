@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 test("federated search and editorial research path", async ({ page, request }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Преобразование мышления и сердца/ }).click();
+  const path = page.getByRole("link", { name: "Как меняются мысли и сердце →", exact: true });
+  await expect(path).toHaveAttribute("href", "/path/transform-thinking");
+  await path.click();
   await expect(page.getByRole("heading", { name: "Преобразование мышления и сердца" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Рим 12:2", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Ин 8:32", exact: true }).click();

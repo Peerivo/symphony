@@ -1,7 +1,14 @@
 import { test, expect } from "@playwright/test";
 test("voluntary comparative path and isolated Quran, hadith, tafsir search", async ({page,request}) => {
   await page.goto("/");
-  await page.getByRole("link",{name:/Ислам и православное христианство/}).click();
+  // The comparison is offered in corpus search after an explicit source query.
+  await page.getByRole("link",{name:"Как меняются мысли и сердце →",exact:true}).click();
+  await page.getByRole("link",{name:"Ин 8:32",exact:true}).click();
+  await page.getByRole("textbox",{name:"Стих, цитата или вопрос"}).fill("Коран 4:171");
+  await page.getByRole("button",{name:"Найти",exact:true}).click();
+  const path=page.getByRole("link",{name:"Ислам и православное христианство",exact:true});
+  await expect(path).toHaveAttribute("href","/path/islam-and-orthodoxy");
+  await path.click();
   await expect(page.getByRole("heading",{name:"Ислам и православное христианство",exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:/Крест и Воскресение/})).toBeVisible();
   await expect(page.getByRole("link",{name:"Коран 4:157",exact:true})).toHaveAttribute("href","https://quran.com/4/157");
