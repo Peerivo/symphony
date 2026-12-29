@@ -12,6 +12,7 @@ const q=new Queue(join(process.env.STATE_DIRECTORY,'selection.db'));
 if(q.get('identity'))throw Error('use an isolated selection database');
 const intake=localQueue(q,key('selection-key'),key('writer-key'));
 intake.listen(3568,'127.0.0.1',()=>{
- q.recover();
+ // Only the operator can tell an interrupted offer from an in-flight one.
+ q.recover({offers:false});
  setInterval(()=>q.clean(),60000).unref();
 });
